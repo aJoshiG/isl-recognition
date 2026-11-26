@@ -1,0 +1,51 @@
+label_key,sign,category,handedness,videos,two_handed_votes,agreement
+black,Black,Colours,one,20,0,1.0
+boy,Boy,People,one,21,0,1.0
+brother,Brother,People,one,21,0,1.0
+cellphone,Cell phone,Electronics,one,14,0,1.0
+fall,Fall,Seasons,one,15,0,1.0
+fan,Fan,Electronics,one,15,0,1.0
+girl,Girl,People,one,20,0,1.0
+goodmorning,Good Morning,Greetings,one,21,0,1.0
+hat,Hat,Clothes,one,20,0,1.0
+hello,Hello,Greetings,one,21,0,1.0
+i,I,Pronouns,one,21,0,1.0
+pen,Pen,Home,one,14,1,0.929
+priest,Priest,Jobs,one,15,0,1.0
+red,Red,Colours,one,20,0,1.0
+summer,Summer,Seasons,one,14,0,1.0
+white,White,Colours,one,20,0,1.0
+good,good,Adjectives,one,21,0,1.0
+it,it,Pronouns,one,21,0,1.0
+new,new,Adjectives,one,21,0,1.0
+quiet,quiet,Adjectives,one,21,0,1.0
+youplural,you (plural),Pronouns,one,21,0,1.0
+bank,Bank,Places,two,22,22,1.0
+bird,Bird,Animals,two,25,25,1.0
+car,Car,Means_of_Transportation,two,20,20,1.0
+court,Court,Places,two,23,23,1.0
+cow,Cow,Animals,two,21,21,1.0
+death,Death,Society,two,14,14,1.0
+dog,Dog,Animals,two,20,20,1.0
+election,Election,Society,two,14,14,1.0
+father,Father,People,two,20,20,1.0
+house,House,Places,two,21,21,1.0
+monday,Monday,Days_and_Time,two,14,14,1.0
+paint,Paint,Home,two,15,15,1.0
+shoes,Shoes,Clothes,two,20,20,1.0
+storeorshop,Store or Shop,Places,two,22,22,1.0
+tshirt,T-Shirt,Clothes,two,20,20,1.0
+teacher,Teacher,Jobs,two,14,14,1.0
+thankyou,Thank you,Greetings,two,21,21,1.0
+time,Time,Days_and_Time,two,15,15,1.0
+window,Window,Home,two,14,14,1.0
+year,Year,Days_and_Time,two,15,15,1.0
+biglarge,big large,Adjectives,two,21,21,1.0
+dry,dry,Adjectives,two,21,21,1.0
+happy,happy,Adjectives,two,21,21,1.0
+hot,hot,Adjectives,two,21,21,1.0
+long,long,Adjectives,two,21,21,1.0
+loud,loud,Adjectives,two,21,21,1.0
+short,short,Adjectives,two,22,22,1.0
+smalllittle,small little,Adjectives,two,22,22,1.0
+trainticket,train ticket,Means_of_Transportation,two,21,21,1.0

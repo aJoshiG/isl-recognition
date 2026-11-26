@@ -1,0 +1,98 @@
+{
+  "description": "Signs held out from training for the few-shot prototype evaluation (INCLUDE-50).",
+  "num_signs": 10,
+  "seed": 42,
+  "method": "stratified random by derived handedness; >= 5 official train videos per sign",
+  "signs": [
+    {
+      "label_key": "bird",
+      "sign": "Bird",
+      "category": "Animals",
+      "handedness": "two",
+      "train_videos": 22,
+      "val_videos": 2,
+      "test_videos": 1
+    },
+    {
+      "label_key": "boy",
+      "sign": "Boy",
+      "category": "People",
+      "handedness": "one",
+      "train_videos": 15,
+      "val_videos": 2,
+      "test_videos": 4
+    },
+    {
+      "label_key": "cow",
+      "sign": "Cow",
+      "category": "Animals",
+      "handedness": "two",
+      "train_videos": 16,
+      "val_videos": 2,
+      "test_videos": 3
+    },
+    {
+      "label_key": "hat",
+      "sign": "Hat",
+      "category": "Clothes",
+      "handedness": "one",
+      "train_videos": 13,
+      "val_videos": 1,
+      "test_videos": 6
+    },
+    {
+      "label_key": "long",
+      "sign": "long",
+      "category": "Adjectives",
+      "handedness": "two",
+      "train_videos": 14,
+      "val_videos": 1,
+      "test_videos": 6
+    },
+    {
+      "label_key": "monday",
+      "sign": "Monday",
+      "category": "Days_and_Time",
+      "handedness": "two",
+      "train_videos": 11,
+      "val_videos": 1,
+      "test_videos": 2
+    },
+    {
+      "label_key": "new",
+      "sign": "new",
+      "category": "Adjectives",
+      "handedness": "one",
+      "train_videos": 16,
+      "val_videos": 2,
+      "test_videos": 3
+    },
+    {
+      "label_key": "pen",
+      "sign": "Pen",
+      "category": "Home",
+      "handedness": "one",
+      "train_videos": 11,
+      "val_videos": 1,
+      "test_videos": 2
+    },
+    {
+      "label_key": "storeorshop",
+      "sign": "Store or Shop",
+      "category": "Places",
+      "handedness": "two",
+      "train_videos": 16,
+      "val_videos": 2,
+      "test_videos": 4
+    },
+    {
+      "label_key": "window",
+      "sign": "Window",
+      "category": "Home",
+      "handedness": "two",
+      "train_videos": 10,
+      "val_videos": 1,
+      "test_videos": 3
+    }
+  ]
+}
