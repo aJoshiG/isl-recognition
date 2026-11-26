@@ -29,6 +29,21 @@ from src.train import build_model
 from src.utils import REPO_ROOT, get_device
 
 
+def wilson_ci(correct: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """95% confidence interval for an accuracy (Wilson score interval).
+
+    With ~200 test clips one error moves accuracy by 0.5 points, so a single number
+    overstates how precise the result is. The Wilson interval stays sensible near 100%,
+    where the simple normal approximation breaks down.
+    """
+    if n == 0:
+        return (0.0, 0.0)
+    p = correct / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return (round(float(centre - half), 4), round(float(centre + half), 4))
+
+
 def load_checkpoint(run: str, device: torch.device):
     ckpt = torch.load(REPO_ROOT / "checkpoints" / run / "best.pt", map_location=device, weights_only=False)
     pre = Preprocessor(ckpt["preprocessing"])
@@ -73,7 +88,9 @@ def main() -> None:
     result = {
         "run": args.run, "split": args.split, "subset": ckpt["subset"], "checkpoint_epoch": ckpt["epoch"],
         "clips": int(len(df)), "classes_present": int(df.label.nunique()), "classes_total": len(labels),
-        "top1": round(float(df.correct.mean()), 4), "top5": round(float(df.top5.mean()), 4),
+        "top1": round(float(df.correct.mean()), 4),
+        "top1_95ci": wilson_ci(int(df.correct.sum()), len(df)),
+        "top5": round(float(df.top5.mean()), 4),
         "mean_per_class_top1": round(float(per_class["mean"].mean()), 4),
         "by_session": group("session"), "by_handedness": group("handedness"),
         "per_class": {k: {"n": int(v["size"]), "top1": round(float(v["mean"]), 4)} for k, v in per_class.iterrows()},
@@ -95,7 +112,7 @@ def main() -> None:
     fig.tight_layout()
     fig.savefig(out_dir / f"confusion_{args.split}.png", dpi=110)
 
-    print(f"{args.run} on {args.split}: top-1 {result['top1']:.4f} | top-5 {result['top5']:.4f} | "
+    print(f"{args.run} on {args.split}: top-1 {result['top1']:.4f} (95% CI {result['top1_95ci'][0]:.3f}-{result['top1_95ci'][1]:.3f}) | top-5 {result['top5']:.4f} | "
           f"mean per-class {result['mean_per_class_top1']:.4f} | {len(df)} clips, {result['classes_present']} classes")
     print("by session:", result["by_session"])
     print("by handedness:", result["by_handedness"])

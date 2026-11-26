@@ -1,6 +1,6 @@
 # Real-time Indian Sign Language Recognition in the Browser
 
-> **Status: work in progress.** Phase 1 (environment and repo setup) is done. There are no results yet, and this README grows as the project does.
+> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline on INCLUDE-50. Next: signer-independent evaluation, full INCLUDE, Transformer. Every number below comes from a run saved in `experiments/`.
 
 A web app that recognises isolated **Indian Sign Language (ISL)** word signs live from a webcam, running entirely in the browser. The model reads **MediaPipe Holistic body and hand landmarks**, not raw pixels, so it stays small, fast and trainable on a single laptop GPU.
 
@@ -25,6 +25,22 @@ Beyond the core recognise-from-webcam pipeline:
 2. **Open-set handling:** a "no sign / transition" class, plus rejection of low-confidence inputs and inputs far from every prototype. The rejection-threshold trade-off is reported.
 3. **Robustness report:** accuracy under mirroring (left-handed signers), hand-landmark dropout (occlusion) and reduced frame rate, plus a small self-recorded webcam test set to measure the gap between lab and real-world conditions.
 4. **Transfer analysis:** ASL-pretraining gains broken down by one-handed vs. two-handed signs and by INCLUDE category.
+
+## Results so far
+
+### GRU baseline, INCLUDE-50, official split
+
+| Model | Params | Test top-1 (95% CI) | Test top-5 | Mean per-class | Test clips |
+|---|---|---|---|---|---|
+| BiGRU (2 layers, 256 units per direction) | 2.13M | **97.4%** (94.1–98.9%) | 100% | 98.3% | 192 (49 signs) |
+
+Source: [`experiments/gru_include50/`](experiments/gru_include50/). Training took 1.7 min on an RTX 4060 Laptop GPU; the best epoch (106) was chosen on validation only.
+
+- **Errors:** 5 of 192. Four are `Year` clips from **one signer** (consecutive files MVI_4635–4638), all predicted as `Monday`; one is `Boy` predicted as `Girl`, from the darker `.MP4` session. Errors cluster by signer.
+- **By session:** `.MOV` 97.8% (178 clips), `.MP4` 92.9% (14 clips).
+- **By handedness:** one-handed 98.7% (76 clips), two-handed 96.6% (116 clips).
+
+**Caveat:** the official split appears to put the same signers in train and test, and each signer typically records 3 repetitions of a sign. A test clip can therefore have a near-identical training clip from the same person and session, so this number measures recognition of *known signers*. Validation also saturated at 100% (77 clips), so it can no longer distinguish models. A **signer-independent** evaluation (held-out signers, from the hand-verified signer IDs) is the next step and is expected to be lower.
 
 ## Setup
 
