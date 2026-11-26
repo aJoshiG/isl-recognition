@@ -23,3 +23,19 @@ loss:
 logging:
   tensorboard_dir: runs
   checkpoint_dir: checkpoints
+
+# Training-only augmentation (src/data/augmentation.py), on normalised landmarks
+# (unit = shoulder width). Each transform fires independently with its probability.
+augmentation:
+  flip_prob: 0.5             # mirror + swap left/right; the only source of left-handed signing
+  affine_prob: 0.8
+  max_rotation_deg: 15
+  scale_range: [0.85, 1.15]
+  max_shift: 0.1
+  speed_prob: 0.5
+  speed_range: [0.8, 1.25]   # >1 = faster
+  frame_drop_prob: 0.3
+  max_frame_drop: 0.15       # fraction of frames
+  hand_dropout_prob: 0.2     # blank one hand for a stretch (motion blur / occlusion)
+  max_hand_dropout_span: 0.4 # fraction of the clip
+  point_dropout_prob: 0.02   # per point per frame
