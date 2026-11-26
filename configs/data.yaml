@@ -22,6 +22,28 @@ layout:
     pose: [489, 522]
     right_hand: [522, 543]
 
+# What the extractor keeps. These settings serve the distinguishing features as well as training:
+extraction:
+  keep_all_frames: true    # no trimming: the rest/idle frames at the start and end of each clip
+                           # are the candidate source for the "no sign / transition" class (open set)
+  metadata:                # one row per video in data/landmarks/metadata.csv
+    - video_path
+    - sign
+    - category             # INCLUDE category, for the per-category transfer analysis
+    - signer               # where it can be recovered; needed for signer-independent splits
+    - fps                  # needed for the reduced-FPS robustness test
+    - num_frames
+    - width
+    - height
+
+# Split definitions. Filled in during Phase 2 once the data has been inspected, then frozen.
+splits:
+  main: official           # INCLUDE official train/test, used for headline accuracy
+  signer_independent: null # held-out signers, if signer IDs can be recovered
+  fewshot_holdout:         # signs never seen in training, for the k-shot (1/3/5) prototype test
+    num_signs: null
+    seed: 42
+
 # Landmark subset and normalisation are designed and filled in during Phase 3.
 sequence:
   num_frames: 64           # resample / pad every clip to this length
