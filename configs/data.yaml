@@ -73,6 +73,23 @@ splits:
 handedness:
   method: per_sign_majority_vote
 
-# Landmark subset and normalisation are designed and filled in during Phase 3.
-sequence:
-  num_frames: 64           # resample / pad every clip to this length
+# Preprocessing (src/data/preprocessing.py). It must be reproduced exactly in the browser (Phase 6),
+# so every step is plain array arithmetic.
+preprocessing:
+  # Landmark subset, as indices WITHIN each part (offsets come from `layout`).
+  subset:
+    left_hand: all                         # 21
+    right_hand: all                        # 21
+    pose: [0, 11, 12, 13, 14, 15, 16, 23, 24]  # nose, shoulders, elbows, wrists, hips
+    face:                                  # 40 lips + 11 eyes/brows/nose (expressions matter in ISL)
+      - [61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291, 146, 91, 181, 84, 17, 314, 405, 321, 375]
+      - [78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 95, 88, 178, 87, 14, 317, 402, 318, 324, 308]
+      - [1, 33, 133, 362, 263, 70, 105, 107, 300, 334, 336]
+  use_z: false             # MediaPipe depth is the noisiest coordinate; x, y only to start
+  num_frames: 64           # longer clips are resampled down; shorter ones are padded (masked)
+  features:
+    position: true         # normalised x, y of every selected point
+    velocity: true         # per SECOND (uses fps), so 25 fps INCLUDE and 30 fps webcams agree
+    hand_shape: true       # hand points relative to the wrist, scaled by hand size
+    presence: true         # 1/0 per hand: was it detected in this frame
+  clip_value: 10.0         # features are clipped to +/- this (guards against tracking glitches)
