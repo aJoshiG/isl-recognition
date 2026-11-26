@@ -36,3 +36,6 @@ kaggle.json
 Thumbs.db
 .vscode/
 .idea/
+
+# --- Logs ---
+logs/

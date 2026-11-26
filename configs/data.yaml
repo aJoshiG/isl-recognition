@@ -11,6 +11,9 @@ mediapipe:
   model_complexity: 1
   min_detection_confidence: 0.5
   min_tracking_confidence: 0.5
+  refine_face_landmarks: false  # true gives 478 face points (iris); Kaggle has 468, so it must stay off
+  resize_long_side: 1280   # INCLUDE is 1920x1080. Downscale to about webcam resolution: faster,
+                           # and closer to what the browser demo sees. null keeps the original size.
 
 # MediaPipe Holistic layout, in the row order used by the Kaggle `asl-signs` parquet
 # files. Our extractor writes the same order. Phase 2 checks this against real files.
@@ -40,6 +43,10 @@ extraction:
 # A validation split is carved from TRAIN only. Anything that gets tuned (early stopping,
 # hyperparameters, the open-set rejection threshold) uses validation. The test set is only
 # ever used for the final evaluation.
+# WARNING: the official INCLUDE-50 and INCLUDE splits are NOT nested. The same video can be
+# "test" in INCLUDE-50 and "train" in INCLUDE (e.g. Adjectives/1. loud/MVI_5177). Every
+# experiment uses ONE subset's split from start to finish. Nothing trained on full-INCLUDE
+# train is ever evaluated on INCLUDE-50 test. metadata.csv records both columns so this can be checked.
 splits:
   main: official           # INCLUDE official train/test with ALL signs: headline accuracy
   signer_independent: null # held-out signers, if signer IDs can be recovered
