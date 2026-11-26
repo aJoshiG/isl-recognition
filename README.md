@@ -16,7 +16,12 @@ webcam → MediaPipe Holistic (543 landmarks/frame) → preprocessing → Transf
 
 Beyond the core recognise-from-webcam pipeline:
 
-1. **Few-shot custom signs:** record 3–5 examples of a new sign in the browser. The app stores the mean embedding as a prototype and recognises the sign by cosine similarity, with no retraining. This is evaluated offline by holding out INCLUDE signs and simulating 1/3/5-shot enrolment.
+1. **Few-shot custom signs:** record 3–5 examples of a new sign in the browser. The app stores the mean embedding as a prototype and recognises the sign by cosine similarity, with no retraining. Evaluation plan:
+   - **Signs held out of training:** a separate few-shot model never sees 10 frozen INCLUDE-50 signs (listed in `configs/data.yaml`).
+   - **Episodic:** each episode enrols k random clips per held-out sign and classifies the remaining clips. Results are the mean and 95% confidence interval over many episodes.
+   - **Two settings:** *same-signer* (enrolment and query clips from the same signer, as in the app) and *cross-signer* (from different signers). The gap between them shows how much a prototype captures the person rather than the sign.
+   - **No tuning on held-out signs:** anything tuned uses validation videos of the trained signs.
+   - **Later, on full INCLUDE (263 signs):** repeat with about 30–50 held-out signs, for both a from-scratch and an ASL-pretrained encoder.
 2. **Open-set handling:** a "no sign / transition" class, plus rejection of low-confidence inputs and inputs far from every prototype. The rejection-threshold trade-off is reported.
 3. **Robustness report:** accuracy under mirroring (left-handed signers), hand-landmark dropout (occlusion) and reduced frame rate, plus a small self-recorded webcam test set to measure the gap between lab and real-world conditions.
 4. **Transfer analysis:** ASL-pretraining gains broken down by one-handed vs. two-handed signs and by INCLUDE category.

@@ -34,3 +34,14 @@ def test_cuda_device_works() -> None:
     device = get_device("cuda")
     x = torch.ones(8, 8, device=device)
     assert device.type == "cuda" and (x @ x).sum().item() == 512.0
+
+
+def test_fewshot_holdout_config_matches_frozen_file() -> None:
+    import json
+
+    from src.utils import REPO_ROOT
+
+    cfg = load_config("data")["splits"]["fewshot_holdout"]["include50"]["signs"]
+    frozen = json.loads((REPO_ROOT / "experiments" / "fewshot_holdout_include50.json").read_text(encoding="utf-8"))
+    assert sorted(cfg) == sorted(s["label_key"] for s in frozen["signs"])
+    assert len(cfg) == len(set(cfg)) == frozen["num_signs"]
