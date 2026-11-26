@@ -53,3 +53,18 @@ def test_reset_head_keeps_encoder() -> None:
     x, mask = _batch()
     assert model(x, mask).shape == (4, 50)
     assert torch.equal(model.proj.weight, encoder_before)
+
+
+def test_gru_ignores_padding() -> None:
+    from src.models.gru import GRUClassifier
+
+    torch.manual_seed(0)
+    model = GRUClassifier(in_features=10, num_classes=5, hidden_size=16, dropout=0.0).eval()
+    x, mask = _batch()  # sample 0 is padded after frame 8
+    x_garbage = x.clone()
+    x_garbage[0, 8:] = 1e3
+    with torch.no_grad():
+        assert torch.allclose(model.embed(x, mask)[0], model.embed(x_garbage, mask)[0], atol=1e-5)
+        # And a padded clip gives the same embedding as the same clip without padding.
+        short = model.embed(x[:1, :8], mask[:1, :8])
+    assert torch.allclose(model.embed(x, mask)[0], short[0], atol=1e-5)

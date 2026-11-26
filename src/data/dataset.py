@@ -1,0 +1,58 @@
+"""Dataset-agnostic PyTorch dataset: landmark clips -> ``(x [N, F], mask [N], label)``.
+
+Each dataset (INCLUDE, Google ASL, a future FDMSE-ISL, a self-recorded webcam set) only has
+to produce a list of :class:`ClipRecord`. Everything after that (subset selection,
+normalisation, augmentation, features) is shared, which keeps the pipeline dataset-agnostic.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch.utils.data import Dataset
+
+from src.data.augmentation import Augmenter
+from src.data.preprocessing import Preprocessor
+
+
+@dataclass(frozen=True)
+class ClipRecord:
+    path: Path        # .npy file, [T, 543, 3] MediaPipe Holistic landmarks, NaN = missing
+    label: int
+    width: int        # source video size, for the aspect-ratio correction
+    height: int
+    fps: float
+    video_path: str = ""
+
+
+class LandmarkDataset(Dataset):
+    """Loads every clip once (they are small) and builds features on the fly.
+
+    Normalised landmarks are cached in memory. Augmentation (training only) and feature
+    building run per ``__getitem__``, so every epoch sees a different augmented version.
+    """
+
+    def __init__(self, records: list[ClipRecord], pre: Preprocessor,
+                 augmenter: Augmenter | None = None, seed: int = 0) -> None:
+        self.records = records
+        self.pre = pre
+        self.augmenter = augmenter
+        self.rng = np.random.default_rng(seed)
+        self.points = [pre.prepare(np.load(r.path), r.width, r.height) for r in records]
+
+    def __len__(self) -> int:
+        return len(self.records)
+
+    def __getitem__(self, i: int) -> tuple[torch.Tensor, torch.Tensor, int]:
+        pts = self.points[i]
+        if self.augmenter is not None:
+            pts = self.augmenter(pts, self.rng)
+        x, mask = self.pre.finalize(pts, self.records[i].fps)
+        return torch.from_numpy(x), torch.from_numpy(mask), self.records[i].label
+
+    @property
+    def labels(self) -> np.ndarray:
+        return np.array([r.label for r in self.records])

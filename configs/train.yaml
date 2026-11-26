@@ -3,10 +3,10 @@
 seed: 42
 device: cuda               # falls back to cpu if CUDA is unavailable
 
-batch_size: 128            # landmark models are small; 8 GB VRAM has plenty of headroom
-num_workers: 4
-epochs: 100
-early_stopping_patience: 15
+batch_size: 64             # INCLUDE-50 train has only 689 clips; 64 gives ~11 steps per epoch
+num_workers: 0             # clips are cached in memory; worker processes on Windows only add overhead
+epochs: 200
+early_stopping_patience: 40  # the official val split is tiny (77 clips), so val accuracy is noisy
 
 optimizer:
   name: adamw
