@@ -1,0 +1,38 @@
+# --- Local notes (never push) ---
+CLAUDE.md
+.claude/
+
+# --- Environment & caches ---
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Data (datasets, extracted landmarks, processed arrays) ---
+# Anchored with "/" so it does not also ignore the src/data/ package
+/data/
+*.npy
+*.npz
+*.parquet
+
+# --- Models & experiment runs ---
+checkpoints/
+runs/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+# The exported browser model is the one exception (added explicitly in Phase 6)
+!web/model/*.onnx
+
+# --- Credentials ---
+kaggle.json
+.env
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

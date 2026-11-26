@@ -1,0 +1,14 @@
+# Model hyperparameters. Starting points only; tuned in Phases 3-4.
+
+gru:
+  hidden_size: 256
+  num_layers: 2
+  bidirectional: true
+  dropout: 0.3
+
+transformer:
+  d_model: 192
+  num_heads: 4
+  num_layers: 4
+  ff_dim: 384
+  dropout: 0.2

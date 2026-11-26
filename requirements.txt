@@ -1,0 +1,37 @@
+# Python 3.11 (MediaPipe 0.10.21 does not support every newer Python).
+# Install:  pip install -r requirements.txt
+# Exact versions of every transitive dependency: requirements-lock.txt
+
+# PyTorch with CUDA 12.6. For a CPU-only machine, remove the next line and the "+cu126".
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1+cu126
+
+# Landmark extraction. PINNED: must match the MediaPipe Holistic layout used by the
+# Kaggle ASL data and the browser demo (543 landmarks: face 468, left hand 21,
+# pose 33, right hand 21). 0.10.21 still ships the legacy `mp.solutions.holistic`.
+mediapipe==0.10.21
+# (mediapipe pulls in opencv-contrib-python; do not also install opencv-python)
+
+# MediaPipe 0.10.21 requires numpy<2, which caps the packages below.
+numpy==1.26.4
+pandas==2.3.3        # pandas 3.x requires numpy>=2
+pyarrow==21.0.0      # pyarrow >=22 fails at import with numpy<2
+protobuf==4.25.9     # mediapipe requires protobuf<5
+
+# Training / evaluation
+scikit-learn==1.9.1
+matplotlib==3.11.2
+tensorboard==2.20.0
+pyyaml==6.0.4
+tqdm==4.70.1
+
+# Export
+onnx==1.22.0
+onnxruntime==1.32.0
+
+# Data download (Google ASL from Kaggle). kaggle 2.2.5 imports `six` without declaring it.
+kaggle==2.2.5
+six==1.17.0
+
+# Tests
+pytest==9.2.0

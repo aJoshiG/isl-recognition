@@ -1,0 +1,27 @@
+# Data configuration shared by every dataset loader.
+# Paths are relative to the repo root. data/ is gitignored.
+
+paths:
+  raw: data/raw            # downloaded videos / parquet files
+  landmarks: data/landmarks  # per-video MediaPipe output, [frames, 543, 3]
+  processed: data/processed  # preprocessed fixed-length arrays
+
+mediapipe:
+  version: "0.10.21"       # must match requirements.txt and the browser demo
+  model_complexity: 1
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+
+# MediaPipe Holistic layout, in the row order used by the Kaggle `asl-signs` parquet
+# files. Our extractor writes the same order. Phase 2 checks this against real files.
+layout:
+  num_landmarks: 543
+  parts:                   # name: [start, end)  (end exclusive)
+    face: [0, 468]
+    left_hand: [468, 489]
+    pose: [489, 522]
+    right_hand: [522, 543]
+
+# Landmark subset and normalisation are designed and filled in during Phase 3.
+sequence:
+  num_frames: 64           # resample / pad every clip to this length
