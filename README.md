@@ -1,6 +1,6 @@
 # Real-time Indian Sign Language Recognition in the Browser
 
-> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline on INCLUDE-50. Next: signer-independent evaluation, full INCLUDE, Transformer. Every number below comes from a run saved in `experiments/`.
+> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer (built and unit-tested). Next: signer-independent split, GRU vs. Transformer comparison on it, full INCLUDE. Every number below comes from a run saved in `experiments/`.
 
 A web app that recognises isolated **Indian Sign Language (ISL)** word signs live from a webcam, running entirely in the browser. The model reads **MediaPipe Holistic body and hand landmarks**, not raw pixels, so it stays small, fast and trainable on a single laptop GPU.
 
@@ -41,6 +41,8 @@ Source: [`experiments/gru_include50/`](experiments/gru_include50/). Training too
 - **By handedness:** one-handed 98.7% (76 clips), two-handed 96.6% (116 clips).
 
 **Caveat:** the official split appears to put the same signers in train and test, and each signer typically records 3 repetitions of a sign. A test clip can therefore have a near-identical training clip from the same person and session, so this number measures recognition of *known signers*. Validation also saturated at 100% (77 clips), so it can no longer distinguish models. A **signer-independent** evaluation (held-out signers, from the hand-verified signer IDs) is the next step and is expected to be lower.
+
+**GRU vs. Transformer:** both models reach 100% on the 77 official validation clips, so the official split cannot separate them. The comparison will be reported on the signer-independent split only. The Transformer has not been evaluated on the official test set.
 
 ## Setup
 

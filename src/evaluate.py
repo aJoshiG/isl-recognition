@@ -47,7 +47,8 @@ def wilson_ci(correct: int, n: int, z: float = 1.96) -> tuple[float, float]:
 def load_checkpoint(run: str, device: torch.device):
     ckpt = torch.load(REPO_ROOT / "checkpoints" / run / "best.pt", map_location=device, weights_only=False)
     pre = Preprocessor(ckpt["preprocessing"])
-    model = build_model(ckpt["model"], {ckpt["model"]: ckpt["model_cfg"]}, pre.feature_dim, len(ckpt["labels"]))
+    model = build_model(ckpt["model"], {ckpt["model"]: ckpt["model_cfg"]}, pre.feature_dim, len(ckpt["labels"]),
+                        pre.num_frames)
     model.load_state_dict(ckpt["state_dict"])
     return model.to(device).eval(), pre, ckpt
 

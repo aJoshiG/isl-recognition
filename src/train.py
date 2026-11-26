@@ -41,12 +41,16 @@ from src.data.datasets.include import include_labels, load_include
 from src.data.preprocessing import Preprocessor
 from src.models.base import SignModel
 from src.models.gru import GRUClassifier
+from src.models.transformer import TransformerClassifier
 from src.utils import REPO_ROOT, get_device, load_config, set_seed
 
 
-def build_model(name: str, model_cfg: dict[str, Any], in_features: int, num_classes: int) -> SignModel:
+def build_model(name: str, model_cfg: dict[str, Any], in_features: int, num_classes: int,
+                max_frames: int = 64) -> SignModel:
     if name == "gru":
         return GRUClassifier(in_features, num_classes, **model_cfg["gru"])
+    if name == "transformer":
+        return TransformerClassifier(in_features, num_classes, max_frames=max_frames, **model_cfg["transformer"])
     raise ValueError(f"unknown model: {name}")
 
 
@@ -105,7 +109,7 @@ def main() -> None:
                           num_workers=train_cfg["num_workers"], drop_last=False)
     val_dl = DataLoader(val_ds, batch_size=256, shuffle=False, num_workers=0)
 
-    model = build_model(args.model, model_cfg, pre.feature_dim, len(labels)).to(device)
+    model = build_model(args.model, model_cfg, pre.feature_dim, len(labels), pre.num_frames).to(device)
     n_params = sum(p.numel() for p in model.parameters())
     print(f"{args.model}: {n_params / 1e6:.2f}M parameters")
 
