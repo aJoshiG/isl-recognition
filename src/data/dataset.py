@@ -41,9 +41,12 @@ class LandmarkDataset(Dataset):
     """
 
     def __init__(self, records: list[ClipRecord], pre: Preprocessor,
-                 augmenter: Augmenter | None = None, seed: int = 0, cache: LandmarkCache | None = None) -> None:
+                 augmenter: Augmenter | None = None, seed: int = 0, cache: LandmarkCache | None = None,
+                 store_dtype: type = np.float32) -> None:
         """``cache``: optional :class:`LandmarkCache` keyed by ``ClipRecord.video_path``. It holds
-        the selected points only, so the result is identical to reading the files."""
+        the selected points only, so the result is identical to reading the files.
+        ``store_dtype``: dtype of the cached points in memory (float16 halves memory for large
+        datasets); every computation still runs in float32."""
         self.records = records
         self.pre = pre
         self.augmenter = augmenter
@@ -57,13 +60,13 @@ class LandmarkDataset(Dataset):
                 pts = pre.prepare_selected(cache.get(r.video_path), r.width, r.height)
             else:
                 pts = pre.prepare(load_landmarks(r.path), r.width, r.height)
-            self.points.append(flip(pts, perm) if r.mirror else pts)
+            self.points.append((flip(pts, perm) if r.mirror else pts).astype(store_dtype))
 
     def __len__(self) -> int:
         return len(self.records)
 
     def __getitem__(self, i: int) -> tuple[torch.Tensor, torch.Tensor, int]:
-        pts = self.points[i]
+        pts = self.points[i].astype(np.float32)
         if self.augmenter is not None:
             pts = self.augmenter(pts, self.rng)
         x, mask = self.pre.finalize(pts, self.records[i].fps)

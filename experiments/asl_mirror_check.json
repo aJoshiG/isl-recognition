@@ -1,0 +1,211 @@
+{
+  "checkpoint": "transformer_asl_pretrain_interrupted_e33",
+  "checkpoint_epoch": 33,
+  "q1_mirroring_effect": {
+    "rule_mirrored_val_clips": 48,
+    "top1_as_mirrored": 0.042,
+    "top1_same_clips_not_mirrored": 0.042,
+    "normal_val_sample": 300,
+    "top1_normal_as_is": 0.47,
+    "top1_normal_force_mirrored": 0.483
+  },
+  "q2_slot_geometry": {
+    "asl_train_mirror_True": {
+      "clips_with_right_slot": 198,
+      "median_x": -0.505,
+      "share_x_below_0": 1.0
+    },
+    "asl_train_mirror_False": {
+      "clips_with_right_slot": 199,
+      "median_x": -0.61,
+      "share_x_below_0": 1.0
+    },
+    "include_train_reference": {
+      "clips_with_right_slot": 200,
+      "median_x": -0.514,
+      "share_x_below_0": 0.98
+    }
+  },
+  "q3_by_length": [
+    {
+      "frames": "(0, 5]",
+      "mirrored": false,
+      "top1": 0.475,
+      "clips": 204
+    },
+    {
+      "frames": "(0, 5]",
+      "mirrored": true,
+      "top1": 0.0,
+      "clips": 4
+    },
+    {
+      "frames": "(10, 15]",
+      "mirrored": false,
+      "top1": 0.49,
+      "clips": 624
+    },
+    {
+      "frames": "(10, 15]",
+      "mirrored": true,
+      "top1": 0.0,
+      "clips": 9
+    },
+    {
+      "frames": "(15, 25]",
+      "mirrored": false,
+      "top1": 0.557,
+      "clips": 1179
+    },
+    {
+      "frames": "(15, 25]",
+      "mirrored": true,
+      "top1": 0.0,
+      "clips": 3
+    },
+    {
+      "frames": "(25, 40]",
+      "mirrored": false,
+      "top1": 0.608,
+      "clips": 1583
+    },
+    {
+      "frames": "(25, 40]",
+      "mirrored": true,
+      "top1": 0.167,
+      "clips": 6
+    },
+    {
+      "frames": "(40, 10000]",
+      "mirrored": false,
+      "top1": 0.559,
+      "clips": 3707
+    },
+    {
+      "frames": "(40, 10000]",
+      "mirrored": true,
+      "top1": 0.143,
+      "clips": 7
+    },
+    {
+      "frames": "(5, 10]",
+      "mirrored": false,
+      "top1": 0.361,
+      "clips": 1122
+    },
+    {
+      "frames": "(5, 10]",
+      "mirrored": true,
+      "top1": 0.0,
+      "clips": 19
+    }
+  ],
+  "q3_unmirrored_usual_hand_detected_lt_10pct": {
+    "clips": 168,
+    "top1": 0.185
+  },
+  "q3_median_frames": {
+    "mirrored": 11.0,
+    "not_mirrored": 35.0
+  },
+  "q4_training_breakdown": [
+    {
+      "participant_type": "left-dominant",
+      "clip": "against majority",
+      "clips": 1677,
+      "participants": 5,
+      "median_frames": 28.0,
+      "median_max_detection": 0.86,
+      "other_wrist_in_frame (sample of 40)": 0.0
+    },
+    {
+      "participant_type": "left-dominant",
+      "clip": "undecided",
+      "clips": 3067,
+      "participants": 8,
+      "median_frames": 31.0,
+      "median_max_detection": 0.17,
+      "other_wrist_in_frame (sample of 40)": null
+    },
+    {
+      "participant_type": "left-dominant",
+      "clip": "with majority",
+      "clips": 32976,
+      "participants": 8,
+      "median_frames": 27.0,
+      "median_max_detection": 0.73,
+      "other_wrist_in_frame (sample of 40)": 0.0
+    },
+    {
+      "participant_type": "mixed",
+      "clip": "against majority",
+      "clips": 1901,
+      "participants": 1,
+      "median_frames": 21.0,
+      "median_max_detection": 0.74,
+      "other_wrist_in_frame (sample of 40)": 0.0
+    },
+    {
+      "participant_type": "mixed",
+      "clip": "undecided",
+      "clips": 425,
+      "participants": 1,
+      "median_frames": 16.0,
+      "median_max_detection": 0.17,
+      "other_wrist_in_frame (sample of 40)": null
+    },
+    {
+      "participant_type": "mixed",
+      "clip": "with majority",
+      "clips": 2322,
+      "participants": 1,
+      "median_frames": 23.0,
+      "median_max_detection": 0.67,
+      "other_wrist_in_frame (sample of 40)": 0.0
+    },
+    {
+      "participant_type": "right-dominant",
+      "clip": "against majority",
+      "clips": 1141,
+      "participants": 8,
+      "median_frames": 40.0,
+      "median_max_detection": 0.71,
+      "other_wrist_in_frame (sample of 40)": 0.04
+    },
+    {
+      "participant_type": "right-dominant",
+      "clip": "undecided",
+      "clips": 5042,
+      "participants": 12,
+      "median_frames": 20.5,
+      "median_max_detection": 0.17,
+      "other_wrist_in_frame (sample of 40)": null
+    },
+    {
+      "participant_type": "right-dominant",
+      "clip": "with majority",
+      "clips": 45926,
+      "participants": 12,
+      "median_frames": 18.0,
+      "median_max_detection": 0.73,
+      "other_wrist_in_frame (sample of 40)": 0.0
+    }
+  ],
+  "q4_participant_37055": {
+    "L": {
+      "clips": 2322,
+      "median_frames": 23.0,
+      "median_max_detection": 0.67
+    },
+    "R": {
+      "clips": 1901,
+      "median_frames": 21.0,
+      "median_max_detection": 0.74
+    },
+    "-": {
+      "clips": 425,
+      "median_frames": 16.0,
+      "median_max_detection": 0.17
+    }
+  }
+}
