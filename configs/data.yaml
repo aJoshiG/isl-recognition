@@ -44,6 +44,10 @@ datasets:
   google_asl:              # Kaggle asl-signs (ASL), pretraining only
     root: data/raw/asl_signs
     index: data/landmarks/asl_signs/metadata.csv   # written by scripts/index_asl.py
+    # Landmarks were extracted by Kaggle with MediaPipe Holistic 0.9.0.1 (stated on
+    # https://www.kaggle.com/competitions/asl-signs/data), not our 0.10.21. Raw videos are not
+    # available to re-extract; documented as a limitation in the README.
+    mediapipe_version: "0.9.0.1"
     # Not stored in the parquet files. Measured in experiments/asl_distribution.py (results in
     # experiments/asl_distribution/summary.json) and frozen here on 2026-11-28.
     # Aspect: hand-bone rotation self-calibration (bias measured on INCLUDE's known 16:9) gives
