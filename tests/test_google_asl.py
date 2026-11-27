@@ -101,3 +101,27 @@ def test_mirror_is_decided_per_clip_with_participant_fallback() -> None:
     # Participant 1: two left votes, one right vote, one undecided (falls back to majority: left).
     # Participant 2: one right vote, one undecided (falls back to right).
     assert mirror_decisions(index, 0.2).tolist() == [True, True, False, True, False, False]
+
+
+def test_cache_gives_identical_points(tmp_path: Path) -> None:
+    from src.data.landmark_cache import LandmarkCache, build_cache
+    pre = Preprocessor(load_config("data")["preprocessing"])
+    rng = np.random.default_rng(3)
+    recs, lengths = [], []
+    for i, t in enumerate([7, 1, 30]):
+        raw = rng.random((t, 543, 3)).astype(np.float32)
+        raw[::3, 468:489] = np.nan  # a missing hand must survive the round trip
+        np.save(tmp_path / f"c{i}.npy", raw)
+        recs.append(ClipRecord(path=tmp_path / f"c{i}.npy", label=i, width=1944, height=2592, fps=30.0,
+                               video_path=f"clip{i}", mirror=i == 2))
+        lengths.append(t)
+    build_cache([r.path for r in recs], [r.video_path for r in recs], lengths, pre.layout.indices,
+                tmp_path / "cache", workers=2)
+    cache = LandmarkCache(tmp_path / "cache")
+    direct, cached = LandmarkDataset(recs, pre), LandmarkDataset(recs, pre, cache=cache)
+    for a, b in zip(direct.points, cached.points):
+        np.testing.assert_array_equal(a, b)
+    with pytest.raises(ValueError, match="different landmark subset"):
+        cache.check_indices(pre.layout.indices[:-1])
+    with pytest.raises(ValueError, match="index says"):
+        build_cache([recs[0].path], ["x"], [99], pre.layout.indices, tmp_path / "bad", workers=1)

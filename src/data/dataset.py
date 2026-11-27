@@ -15,6 +15,7 @@ import torch
 from torch.utils.data import Dataset
 
 from src.data.augmentation import Augmenter, flip, flip_permutation
+from src.data.landmark_cache import LandmarkCache
 from src.data.landmark_io import load_landmarks
 from src.data.preprocessing import Preprocessor
 
@@ -40,15 +41,22 @@ class LandmarkDataset(Dataset):
     """
 
     def __init__(self, records: list[ClipRecord], pre: Preprocessor,
-                 augmenter: Augmenter | None = None, seed: int = 0) -> None:
+                 augmenter: Augmenter | None = None, seed: int = 0, cache: LandmarkCache | None = None) -> None:
+        """``cache``: optional :class:`LandmarkCache` keyed by ``ClipRecord.video_path``. It holds
+        the selected points only, so the result is identical to reading the files."""
         self.records = records
         self.pre = pre
         self.augmenter = augmenter
         self.rng = np.random.default_rng(seed)
         perm = flip_permutation(pre.layout)
+        if cache is not None:
+            cache.check_indices(pre.layout.indices)
         self.points = []
         for r in records:
-            pts = pre.prepare(load_landmarks(r.path), r.width, r.height)
+            if cache is not None:
+                pts = pre.prepare_selected(cache.get(r.video_path), r.width, r.height)
+            else:
+                pts = pre.prepare(load_landmarks(r.path), r.width, r.height)
             self.points.append(flip(pts, perm) if r.mirror else pts)
 
     def __len__(self) -> int:

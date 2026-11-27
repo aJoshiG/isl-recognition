@@ -90,10 +90,14 @@ def main() -> None:
                         help="signer-independent fold k (test = fold k, val = fold k+1); default: official split")
     parser.add_argument("--run-name", required=True)
     parser.add_argument("--epochs", type=int, default=None, help="override train.yaml (e.g. for a smoke test)")
+    parser.add_argument("--trim-idle", action="store_true",
+                        help="enable preprocessing.trim_idle (cut rest frames); saved in the checkpoint")
     args = parser.parse_args()
 
     data_cfg, model_cfg, train_cfg = load_config("data"), load_config("model"), load_config("train")
     epochs = args.epochs or train_cfg["epochs"]
+    if args.trim_idle:
+        data_cfg["preprocessing"]["trim_idle"]["enabled"] = True
     set_seed(train_cfg["seed"])
     device = get_device(train_cfg["device"])
 

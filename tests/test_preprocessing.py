@@ -112,3 +112,52 @@ def test_hand_shape_ignores_where_the_hand_is(pre: Preprocessor) -> None:
     rh_shape = slice(d + 21 * pre.dims, d + 42 * pre.dims)
     np.testing.assert_allclose(a[:, rh_shape], b[:, rh_shape], atol=1e-4)
     assert not np.allclose(a[:, : pre.dims * pre.num_landmarks], b[:, : pre.dims * pre.num_landmarks])
+
+
+# --- idle-frame trimming (step 3b) -----------------------------------------------------------
+
+def _clip_with_raised_frames(pre, t: int, raised: range) -> np.ndarray:
+    """Normalised clip: shoulders on y = 0, wrists hanging 2 shoulder widths below, except
+    in ``raised`` frames, where the right wrist is at shoulder height."""
+    lay = pre.layout
+    p = np.zeros((t, pre.num_landmarks, 3), dtype=np.float32)
+    p[:, lay.l_shoulder, 0], p[:, lay.r_shoulder, 0] = 0.5, -0.5
+    p[:, [lay.l_wrist, lay.r_wrist], 1] = 2.0
+    p[list(raised), lay.r_wrist, 1] = 0.0
+    return p
+
+
+def test_trim_keeps_active_segment_plus_margin() -> None:
+    from src.data.preprocessing import active_segment, trim_idle
+    pre = Preprocessor(load_config("data")["preprocessing"])
+    p = _clip_with_raised_frames(pre, 40, range(10, 21))
+    assert active_segment(p, pre.layout, -1.35) == (10, 20)
+    out = trim_idle(p, pre.layout, -1.35, margin=2)
+    assert out.shape[0] == 15
+    np.testing.assert_array_equal(out, p[8:23])
+    # margin never runs past the clip; a clip with no raised frame is kept whole
+    assert trim_idle(_clip_with_raised_frames(pre, 12, range(0, 12)), pre.layout, -1.35, 5).shape[0] == 12
+    assert trim_idle(_clip_with_raised_frames(pre, 12, range(0)), pre.layout, -1.35, 2).shape[0] == 12
+
+
+def test_trim_matches_the_distribution_analysis_on_real_clips() -> None:
+    """The preprocessing trim must find the same segment the analysis measured (parity)."""
+    from pathlib import Path
+
+    import pandas as pd
+
+    from src.data.landmark_io import load_landmarks
+    from src.data.preprocessing import active_segment, normalize
+    root = Path(__file__).resolve().parents[1]
+    act_csv = root / "experiments/asl_distribution/include_activity.csv"
+    meta_csv = root / "data/landmarks/include/metadata.csv"
+    if not meta_csv.exists():
+        pytest.skip("INCLUDE landmarks not extracted")
+    cfg = load_config("data")["preprocessing"]
+    pre = Preprocessor(cfg)
+    act = pd.read_csv(act_csv).merge(pd.read_csv(meta_csv), on="video_path").sample(40, random_state=0)
+    for r in act.itertuples():
+        pts = normalize(pre.select(load_landmarks(root / "data/landmarks/include" / r.landmarks_path)),
+                        pre.layout, r.width, r.height)
+        seg = active_segment(pts, pre.layout, cfg["trim_idle"]["threshold"])
+        assert seg == (r.lead_idle, r.lead_idle + r.active_frames - 1), r.video_path

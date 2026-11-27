@@ -127,7 +127,7 @@ python scripts/check_env.py       # verifies PyTorch/CUDA and MediaPipe Holistic
 pytest
 ```
 
-**Version pinning:** `mediapipe==0.10.21` is pinned on purpose. INCLUDE, the Kaggle ASL data and the browser demo must all use the same Holistic landmark layout (543 points: face 468, left hand 21, pose 33, right hand 21). That pin requires `numpy<2`, which in turn caps `pandas` and `pyarrow` (see comments in `requirements.txt`).
+**Version pinning:** `mediapipe==0.10.21` is pinned on purpose: INCLUDE and the self-recorded test set are extracted with it, and the browser demo must match it as closely as possible (Phase 6: pick the MediaPipe JS release whose Holistic models correspond to 0.10.21, record the exact version, and check the landmark statistics against Python on the same video). All sources share the same Holistic landmark layout (543 points: face 468, left hand 21, pose 33, right hand 21). The Kaggle ASL landmarks were reportedly made with an older release (see [Limitations](#limitations-so-far)). The pin requires `numpy<2`, which in turn caps `pandas` and `pyarrow` (see comments in `requirements.txt`).
 
 ## Repository layout
 
@@ -207,6 +207,12 @@ The ASL files are landmarks only, so the facts below were measured from the land
 - **Dominant hand:** INCLUDE's dominant hand is MediaPipe's `right_hand` (it travels further in 87% of clips). In the ASL phone videos the non-dominant hand usually hangs below the frame, so the dominant hand is the one detected more often. **9 of 21 participants are left-dominant**, and one (37055) switches hands from clip to clip, so mirroring (with the left/right swap) is decided **per clip**: 39,931 of 94,477 clips (42%) are mirrored.
 - **Frame rate of the ASL videos:** not identifiable from landmarks. **30 fps is assumed** (the phone camera default). It only scales the velocity features, and the speed augmentation already covers 24–37 fps.
 - **Clip length:** ASL clips are short (median 22 frames) and already trimmed to the sign: 99.8% start with a hand raised. INCLUDE clips (median 62 frames) start and end at rest; **39% of INCLUDE frames are idle**. The median active segment is 37 frames (1.48 s). A frame counts as active when a wrist is above 1.35 shoulder widths below the shoulder line, a threshold calibrated on INCLUDE rest frames versus mid-clip frames (2.6% balanced error).
+
+## Limitations (so far)
+
+- **MediaPipe version of the ASL data.** The Kaggle ASL landmarks were reportedly generated with MediaPipe Holistic **0.9.0.1**, while INCLUDE and the demo use **0.10.21**. I could not confirm this from Kaggle directly: the [competition data page](https://www.kaggle.com/competitions/asl-signs/data) and the [discussion thread](https://www.kaggle.com/competitions/asl-signs/discussion/398113) do not render outside a browser. The version is attributed to the Kaggle dataset card in web-search summaries, and is stated without a source in a [third-party GitHub issue](https://github.com/Tiago-Davila/entrenamiento-modelo/issues/3). The raw ASL videos are not available to re-extract, so this is a known possible distribution shift between pretraining and fine-tuning data. The landmark layout itself matches (checked on real files). The transfer experiment measures pretraining's net effect, whatever the cause.
+- **ASL frame rate is assumed** (30 fps), not measured; see [Matching the ASL data to INCLUDE](#matching-the-asl-data-to-include).
+- Isolated signs only, limited vocabulary and signers, sensitivity to camera angle and lighting. Not a substitute for interpreters.
 
 ## Related work
 

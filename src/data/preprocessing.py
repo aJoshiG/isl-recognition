@@ -9,6 +9,11 @@ Pipeline (training augmentation, when used, goes between steps 3 and 4):
 3. **normalise**: subtract the clip's median shoulder midpoint and divide by its median
    shoulder width. Where the signer stands, and how far from the camera, no longer matter.
    (Median over the clip rather than per frame, so real torso movement is kept.)
+3b. **trim idle frames** (optional, ``trim_idle``): keep only the ACTIVE SEGMENT, from the
+   first to the last frame in which a wrist is raised above a height threshold (shoulder
+   widths below the shoulder line), plus a small margin. INCLUDE clips start and end with
+   the arms down (39% of frames); the Kaggle ASL clips are already trimmed to the sign.
+   The rule needs no "rest" reference, so the browser can apply it to a live window too.
 4. **resample or pad** to ``num_frames``: longer clips are linearly resampled down; shorter
    clips are padded and masked, NOT stretched, so the signing speed stays natural.
 5. **features** per frame: positions; velocity per second; hand shape (hand points relative
@@ -32,6 +37,7 @@ import numpy as np
 OFFSETS = {"face": 0, "left_hand": 468, "pose": 489, "right_hand": 522}
 PART_SIZES = {"face": 468, "left_hand": 21, "pose": 33, "right_hand": 21}
 POSE_L_SHOULDER, POSE_R_SHOULDER = 11, 12
+POSE_L_WRIST, POSE_R_WRIST = 15, 16
 HAND_WRIST, HAND_MIDDLE_MCP = 0, 9  # wrist and middle-finger base: a stable measure of hand size
 
 
@@ -43,6 +49,8 @@ class Layout:
     parts: dict[str, slice] = field(default_factory=dict)
     l_shoulder: int = -1
     r_shoulder: int = -1
+    l_wrist: int = -1
+    r_wrist: int = -1
 
 
 def build_layout(subset_cfg: dict[str, Any]) -> Layout:
@@ -64,6 +72,8 @@ def build_layout(subset_cfg: dict[str, Any]) -> Layout:
     layout = Layout(np.array(indices), parts)
     layout.l_shoulder = parts["pose"].start + pose_local.index(POSE_L_SHOULDER)
     layout.r_shoulder = parts["pose"].start + pose_local.index(POSE_R_SHOULDER)
+    layout.l_wrist = parts["pose"].start + pose_local.index(POSE_L_WRIST)
+    layout.r_wrist = parts["pose"].start + pose_local.index(POSE_R_WRIST)
     return layout
 
 
@@ -89,6 +99,30 @@ def normalize(points: np.ndarray, layout: Layout, width: int, height: int) -> np
     if not np.isfinite(scale) or scale < 1e-6:
         scale = 1.0
     return (p - centre) / scale
+
+
+def active_segment(points: np.ndarray, layout: Layout, threshold: float) -> tuple[int, int] | None:
+    """(first, last) frame in which a pose wrist is above ``threshold``, or None.
+
+    Works on NORMALISED points (unit = shoulder width, image y pointing down). Height is
+    measured from each frame's own shoulder midpoint, so leaning does not count as signing.
+    """
+    mid_y = (points[:, layout.l_shoulder, 1] + points[:, layout.r_shoulder, 1]) / 2
+    wrist_y = points[:, [layout.l_wrist, layout.r_wrist], 1]
+    with np.errstate(invalid="ignore"):
+        height = mid_y[:, None] - wrist_y
+        active = np.nanmax(np.where(np.isnan(height), -np.inf, height), axis=1) >= threshold
+    idx = np.flatnonzero(active)
+    return (int(idx[0]), int(idx[-1])) if idx.size else None
+
+
+def trim_idle(points: np.ndarray, layout: Layout, threshold: float, margin: int) -> np.ndarray:
+    """Step 3b: cut the rest frames before and after the active segment (keeping ``margin``).
+    A clip with no active frame (e.g. a sign made entirely below the threshold) is kept whole."""
+    seg = active_segment(points, layout, threshold)
+    if seg is None:
+        return points
+    return points[max(0, seg[0] - margin) : seg[1] + margin + 1]
 
 
 def resample_or_pad(points: np.ndarray, num_frames: int) -> tuple[np.ndarray, np.ndarray, float]:
@@ -140,6 +174,7 @@ class Preprocessor:
         self.dims = 3 if cfg["use_z"] else 2
         self.feats = cfg["features"]
         self.clip_value = float(cfg.get("clip_value", 10.0))
+        self.trim = cfg.get("trim_idle") or {"enabled": False}
 
     @property
     def num_landmarks(self) -> int:
@@ -160,8 +195,15 @@ class Preprocessor:
         return raw[:, self.layout.indices]
 
     def prepare(self, raw: np.ndarray, width: int, height: int) -> np.ndarray:
-        """Steps 1-3: the normalised landmarks that augmentation operates on."""
-        return normalize(self.select(raw), self.layout, width, height)
+        """Steps 1-3b: the normalised (optionally trimmed) landmarks that augmentation operates on."""
+        return self.prepare_selected(self.select(raw), width, height)
+
+    def prepare_selected(self, selected: np.ndarray, width: int, height: int) -> np.ndarray:
+        """Steps 2-3b on points already selected (e.g. read from a :mod:`landmark_cache`)."""
+        pts = normalize(selected, self.layout, width, height)
+        if self.trim["enabled"]:
+            pts = trim_idle(pts, self.layout, float(self.trim["threshold"]), int(self.trim["margin_frames"]))
+        return pts
 
     def finalize(self, points: np.ndarray, fps: float) -> tuple[np.ndarray, np.ndarray]:
         """Steps 4-6: normalised ``[T, L, 3]`` -> ``(x [N, F] float32, mask [N] bool)``."""

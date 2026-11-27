@@ -142,4 +142,11 @@ preprocessing:
     velocity: true         # per SECOND (uses fps), so 25 fps INCLUDE and 30 fps webcams agree
     hand_shape: true       # hand points relative to the wrist, scaled by hand size
     presence: true         # 1/0 per hand: was it detected in this frame
-  clip_value: 10.0         # features are clipped to +/- this (guards against tracking glitches)
+  clip_value: 10.0
+  # Step 3b, cut rest frames around the active segment (experiments/asl_distribution.py).
+  # threshold: a wrist must be above (shoulder line - 1.35 shoulder widths), calibrated on
+  # INCLUDE rest vs mid-clip frames. OFF until the signer-CV ablation decides (Phase 5).
+  trim_idle:
+    enabled: false
+    threshold: -1.35
+    margin_frames: 2         # features are clipped to +/- this (guards against tracking glitches)
