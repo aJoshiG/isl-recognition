@@ -14,18 +14,22 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset
 
-from src.data.augmentation import Augmenter
+from src.data.augmentation import Augmenter, flip, flip_permutation
+from src.data.landmark_io import load_landmarks
 from src.data.preprocessing import Preprocessor
 
 
 @dataclass(frozen=True)
 class ClipRecord:
-    path: Path        # .npy file, [T, 543, 3] MediaPipe Holistic landmarks, NaN = missing
+    path: Path        # .npy or .parquet file, [T, 543, 3] MediaPipe Holistic landmarks, NaN = missing
     label: int
     width: int        # source video size, for the aspect-ratio correction
     height: int
     fps: float
     video_path: str = ""
+    # Mirror the clip (negate x, swap left/right) before anything else. Used to turn a
+    # left-handed signer into a right-handed one so all data shares one dominant hand.
+    mirror: bool = False
 
 
 class LandmarkDataset(Dataset):
@@ -41,7 +45,11 @@ class LandmarkDataset(Dataset):
         self.pre = pre
         self.augmenter = augmenter
         self.rng = np.random.default_rng(seed)
-        self.points = [pre.prepare(np.load(r.path), r.width, r.height) for r in records]
+        perm = flip_permutation(pre.layout)
+        self.points = []
+        for r in records:
+            pts = pre.prepare(load_landmarks(r.path), r.width, r.height)
+            self.points.append(flip(pts, perm) if r.mirror else pts)
 
     def __len__(self) -> int:
         return len(self.records)

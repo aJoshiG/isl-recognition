@@ -1,0 +1,92 @@
+"""Google ASL (Kaggle parquet) loading: row placement, gaps, mirroring, config guards."""
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from src.data.augmentation import flip, flip_permutation
+from src.data.dataset import ClipRecord, LandmarkDataset
+from src.data.datasets.google_asl import load_google_asl, participant_split
+from src.data.landmark_io import PART_OFFSETS, PART_SIZES, load_landmarks, read_parquet_landmarks
+from src.data.preprocessing import Preprocessor
+from src.utils import load_config
+
+ROOT = Path(__file__).resolve().parents[1]
+SAMPLE = ROOT / "data/raw/asl_signs/sample/train_landmark_files/16069/1002113535.parquet"
+
+
+def _long_df(frames: list[int], seed: int = 0) -> tuple[pd.DataFrame, dict]:
+    """A Kaggle-style long table with known values; the right hand is missing in the 2nd frame."""
+    rng = np.random.default_rng(seed)
+    rows, truth = [], {}
+    for f in frames:
+        for part, n in PART_SIZES.items():
+            for i in range(n):
+                xyz = rng.random(3)
+                if part == "right_hand" and f == frames[1]:
+                    xyz = np.full(3, np.nan)
+                truth[(f, PART_OFFSETS[part] + i)] = xyz
+                rows.append({"frame": f, "row_id": f"{f}-{part}-{i}", "type": part,
+                             "landmark_index": i, "x": xyz[0], "y": xyz[1], "z": xyz[2]})
+    df = pd.DataFrame(rows).sample(frac=1.0, random_state=seed)  # shuffle: order must not matter
+    return df, truth
+
+
+def test_parquet_rows_land_in_the_right_slots(tmp_path: Path) -> None:
+    df, truth = _long_df([5, 6, 8])
+    path = tmp_path / "clip.parquet"
+    df.to_parquet(path)
+    arr = read_parquet_landmarks(path)
+    assert arr.shape == (4, 543, 3) and arr.dtype == np.float32
+    for (f, col), xyz in truth.items():
+        np.testing.assert_allclose(arr[f - 5, col], xyz.astype(np.float32), equal_nan=True)
+    assert np.isnan(arr[2]).all()  # frame 7 is absent from the file: a NaN frame keeps the timing
+    assert np.isnan(arr[1, 522:543]).all() and not np.isnan(arr[1, :522]).any()
+
+
+def test_parquet_rejects_duplicates_and_unknown_parts(tmp_path: Path) -> None:
+    df, _ = _long_df([0, 1])
+    dup = tmp_path / "dup.parquet"
+    pd.concat([df, df.head(1)]).to_parquet(dup)
+    with pytest.raises(ValueError, match="duplicate"):
+        read_parquet_landmarks(dup)
+    bad = tmp_path / "bad.parquet"
+    df.assign(type=df["type"].replace("pose", "body")).to_parquet(bad)
+    with pytest.raises(ValueError, match="unknown landmark types"):
+        read_parquet_landmarks(bad)
+
+
+@pytest.mark.skipif(not SAMPLE.exists(), reason="Kaggle sample file not downloaded")
+def test_real_kaggle_file_matches_its_rows() -> None:
+    df = pd.read_parquet(SAMPLE)
+    arr = load_landmarks(SAMPLE)
+    assert arr.shape == (df.frame.max() - df.frame.min() + 1, 543, 3)
+    for r in df.sample(200, random_state=0).itertuples():
+        got = arr[r.frame - df.frame.min(), PART_OFFSETS[r.type] + r.landmark_index]
+        np.testing.assert_allclose(got, np.float32([r.x, r.y, r.z]), equal_nan=True)
+
+
+def test_mirror_flag_flips_the_clip(tmp_path: Path) -> None:
+    pre = Preprocessor(load_config("data")["preprocessing"])
+    raw = np.random.default_rng(1).random((20, 543, 3)).astype(np.float32)
+    np.save(tmp_path / "c.npy", raw)
+    rec = ClipRecord(path=tmp_path / "c.npy", label=0, width=1080, height=1920, fps=30.0)
+    plain = LandmarkDataset([rec], pre).points[0]
+    mirrored = LandmarkDataset([ClipRecord(**{**rec.__dict__, "mirror": True})], pre).points[0]
+    np.testing.assert_allclose(mirrored, flip(plain, flip_permutation(pre.layout)))
+
+
+def test_split_is_by_whole_participant() -> None:
+    index = pd.DataFrame({"participant_id": [1, 1, 2, 3, 3]})
+    split = participant_split(index, [3])
+    assert split.tolist() == ["train", "train", "train", "val", "val"]
+    with pytest.raises(ValueError):
+        participant_split(index, [99])
+
+
+def test_loader_refuses_unmeasured_frame_size() -> None:
+    cfg = {**load_config("data")["datasets"]["google_asl"], "frame_size": None}
+    with pytest.raises(ValueError, match="frame_size"):
+        load_google_asl(cfg, "train")
