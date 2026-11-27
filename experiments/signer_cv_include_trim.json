@@ -1,0 +1,121 @@
+{
+  "subset": "include",
+  "num_folds": 5,
+  "trim_idle": true,
+  "models": {
+    "transformer": {
+      "parameters": 1346565,
+      "top1_mean": 0.7785,
+      "top1_std": 0.0388,
+      "top5_mean": 0.9235,
+      "pooled_top1": 0.7781,
+      "pooled_top1_95ci": [
+        0.7654,
+        0.7903
+      ],
+      "pooled_clips": 4276,
+      "folds": [
+        {
+          "fold": 0,
+          "clips": 836,
+          "top1": 0.7955,
+          "top5": 0.9199,
+          "mean_per_class_top1": 0.7902,
+          "best_val_top1": 0.8043,
+          "best_epoch": 148,
+          "by_handedness": {
+            "one": {
+              "n": 331,
+              "top1": 0.7583
+            },
+            "two": {
+              "n": 505,
+              "top1": 0.8198
+            }
+          },
+          "correct": 665
+        },
+        {
+          "fold": 1,
+          "clips": 971,
+          "top1": 0.7621,
+          "top5": 0.9104,
+          "mean_per_class_top1": 0.7673,
+          "best_val_top1": 0.7694,
+          "best_epoch": 174,
+          "by_handedness": {
+            "one": {
+              "n": 397,
+              "top1": 0.7683
+            },
+            "two": {
+              "n": 574,
+              "top1": 0.7578
+            }
+          },
+          "correct": 740
+        },
+        {
+          "fold": 2,
+          "clips": 824,
+          "top1": 0.824,
+          "top5": 0.9563,
+          "mean_per_class_top1": 0.8243,
+          "best_val_top1": 0.7543,
+          "best_epoch": 156,
+          "by_handedness": {
+            "one": {
+              "n": 283,
+              "top1": 0.8092
+            },
+            "two": {
+              "n": 541,
+              "top1": 0.8318
+            }
+          },
+          "correct": 679
+        },
+        {
+          "fold": 3,
+          "clips": 818,
+          "top1": 0.7213,
+          "top5": 0.8949,
+          "mean_per_class_top1": 0.7478,
+          "best_val_top1": 0.7848,
+          "best_epoch": 149,
+          "by_handedness": {
+            "one": {
+              "n": 380,
+              "top1": 0.6342
+            },
+            "two": {
+              "n": 438,
+              "top1": 0.7968
+            }
+          },
+          "correct": 590
+        },
+        {
+          "fold": 4,
+          "clips": 827,
+          "top1": 0.7896,
+          "top5": 0.9359,
+          "mean_per_class_top1": 0.7758,
+          "best_val_top1": 0.8038,
+          "best_epoch": 170,
+          "by_handedness": {
+            "one": {
+              "n": 383,
+              "top1": 0.7911
+            },
+            "two": {
+              "n": 444,
+              "top1": 0.7883
+            }
+          },
+          "correct": 653
+        }
+      ]
+    }
+  }
+}

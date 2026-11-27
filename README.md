@@ -115,6 +115,22 @@ Source: [`experiments/signer_cv_include.json`](experiments/signer_cv_include.jso
 - **Two-handed signs are slightly easier:** 75.3% / 76.8% (GRU / Transformer) vs. 72.0% / 72.5% for one-handed.
 - **Per-signer accuracy** ranges from 49–55% (S16) to 100%, ignoring the two signers with only 4–5 clips. S16 is again the hardest signer, as on INCLUDE-50.
 
+### Trimming idle frames (full INCLUDE, unseen signers, Transformer)
+
+INCLUDE clips start and end with the arms down: 39% of all frames are idle (see [Matching the ASL data to INCLUDE](#matching-the-asl-data-to-include)). The optional preprocessing step `trim_idle` keeps only the **active segment**: from the first to the last frame in which a wrist is above a fixed height (1.35 shoulder widths below the shoulder line), plus 2 frames on each side. The rule needs no "rest" reference, so the browser demo can apply the same rule to a live window. It was tested on the same signer folds, seed and hyperparameters as above. The decision rule was fixed before the run: adopt only if pooled accuracy does not drop and no low-body sign (`skirt`, `dress`, `pant`, `fall`, the signs with the smallest active share) loses more than 2 test clips.
+
+| Transformer | Top-1, mean ± std over folds | Pooled top-1, 4,276 clips | Per fold |
+|---|---|---|---|
+| No trimming | 75.1% ± 4.0 | 75.0% (73.7–76.3%) | 76.2, 71.9, 81.3, 71.4, 74.9 |
+| **Trimming** | **77.9% ± 3.9** | **77.8%** (76.5–79.0%) | 79.6, 76.2, 82.4, 72.1, 79.0 |
+
+Source: [`experiments/trim_ablation_include.json`](experiments/trim_ablation_include.json), [`experiments/signer_cv_include_trim.json`](experiments/signer_cv_include_trim.json).
+
+- **+2.8 points, higher in all 5 folds.** On the same clips, only the untrimmed model is wrong on 338 and only the trimmed one on 219 (exact McNemar p = 5×10⁻⁷).
+- **The low-body signs did not get worse:** `skirt` 18/19 → 18/19, `dress` 2/20 → 2/20, `pant` 17/20 → 20/20, `fall` 1/15 → 1/15.
+- Single seed per setting; the consistency over folds and the paired test make noise an unlikely explanation.
+- **Adopted:** `trim_idle` is on for all later runs (ASL pretraining, transfer experiment, demo). The earlier tables were made without it and are kept as recorded; the GRU was not re-run.
+
 ## Setup
 
 Requires Python 3.10 or 3.11. Tested on Windows 11 with an RTX 4060 Laptop GPU (8 GB) and CUDA 12.6 PyTorch.

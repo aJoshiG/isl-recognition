@@ -70,7 +70,7 @@ def main() -> None:
     result = {
         "baseline": base, "trim": trim,
         "pooled_change": round(trim["pooled_top1"] - base["pooled_top1"], 4),
-        "mcnemar": {"only_baseline_wrong": only_base, "only_trim_wrong": only_trim, "p_exact": round(p, 4)},
+        "mcnemar": {"only_baseline_wrong": only_base, "only_trim_wrong": only_trim, "p_exact": float(f"{p:.2g}")},
         "at_risk_signs": at_risk,
         "largest_losses": [{"sign": s, "change_clips": d, "n": sign_b[s][1]} for d, s in changes[:8]],
         "largest_gains": [{"sign": s, "change_clips": d, "n": sign_b[s][1]} for d, s in changes[::-1][:8]],

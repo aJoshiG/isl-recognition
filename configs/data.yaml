@@ -145,8 +145,11 @@ preprocessing:
   clip_value: 10.0
   # Step 3b, cut rest frames around the active segment (experiments/asl_distribution.py).
   # threshold: a wrist must be above (shoulder line - 1.35 shoulder widths), calibrated on
-  # INCLUDE rest vs mid-clip frames. OFF until the signer-CV ablation decides (Phase 5).
+  # INCLUDE rest vs mid-clip frames. ON since 2026-11-28: on the full-INCLUDE signer folds
+  # (Transformer) it raised pooled top-1 from 75.0% to 77.8% (higher in all 5 folds, McNemar
+  # p = 5e-7) without hurting the low-body signs (experiments/trim_ablation_include.json).
+  # Runs before 2026-11-28 were made with it off (their checkpoints record their settings).
   trim_idle:
-    enabled: false
+    enabled: true
     threshold: -1.35
     margin_frames: 2         # features are clipped to +/- this (guards against tracking glitches)
