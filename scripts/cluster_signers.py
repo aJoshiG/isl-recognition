@@ -184,6 +184,17 @@ def cmd_apply(_: argparse.Namespace) -> None:
     missing = mapping.outfit[mapping.person.str.strip() == ""].tolist()
     if missing:
         sys.exit(f"outfit_to_person.csv: no person given for {missing}")
+    # Follow chains (e.g. O31 -> O30 -> O3) so every outfit maps to its root person.
+    parent = dict(zip(mapping.outfit, mapping.person.str.strip()))
+    def root(o: str) -> str:
+        seen = []
+        while parent.get(o, o) != o:
+            if o in seen:
+                sys.exit(f"outfit_to_person.csv: cycle {seen + [o]}")
+            seen.append(o)
+            o = parent[o]
+        return o
+    mapping["person"] = mapping.outfit.map(root)
     # Anonymous IDs S1, S2, ... in order of each person's first appearance.
     m = outfits.merge(mapping, on="outfit", how="left")
     first = m.groupby("person").file_number.min().sort_values()

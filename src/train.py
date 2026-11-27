@@ -1,8 +1,9 @@
-"""Train a sign classifier on INCLUDE (official split). Never touches the test set.
+"""Train a sign classifier on INCLUDE (official or signer-independent split). Never touches the test set.
 
 Usage:
   python -m src.train --model gru --subset include50 --run-name gru_include50
   python -m src.train --model gru --subset include50 --exclude-holdout --run-name gru_include50_fewshot
+  python -m src.train --model transformer --fold 0 --run-name transformer_include50_si_f0   # signer-independent
 
 Writes:
   checkpoints/<run>/best.pt            best epoch by VALIDATION accuracy (gitignored)
@@ -85,6 +86,8 @@ def main() -> None:
     parser.add_argument("--subset", default="include50", choices=["include50", "include"])
     parser.add_argument("--exclude-holdout", action="store_true",
                         help="train WITHOUT the frozen few-shot holdout signs")
+    parser.add_argument("--fold", type=int, default=None,
+                        help="signer-independent fold k (test = fold k, val = fold k+1); default: official split")
     parser.add_argument("--run-name", required=True)
     parser.add_argument("--epochs", type=int, default=None, help="override train.yaml (e.g. for a smoke test)")
     args = parser.parse_args()
@@ -99,9 +102,9 @@ def main() -> None:
         exclude = data_cfg["splits"]["fewshot_holdout"][args.subset]["signs"]
     labels = include_labels(args.subset, exclude)
     pre = Preprocessor(data_cfg["preprocessing"])
-    train_ds = LandmarkDataset(load_include(args.subset, "train", labels), pre,
+    train_ds = LandmarkDataset(load_include(args.subset, "train", labels, args.fold), pre,
                                Augmenter(train_cfg["augmentation"], pre.layout), seed=train_cfg["seed"])
-    val_ds = LandmarkDataset(load_include(args.subset, "val", labels), pre)
+    val_ds = LandmarkDataset(load_include(args.subset, "val", labels, args.fold), pre)
     print(f"{len(labels)} classes | train {len(train_ds)} | val {len(val_ds)} | features {pre.feature_dim} | {device}")
 
     g = torch.Generator().manual_seed(train_cfg["seed"])
@@ -154,7 +157,7 @@ def main() -> None:
         if improved:
             best = {"top1": val["top1"], "top5": val["top5"], "loss": val["loss"], "epoch": epoch}
             torch.save({"model": args.model, "model_cfg": model_cfg[args.model], "state_dict": model.state_dict(),
-                        "labels": labels, "subset": args.subset, "excluded_signs": exclude or [],
+                        "labels": labels, "subset": args.subset, "fold": args.fold, "excluded_signs": exclude or [],
                         "preprocessing": data_cfg["preprocessing"], "train_cfg": train_cfg, "epoch": epoch},
                        ckpt_dir / "best.pt")
         if epoch == 1 or epoch % 10 == 0 or improved:
@@ -167,7 +170,7 @@ def main() -> None:
     writer.close()
 
     summary = {
-        "run": args.run_name, "model": args.model, "subset": args.subset, "num_classes": len(labels),
+        "run": args.run_name, "model": args.model, "subset": args.subset, "fold": args.fold, "num_classes": len(labels),
         "excluded_signs": exclude or [], "train_clips": len(train_ds), "val_clips": len(val_ds),
         "parameters": n_params, "epochs_run": epoch, "best_epoch": best["epoch"],
         "best_val": {k: round(v, 4) for k, v in best.items() if k != "epoch"},

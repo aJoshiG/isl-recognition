@@ -1,0 +1,959 @@
+video_path,label_key,signer,group,fold
+Adjectives/1. loud/MVI_5177.MOV,loud,S18,G17,3
+Adjectives/1. loud/MVI_5178.MOV,loud,S18,G17,3
+Adjectives/1. loud/MVI_5179.MOV,loud,S18,G17,3
+Adjectives/1. loud/MVI_5257.MOV,loud,S20,G18,4
+Adjectives/1. loud/MVI_5258.MOV,loud,S20,G18,4
+Adjectives/1. loud/MVI_5259.MOV,loud,S20,G18,4
+Adjectives/1. loud/MVI_5335.MOV,loud,S21,G3,0
+Adjectives/1. loud/MVI_5336.MOV,loud,S21,G3,0
+Adjectives/1. loud/MVI_5337.MOV,loud,S21,G3,0
+Adjectives/1. loud/MVI_9289.MOV,loud,S25,G20,1
+Adjectives/1. loud/MVI_9290.MOV,loud,S25,G20,1
+Adjectives/1. loud/MVI_9291.MOV,loud,S25,G20,1
+Adjectives/1. loud/MVI_9368.MOV,loud,S26,G13,2
+Adjectives/1. loud/MVI_9369.MOV,loud,S26,G13,2
+Adjectives/1. loud/MVI_9370.MOV,loud,S26,G13,2
+Adjectives/1. loud/MVI_9448.MOV,loud,S27,G21,4
+Adjectives/1. loud/MVI_9449.MOV,loud,S27,G21,4
+Adjectives/1. loud/MVI_9450.MOV,loud,S27,G21,4
+Adjectives/1. loud/MVI_9534.MOV,loud,S28,G22,3
+Adjectives/1. loud/MVI_9535.MOV,loud,S28,G22,3
+Adjectives/1. loud/MVI_9536.MOV,loud,S28,G22,3
+Adjectives/2. quiet/MVI_5180.MOV,quiet,S18,G17,3
+Adjectives/2. quiet/MVI_5181.MOV,quiet,S18,G17,3
+Adjectives/2. quiet/MVI_5182.MOV,quiet,S18,G17,3
+Adjectives/2. quiet/MVI_5260.MOV,quiet,S20,G18,4
+Adjectives/2. quiet/MVI_5261.MOV,quiet,S20,G18,4
+Adjectives/2. quiet/MVI_5262.MOV,quiet,S20,G18,4
+Adjectives/2. quiet/MVI_5338.MOV,quiet,S21,G3,0
+Adjectives/2. quiet/MVI_5339.MOV,quiet,S21,G3,0
+Adjectives/2. quiet/MVI_5340.MOV,quiet,S21,G3,0
+Adjectives/2. quiet/MVI_9292.MOV,quiet,S25,G20,1
+Adjectives/2. quiet/MVI_9293.MOV,quiet,S25,G20,1
+Adjectives/2. quiet/MVI_9294.MOV,quiet,S25,G20,1
+Adjectives/2. quiet/MVI_9371.MOV,quiet,S26,G13,2
+Adjectives/2. quiet/MVI_9372.MOV,quiet,S26,G13,2
+Adjectives/2. quiet/MVI_9373.MOV,quiet,S26,G13,2
+Adjectives/2. quiet/MVI_9451.MOV,quiet,S27,G21,4
+Adjectives/2. quiet/MVI_9452.MOV,quiet,S27,G21,4
+Adjectives/2. quiet/MVI_9453.MOV,quiet,S27,G21,4
+Adjectives/2. quiet/MVI_9537.MOV,quiet,S28,G22,3
+Adjectives/2. quiet/MVI_9538.MOV,quiet,S28,G22,3
+Adjectives/2. quiet/MVI_9539.MOV,quiet,S28,G22,3
+Adjectives/3. happy/MVI_5183.MOV,happy,S18,G17,3
+Adjectives/3. happy/MVI_5184.MOV,happy,S18,G17,3
+Adjectives/3. happy/MVI_5185.MOV,happy,S18,G17,3
+Adjectives/3. happy/MVI_5263.MOV,happy,S20,G18,4
+Adjectives/3. happy/MVI_5264.MOV,happy,S20,G18,4
+Adjectives/3. happy/MVI_5265.MOV,happy,S20,G18,4
+Adjectives/3. happy/MVI_5341.MOV,happy,S21,G3,0
+Adjectives/3. happy/MVI_5342.MOV,happy,S21,G3,0
+Adjectives/3. happy/MVI_5343.MOV,happy,S21,G3,0
+Adjectives/3. happy/MVI_9295.MOV,happy,S25,G20,1
+Adjectives/3. happy/MVI_9296.MOV,happy,S25,G20,1
+Adjectives/3. happy/MVI_9297.MOV,happy,S25,G20,1
+Adjectives/3. happy/MVI_9374.MOV,happy,S26,G13,2
+Adjectives/3. happy/MVI_9375.MOV,happy,S26,G13,2
+Adjectives/3. happy/MVI_9376.MOV,happy,S26,G13,2
+Adjectives/3. happy/MVI_9454.MOV,happy,S27,G21,4
+Adjectives/3. happy/MVI_9455.MOV,happy,S27,G21,4
+Adjectives/3. happy/MVI_9456.MOV,happy,S27,G21,4
+Adjectives/3. happy/MVI_9540.MOV,happy,S28,G22,3
+Adjectives/3. happy/MVI_9541.MOV,happy,S28,G22,3
+Adjectives/3. happy/MVI_9542.MOV,happy,S28,G22,3
+Adjectives/78. long/MVI_5106.MOV,long,S18,G17,3
+Adjectives/78. long/MVI_5107.MOV,long,S18,G17,3
+Adjectives/78. long/MVI_5108.MOV,long,S18,G17,3
+Adjectives/78. long/MVI_5186.MOV,long,S20,G18,4
+Adjectives/78. long/MVI_5187.MOV,long,S20,G18,4
+Adjectives/78. long/MVI_5188.MOV,long,S20,G18,4
+Adjectives/78. long/MVI_5266.MOV,long,S21,G3,0
+Adjectives/78. long/MVI_5267.MOV,long,S21,G3,0
+Adjectives/78. long/MVI_5268.MOV,long,S21,G3,0
+Adjectives/78. long/MVI_9217.MOV,long,S25,G20,1
+Adjectives/78. long/MVI_9218.MOV,long,S25,G20,1
+Adjectives/78. long/MVI_9219.MOV,long,S25,G20,1
+Adjectives/78. long/MVI_9298.MOV,long,S26,G13,2
+Adjectives/78. long/MVI_9299.MOV,long,S26,G13,2
+Adjectives/78. long/MVI_9300.MOV,long,S26,G13,2
+Adjectives/78. long/MVI_9377.MOV,long,S27,G21,4
+Adjectives/78. long/MVI_9378.MOV,long,S27,G21,4
+Adjectives/78. long/MVI_9379.MOV,long,S27,G21,4
+Adjectives/78. long/MVI_9458.MOV,long,S28,G22,3
+Adjectives/78. long/MVI_9459.MOV,long,S28,G22,3
+Adjectives/78. long/MVI_9460.MOV,long,S28,G22,3
+Adjectives/79. short/MVI_5110.MOV,short,S18,G17,3
+Adjectives/79. short/MVI_5111.MOV,short,S18,G17,3
+Adjectives/79. short/MVI_5112.MOV,short,S18,G17,3
+Adjectives/79. short/MVI_5189.MOV,short,S20,G18,4
+Adjectives/79. short/MVI_5190.MOV,short,S20,G18,4
+Adjectives/79. short/MVI_5191.MOV,short,S20,G18,4
+Adjectives/79. short/MVI_5269.MOV,short,S21,G3,0
+Adjectives/79. short/MVI_5270.MOV,short,S21,G3,0
+Adjectives/79. short/MVI_5271.MOV,short,S21,G3,0
+Adjectives/79. short/MVI_9220.MOV,short,S25,G20,1
+Adjectives/79. short/MVI_9221.MOV,short,S25,G20,1
+Adjectives/79. short/MVI_9222.MOV,short,S25,G20,1
+Adjectives/79. short/MVI_9301.MOV,short,S26,G13,2
+Adjectives/79. short/MVI_9302.MOV,short,S26,G13,2
+Adjectives/79. short/MVI_9303.MOV,short,S26,G13,2
+Adjectives/79. short/MVI_9380.MOV,short,S27,G21,4
+Adjectives/79. short/MVI_9381.MOV,short,S27,G21,4
+Adjectives/79. short/MVI_9382.MOV,short,S27,G21,4
+Adjectives/79. short/MVI_9461.MOV,short,S28,G22,3
+Adjectives/79. short/MVI_9462.MOV,short,S28,G22,3
+Adjectives/79. short/MVI_9463.MOV,short,S28,G22,3
+Adjectives/79. short/extra/MVI_5192.MOV,short,S20,G18,4
+Adjectives/83. big large/MVI_5123.MOV,biglarge,S18,G17,3
+Adjectives/83. big large/MVI_5124.MOV,biglarge,S18,G17,3
+Adjectives/83. big large/MVI_5125.MOV,biglarge,S18,G17,3
+Adjectives/83. big large/MVI_5203.MOV,biglarge,S20,G18,4
+Adjectives/83. big large/MVI_5204.MOV,biglarge,S20,G18,4
+Adjectives/83. big large/MVI_5205.MOV,biglarge,S20,G18,4
+Adjectives/83. big large/MVI_5283.MOV,biglarge,S21,G3,0
+Adjectives/83. big large/MVI_5284.MOV,biglarge,S21,G3,0
+Adjectives/83. big large/MVI_5285.MOV,biglarge,S21,G3,0
+Adjectives/83. big large/MVI_9233.MOV,biglarge,S25,G20,1
+Adjectives/83. big large/MVI_9234.MOV,biglarge,S25,G20,1
+Adjectives/83. big large/MVI_9235.MOV,biglarge,S25,G20,1
+Adjectives/83. big large/MVI_9316.MOV,biglarge,S26,G13,2
+Adjectives/83. big large/MVI_9317.MOV,biglarge,S26,G13,2
+Adjectives/83. big large/MVI_9318.MOV,biglarge,S26,G13,2
+Adjectives/83. big large/MVI_9394.MOV,biglarge,S27,G21,4
+Adjectives/83. big large/MVI_9395.MOV,biglarge,S27,G21,4
+Adjectives/83. big large/MVI_9396.MOV,biglarge,S27,G21,4
+Adjectives/83. big large/MVI_9475.MOV,biglarge,S28,G22,3
+Adjectives/83. big large/MVI_9476.MOV,biglarge,S28,G22,3
+Adjectives/83. big large/MVI_9477.MOV,biglarge,S28,G22,3
+Adjectives/84. small little/MVI_5126.MOV,smalllittle,S18,G17,3
+Adjectives/84. small little/MVI_5127.MOV,smalllittle,S18,G17,3
+Adjectives/84. small little/MVI_5128.MOV,smalllittle,S18,G17,3
+Adjectives/84. small little/MVI_5206.MOV,smalllittle,S20,G18,4
+Adjectives/84. small little/MVI_5207.MOV,smalllittle,S20,G18,4
+Adjectives/84. small little/MVI_5208.MOV,smalllittle,S20,G18,4
+Adjectives/84. small little/MVI_5286.MOV,smalllittle,S21,G3,0
+Adjectives/84. small little/MVI_5287.MOV,smalllittle,S21,G3,0
+Adjectives/84. small little/MVI_5288.MOV,smalllittle,S21,G3,0
+Adjectives/84. small little/MVI_9236.MOV,smalllittle,S25,G20,1
+Adjectives/84. small little/MVI_9237.MOV,smalllittle,S25,G20,1
+Adjectives/84. small little/MVI_9238.MOV,smalllittle,S25,G20,1
+Adjectives/84. small little/MVI_9319.MOV,smalllittle,S26,G13,2
+Adjectives/84. small little/MVI_9320.MOV,smalllittle,S26,G13,2
+Adjectives/84. small little/MVI_9321.MOV,smalllittle,S26,G13,2
+Adjectives/84. small little/MVI_9397.MOV,smalllittle,S27,G21,4
+Adjectives/84. small little/MVI_9398.MOV,smalllittle,S27,G21,4
+Adjectives/84. small little/MVI_9400.MOV,smalllittle,S27,G21,4
+Adjectives/84. small little/MVI_9478.MOV,smalllittle,S28,G22,3
+Adjectives/84. small little/MVI_9479.MOV,smalllittle,S28,G22,3
+Adjectives/84. small little/MVI_9480.MOV,smalllittle,S28,G22,3
+Adjectives/84. small little/extra/MVI_5209.MOV,smalllittle,S20,G18,4
+Adjectives/87. hot/MVI_5136.MOV,hot,S18,G17,3
+Adjectives/87. hot/MVI_5137.MOV,hot,S18,G17,3
+Adjectives/87. hot/MVI_5138.MOV,hot,S18,G17,3
+Adjectives/87. hot/MVI_5216.MOV,hot,S20,G18,4
+Adjectives/87. hot/MVI_5217.MOV,hot,S20,G18,4
+Adjectives/87. hot/MVI_5218.MOV,hot,S20,G18,4
+Adjectives/87. hot/MVI_5295.MOV,hot,S21,G3,0
+Adjectives/87. hot/MVI_5296.MOV,hot,S21,G3,0
+Adjectives/87. hot/MVI_5297.MOV,hot,S21,G3,0
+Adjectives/87. hot/MVI_9247.MOV,hot,S25,G20,1
+Adjectives/87. hot/MVI_9248.MOV,hot,S25,G20,1
+Adjectives/87. hot/MVI_9249.MOV,hot,S25,G20,1
+Adjectives/87. hot/MVI_9328.MOV,hot,S26,G13,2
+Adjectives/87. hot/MVI_9329.MOV,hot,S26,G13,2
+Adjectives/87. hot/MVI_9330.MOV,hot,S26,G13,2
+Adjectives/87. hot/MVI_9408.MOV,hot,S27,G21,4
+Adjectives/87. hot/MVI_9409.MOV,hot,S27,G21,4
+Adjectives/87. hot/MVI_9410.MOV,hot,S27,G21,4
+Adjectives/87. hot/MVI_9487.MOV,hot,S28,G22,3
+Adjectives/87. hot/MVI_9488.MOV,hot,S28,G22,3
+Adjectives/87. hot/MVI_9489.MOV,hot,S28,G22,3
+Adjectives/91. new/MVI_5148.MOV,new,S18,G17,3
+Adjectives/91. new/MVI_5150.MOV,new,S18,G17,3
+Adjectives/91. new/MVI_5151.MOV,new,S18,G17,3
+Adjectives/91. new/MVI_5229.MOV,new,S20,G18,4
+Adjectives/91. new/MVI_5230.MOV,new,S20,G18,4
+Adjectives/91. new/MVI_5231.MOV,new,S20,G18,4
+Adjectives/91. new/MVI_5307.MOV,new,S21,G3,0
+Adjectives/91. new/MVI_5308.MOV,new,S21,G3,0
+Adjectives/91. new/MVI_5309.MOV,new,S21,G3,0
+Adjectives/91. new/MVI_9259.MOV,new,S25,G20,1
+Adjectives/91. new/MVI_9260.MOV,new,S25,G20,1
+Adjectives/91. new/MVI_9261.MOV,new,S25,G20,1
+Adjectives/91. new/MVI_9340.MOV,new,S26,G13,2
+Adjectives/91. new/MVI_9341.MOV,new,S26,G13,2
+Adjectives/91. new/MVI_9342.MOV,new,S26,G13,2
+Adjectives/91. new/MVI_9421.MOV,new,S27,G21,4
+Adjectives/91. new/MVI_9422.MOV,new,S27,G21,4
+Adjectives/91. new/MVI_9423.MOV,new,S27,G21,4
+Adjectives/91. new/MVI_9500.MOV,new,S28,G22,3
+Adjectives/91. new/MVI_9501.MOV,new,S28,G22,3
+Adjectives/91. new/MVI_9502.MOV,new,S28,G22,3
+Adjectives/94. good/MVI_5158.MOV,good,S18,G17,3
+Adjectives/94. good/MVI_5159.MOV,good,S18,G17,3
+Adjectives/94. good/MVI_5160.MOV,good,S18,G17,3
+Adjectives/94. good/MVI_5238.MOV,good,S20,G18,4
+Adjectives/94. good/MVI_5239.MOV,good,S20,G18,4
+Adjectives/94. good/MVI_5240.MOV,good,S20,G18,4
+Adjectives/94. good/MVI_5316.MOV,good,S21,G3,0
+Adjectives/94. good/MVI_5317.MOV,good,S21,G3,0
+Adjectives/94. good/MVI_5318.MOV,good,S21,G3,0
+Adjectives/94. good/MVI_9268.MOV,good,S25,G20,1
+Adjectives/94. good/MVI_9269.MOV,good,S25,G20,1
+Adjectives/94. good/MVI_9270.MOV,good,S25,G20,1
+Adjectives/94. good/MVI_9349.MOV,good,S26,G13,2
+Adjectives/94. good/MVI_9350.MOV,good,S26,G13,2
+Adjectives/94. good/MVI_9351.MOV,good,S26,G13,2
+Adjectives/94. good/MVI_9430.MOV,good,S27,G21,4
+Adjectives/94. good/MVI_9431.MOV,good,S27,G21,4
+Adjectives/94. good/MVI_9432.MOV,good,S27,G21,4
+Adjectives/94. good/MVI_9510.MOV,good,S28,G22,3
+Adjectives/94. good/MVI_9511.MOV,good,S28,G22,3
+Adjectives/94. good/MVI_9512.MOV,good,S28,G22,3
+Adjectives/97. dry/MVI_5167.MOV,dry,S18,G17,3
+Adjectives/97. dry/MVI_5168.MOV,dry,S18,G17,3
+Adjectives/97. dry/MVI_5169.MOV,dry,S18,G17,3
+Adjectives/97. dry/MVI_5248.MOV,dry,S20,G18,4
+Adjectives/97. dry/MVI_5249.MOV,dry,S20,G18,4
+Adjectives/97. dry/MVI_5250.MOV,dry,S20,G18,4
+Adjectives/97. dry/MVI_5326.MOV,dry,S21,G3,0
+Adjectives/97. dry/MVI_5327.MOV,dry,S21,G3,0
+Adjectives/97. dry/MVI_5328.MOV,dry,S21,G3,0
+Adjectives/97. dry/MVI_9277.MOV,dry,S25,G20,1
+Adjectives/97. dry/MVI_9278.MOV,dry,S25,G20,1
+Adjectives/97. dry/MVI_9279.MOV,dry,S25,G20,1
+Adjectives/97. dry/MVI_9359.MOV,dry,S26,G13,2
+Adjectives/97. dry/MVI_9360.MOV,dry,S26,G13,2
+Adjectives/97. dry/MVI_9361.MOV,dry,S26,G13,2
+Adjectives/97. dry/MVI_9439.MOV,dry,S27,G21,4
+Adjectives/97. dry/MVI_9440.MOV,dry,S27,G21,4
+Adjectives/97. dry/MVI_9441.MOV,dry,S27,G21,4
+Adjectives/97. dry/MVI_9521.MOV,dry,S28,G22,3
+Adjectives/97. dry/MVI_9522.MOV,dry,S28,G22,3
+Adjectives/97. dry/MVI_9523.MOV,dry,S28,G22,3
+Animals/1. Dog/MVI_2978.MOV,dog,S5,G5,1
+Animals/1. Dog/MVI_2979.MOV,dog,S5,G5,1
+Animals/1. Dog/MVI_2980.MOV,dog,S5,G5,1
+Animals/1. Dog/MVI_3002.MOV,dog,S6,G6,4
+Animals/1. Dog/MVI_3003.MOV,dog,S6,G6,4
+Animals/1. Dog/MVI_3004.MOV,dog,S6,G6,4
+Animals/1. Dog/MVI_3028.MOV,dog,S7,G7,4
+Animals/1. Dog/MVI_3029.MOV,dog,S7,G7,4
+Animals/1. Dog/MVI_3030.MOV,dog,S7,G7,4
+Animals/1. Dog/MVI_3059.MOV,dog,S8,G8,3
+Animals/1. Dog/MVI_3060.MOV,dog,S8,G8,3
+Animals/1. Dog/MVI_3061.MOV,dog,S8,G8,3
+Animals/1. Dog/MVI_3085.MOV,dog,S9,G9,0
+Animals/1. Dog/MVI_3086.MOV,dog,S9,G9,0
+Animals/1. Dog/MVI_3087.MOV,dog,S9,G9,0
+Animals/1. Dog/MVI_4146.MOV,dog,S3,G3,0
+Animals/1. Dog/MVI_4147.MOV,dog,S3,G3,0
+Animals/1. Dog/MVI_4148.MOV,dog,S3,G3,0
+Animals/1. Dog/MVI_8560.MP4,dog,S22,G19,2
+Animals/1. Dog/MVI_8561.MP4,dog,S22,G19,2
+Animals/4. Bird/Extra/MVI_3041.MOV,bird,S7,G7,4
+Animals/4. Bird/Extra/MVI_3042.MOV,bird,S7,G7,4
+Animals/4. Bird/Extra/MVI_3043.MOV,bird,S7,G7,4
+Animals/4. Bird/Extra/MVI_3044.MOV,bird,S7,G7,4
+Animals/4. Bird/Extra/MVI_3045.MOV,bird,S7,G7,4
+Animals/4. Bird/MVI_2987.MOV,bird,S5,G5,1
+Animals/4. Bird/MVI_2988.MOV,bird,S5,G5,1
+Animals/4. Bird/MVI_2989.MOV,bird,S5,G5,1
+Animals/4. Bird/MVI_3011.MOV,bird,S6,G6,4
+Animals/4. Bird/MVI_3012.MOV,bird,S6,G6,4
+Animals/4. Bird/MVI_3013.MOV,bird,S6,G6,4
+Animals/4. Bird/MVI_3037.MOV,bird,S7,G7,4
+Animals/4. Bird/MVI_3038.MOV,bird,S7,G7,4
+Animals/4. Bird/MVI_3040.MOV,bird,S7,G7,4
+Animals/4. Bird/MVI_3070.MOV,bird,S8,G8,3
+Animals/4. Bird/MVI_3071.MOV,bird,S8,G8,3
+Animals/4. Bird/MVI_3072.MOV,bird,S8,G8,3
+Animals/4. Bird/MVI_3094.MOV,bird,S9,G9,0
+Animals/4. Bird/MVI_3095.MOV,bird,S9,G9,0
+Animals/4. Bird/MVI_3096.MOV,bird,S9,G9,0
+Animals/4. Bird/MVI_4155.MOV,bird,S3,G3,0
+Animals/4. Bird/MVI_4156.MOV,bird,S3,G3,0
+Animals/4. Bird/MVI_4157.MOV,bird,S3,G3,0
+Animals/4. Bird/MVI_8567.MP4,bird,S22,G19,2
+Animals/4. Bird/MVI_8568.MP4,bird,S22,G19,2
+Animals/5. Cow/MVI_2990.MOV,cow,S5,G5,1
+Animals/5. Cow/MVI_2991.MOV,cow,S5,G5,1
+Animals/5. Cow/MVI_2992.MOV,cow,S5,G5,1
+Animals/5. Cow/MVI_3015.MOV,cow,S6,G6,4
+Animals/5. Cow/MVI_3016.MOV,cow,S6,G6,4
+Animals/5. Cow/MVI_3017.MOV,cow,S6,G6,4
+Animals/5. Cow/MVI_3046.MOV,cow,S7,G7,4
+Animals/5. Cow/MVI_3047.MOV,cow,S7,G7,4
+Animals/5. Cow/MVI_3048.MOV,cow,S7,G7,4
+Animals/5. Cow/MVI_3049.MOV,cow,S7,G7,4
+Animals/5. Cow/MVI_3073.MOV,cow,S8,G8,3
+Animals/5. Cow/MVI_3074.MOV,cow,S8,G8,3
+Animals/5. Cow/MVI_3075.MOV,cow,S8,G8,3
+Animals/5. Cow/MVI_3097.MOV,cow,S9,G9,0
+Animals/5. Cow/MVI_3098.MOV,cow,S9,G9,0
+Animals/5. Cow/MVI_3099.MOV,cow,S9,G9,0
+Animals/5. Cow/MVI_4158.MOV,cow,S3,G3,0
+Animals/5. Cow/MVI_4159.MOV,cow,S3,G3,0
+Animals/5. Cow/MVI_4160.MOV,cow,S3,G3,0
+Animals/5. Cow/MVI_8569.MP4,cow,S22,G19,2
+Animals/5. Cow/MVI_8570.MP4,cow,S22,G19,2
+Clothes/37. Hat/MVI_3688.MOV,hat,S14,G14,1
+Clothes/37. Hat/MVI_3690.MOV,hat,S14,G14,1
+Clothes/37. Hat/MVI_3691.MOV,hat,S14,G14,1
+Clothes/37. Hat/MVI_3835.MOV,hat,S15,G15,4
+Clothes/37. Hat/MVI_3836.MOV,hat,S15,G15,4
+Clothes/37. Hat/MVI_3837.MOV,hat,S15,G15,4
+Clothes/37. Hat/MVI_3984.MOV,hat,S16,G16,1
+Clothes/37. Hat/MVI_3985.MOV,hat,S16,G16,1
+Clothes/37. Hat/MVI_3986.MOV,hat,S16,G16,1
+Clothes/37. Hat/MVI_4197.MOV,hat,S3,G3,0
+Clothes/37. Hat/MVI_4865.MOV,hat,S3,G3,0
+Clothes/37. Hat/MVI_4866.MOV,hat,S3,G3,0
+Clothes/37. Hat/MVI_4867.MOV,hat,S3,G3,0
+Clothes/37. Hat/MVI_5006.MOV,hat,S4,G4,3
+Clothes/37. Hat/MVI_5007.MOV,hat,S4,G4,3
+Clothes/37. Hat/MVI_5008.MOV,hat,S4,G4,3
+Clothes/37. Hat/MVI_5154.MOV,hat,S19,G13,2
+Clothes/37. Hat/MVI_5155.MOV,hat,S19,G13,2
+Clothes/37. Hat/MVI_5156.MOV,hat,S19,G13,2
+Clothes/37. Hat/MVI_8600.MP4,hat,S22,G19,2
+Clothes/42. T-Shirt/MVI_3704.MOV,tshirt,S14,G14,1
+Clothes/42. T-Shirt/MVI_3705.MOV,tshirt,S14,G14,1
+Clothes/42. T-Shirt/MVI_3706.MOV,tshirt,S14,G14,1
+Clothes/42. T-Shirt/MVI_3850.MOV,tshirt,S15,G15,4
+Clothes/42. T-Shirt/MVI_3851.MOV,tshirt,S15,G15,4
+Clothes/42. T-Shirt/MVI_3852.MOV,tshirt,S15,G15,4
+Clothes/42. T-Shirt/MVI_4002.MOV,tshirt,S16,G16,1
+Clothes/42. T-Shirt/MVI_4003.MOV,tshirt,S16,G16,1
+Clothes/42. T-Shirt/MVI_4004.MOV,tshirt,S16,G16,1
+Clothes/42. T-Shirt/MVI_4202.MOV,tshirt,S3,G3,0
+Clothes/42. T-Shirt/MVI_4881.MOV,tshirt,S3,G3,0
+Clothes/42. T-Shirt/MVI_4882.MOV,tshirt,S3,G3,0
+Clothes/42. T-Shirt/MVI_4883.MOV,tshirt,S3,G3,0
+Clothes/42. T-Shirt/MVI_5021.MOV,tshirt,S4,G4,3
+Clothes/42. T-Shirt/MVI_5022.MOV,tshirt,S4,G4,3
+Clothes/42. T-Shirt/MVI_5023.MOV,tshirt,S4,G4,3
+Clothes/42. T-Shirt/MVI_5169.MOV,tshirt,S19,G13,2
+Clothes/42. T-Shirt/MVI_5170.MOV,tshirt,S19,G13,2
+Clothes/42. T-Shirt/MVI_5171.MOV,tshirt,S19,G13,2
+Clothes/42. T-Shirt/MVI_8606.MP4,tshirt,S22,G19,2
+Clothes/44. Shoes/MVI_3710.MOV,shoes,S14,G14,1
+Clothes/44. Shoes/MVI_3711.MOV,shoes,S14,G14,1
+Clothes/44. Shoes/MVI_3712.MOV,shoes,S14,G14,1
+Clothes/44. Shoes/MVI_3856.MOV,shoes,S15,G15,4
+Clothes/44. Shoes/MVI_3857.MOV,shoes,S15,G15,4
+Clothes/44. Shoes/MVI_3858.MOV,shoes,S15,G15,4
+Clothes/44. Shoes/MVI_4008.MOV,shoes,S16,G16,1
+Clothes/44. Shoes/MVI_4009.MOV,shoes,S16,G16,1
+Clothes/44. Shoes/MVI_4010.MOV,shoes,S16,G16,1
+Clothes/44. Shoes/MVI_4204.MOV,shoes,S3,G3,0
+Clothes/44. Shoes/MVI_4887.MOV,shoes,S3,G3,0
+Clothes/44. Shoes/MVI_4888.MOV,shoes,S3,G3,0
+Clothes/44. Shoes/MVI_4889.MOV,shoes,S3,G3,0
+Clothes/44. Shoes/MVI_5028.MOV,shoes,S4,G4,3
+Clothes/44. Shoes/MVI_5029.MOV,shoes,S4,G4,3
+Clothes/44. Shoes/MVI_5030.MOV,shoes,S4,G4,3
+Clothes/44. Shoes/MVI_5175.MOV,shoes,S19,G13,2
+Clothes/44. Shoes/MVI_5176.MOV,shoes,S19,G13,2
+Clothes/44. Shoes/MVI_5177.MOV,shoes,S19,G13,2
+Clothes/44. Shoes/MVI_8608.MP4,shoes,S22,G19,2
+Colours/47. Red/MVI_3719.MOV,red,S14,G14,1
+Colours/47. Red/MVI_3720.MOV,red,S14,G14,1
+Colours/47. Red/MVI_3721.MOV,red,S14,G14,1
+Colours/47. Red/MVI_3866.MOV,red,S15,G15,4
+Colours/47. Red/MVI_3867.MOV,red,S15,G15,4
+Colours/47. Red/MVI_3868.MOV,red,S15,G15,4
+Colours/47. Red/MVI_4017.MOV,red,S16,G16,1
+Colours/47. Red/MVI_4018.MOV,red,S16,G16,1
+Colours/47. Red/MVI_4019.MOV,red,S16,G16,1
+Colours/47. Red/MVI_4207.MOV,red,S3,G3,0
+Colours/47. Red/MVI_4897.MOV,red,S3,G3,0
+Colours/47. Red/MVI_4898.MOV,red,S3,G3,0
+Colours/47. Red/MVI_4899.MOV,red,S3,G3,0
+Colours/47. Red/MVI_5037.MOV,red,S4,G4,3
+Colours/47. Red/MVI_5038.MOV,red,S4,G4,3
+Colours/47. Red/MVI_5039.MOV,red,S4,G4,3
+Colours/47. Red/MVI_5184.MOV,red,S19,G13,2
+Colours/47. Red/MVI_5185.MOV,red,S19,G13,2
+Colours/47. Red/MVI_5186.MOV,red,S19,G13,2
+Colours/47. Red/MVI_8612.MP4,red,S22,G19,2
+Colours/54. Black/MVI_3740.MOV,black,S14,G14,1
+Colours/54. Black/MVI_3741.MOV,black,S14,G14,1
+Colours/54. Black/MVI_3742.MOV,black,S14,G14,1
+Colours/54. Black/MVI_3887.MOV,black,S15,G15,4
+Colours/54. Black/MVI_3888.MOV,black,S15,G15,4
+Colours/54. Black/MVI_3889.MOV,black,S15,G15,4
+Colours/54. Black/MVI_4039.MOV,black,S16,G16,1
+Colours/54. Black/MVI_4040.MOV,black,S16,G16,1
+Colours/54. Black/MVI_4041.MOV,black,S16,G16,1
+Colours/54. Black/MVI_4215.MOV,black,S3,G3,0
+Colours/54. Black/MVI_4918.MOV,black,S3,G3,0
+Colours/54. Black/MVI_4919.MOV,black,S3,G3,0
+Colours/54. Black/MVI_4920.MOV,black,S3,G3,0
+Colours/54. Black/MVI_5058.MOV,black,S4,G4,3
+Colours/54. Black/MVI_5059.MOV,black,S4,G4,3
+Colours/54. Black/MVI_5060.MOV,black,S4,G4,3
+Colours/54. Black/MVI_5206.MOV,black,S19,G13,2
+Colours/54. Black/MVI_5207.MOV,black,S19,G13,2
+Colours/54. Black/MVI_5208.MOV,black,S19,G13,2
+Colours/54. Black/MVI_8619.MP4,black,S22,G19,2
+Colours/55. White/MVI_3743.MOV,white,S14,G14,1
+Colours/55. White/MVI_3744.MOV,white,S14,G14,1
+Colours/55. White/MVI_3745.MOV,white,S14,G14,1
+Colours/55. White/MVI_3890.MOV,white,S15,G15,4
+Colours/55. White/MVI_3891.MOV,white,S15,G15,4
+Colours/55. White/MVI_3892.MOV,white,S15,G15,4
+Colours/55. White/MVI_4042.MOV,white,S16,G16,1
+Colours/55. White/MVI_4043.MOV,white,S16,G16,1
+Colours/55. White/MVI_4044.MOV,white,S16,G16,1
+Colours/55. White/MVI_4216.MOV,white,S3,G3,0
+Colours/55. White/MVI_4921.MOV,white,S3,G3,0
+Colours/55. White/MVI_4922.MOV,white,S3,G3,0
+Colours/55. White/MVI_4923.MOV,white,S3,G3,0
+Colours/55. White/MVI_5061.MOV,white,S4,G4,3
+Colours/55. White/MVI_5062.MOV,white,S4,G4,3
+Colours/55. White/MVI_5063.MOV,white,S4,G4,3
+Colours/55. White/MVI_5209.MOV,white,S19,G13,2
+Colours/55. White/MVI_5210.MOV,white,S19,G13,2
+Colours/55. White/MVI_5211.MOV,white,S19,G13,2
+Colours/55. White/MVI_8620.MP4,white,S22,G19,2
+Days_and_Time/67. Monday/MVI_4591.MOV,monday,S17,G6,4
+Days_and_Time/67. Monday/MVI_4592.MOV,monday,S17,G6,4
+Days_and_Time/67. Monday/MVI_4593.MOV,monday,S17,G6,4
+Days_and_Time/67. Monday/MVI_4594.MOV,monday,S17,G6,4
+Days_and_Time/67. Monday/MVI_5009.MOV,monday,S11,G11,3
+Days_and_Time/67. Monday/MVI_5010.MOV,monday,S11,G11,3
+Days_and_Time/67. Monday/MVI_5011.MOV,monday,S11,G11,3
+Days_and_Time/67. Monday/MVI_5446.MOV,monday,S3,G3,0
+Days_and_Time/67. Monday/MVI_5447.MOV,monday,S3,G3,0
+Days_and_Time/67. Monday/MVI_5448.MOV,monday,S3,G3,0
+Days_and_Time/67. Monday/MVI_5449.MOV,monday,S3,G3,0
+Days_and_Time/67. Monday/MVI_9142.MP4,monday,S23,G14,1
+Days_and_Time/67. Monday/MVI_9143.MP4,monday,S23,G14,1
+Days_and_Time/67. Monday/MVI_9144.MP4,monday,S23,G14,1
+Days_and_Time/78. Year/MVI_4635.MOV,year,S17,G6,4
+Days_and_Time/78. Year/MVI_4636.MOV,year,S17,G6,4
+Days_and_Time/78. Year/MVI_4637.MOV,year,S17,G6,4
+Days_and_Time/78. Year/MVI_4638.MOV,year,S17,G6,4
+Days_and_Time/78. Year/MVI_5047.MOV,year,S11,G11,3
+Days_and_Time/78. Year/MVI_5048.MOV,year,S11,G11,3
+Days_and_Time/78. Year/MVI_5049.MOV,year,S11,G11,3
+Days_and_Time/78. Year/MVI_5491.MOV,year,S3,G3,0
+Days_and_Time/78. Year/MVI_5492.MOV,year,S3,G3,0
+Days_and_Time/78. Year/MVI_5493.MOV,year,S3,G3,0
+Days_and_Time/78. Year/MVI_5494.MOV,year,S3,G3,0
+Days_and_Time/78. Year/MVI_9175.MP4,year,S23,G14,1
+Days_and_Time/78. Year/MVI_9176.MP4,year,S23,G14,1
+Days_and_Time/78. Year/MVI_9177.MP4,year,S23,G14,1
+Days_and_Time/78. Year/MVI_9178.MP4,year,S23,G14,1
+Days_and_Time/86. Time/MVI_4667.MOV,time,S17,G6,4
+Days_and_Time/86. Time/MVI_4668.MOV,time,S17,G6,4
+Days_and_Time/86. Time/MVI_4669.MOV,time,S17,G6,4
+Days_and_Time/86. Time/MVI_4670.MOV,time,S17,G6,4
+Days_and_Time/86. Time/MVI_5077.MOV,time,S11,G11,3
+Days_and_Time/86. Time/MVI_5078.MOV,time,S11,G11,3
+Days_and_Time/86. Time/MVI_5079.MOV,time,S11,G11,3
+Days_and_Time/86. Time/MVI_5524.MOV,time,S3,G3,0
+Days_and_Time/86. Time/MVI_5525.MOV,time,S3,G3,0
+Days_and_Time/86. Time/MVI_5526.MOV,time,S3,G3,0
+Days_and_Time/86. Time/MVI_5527.MOV,time,S3,G3,0
+Days_and_Time/86. Time/MVI_9201.MP4,time,S23,G14,1
+Days_and_Time/86. Time/MVI_9202.MP4,time,S23,G14,1
+Days_and_Time/86. Time/MVI_9203.MP4,time,S23,G14,1
+Days_and_Time/86. Time/MVI_9204.MP4,time,S23,G14,1
+Electronics/53. Fan/MVI_4532.MOV,fan,S17,G6,4
+Electronics/53. Fan/MVI_4533.MOV,fan,S17,G6,4
+Electronics/53. Fan/MVI_4534.MOV,fan,S17,G6,4
+Electronics/53. Fan/MVI_4535.MOV,fan,S17,G6,4
+Electronics/53. Fan/MVI_4536.MOV,fan,S17,G6,4
+Electronics/53. Fan/MVI_4964.MOV,fan,S11,G11,3
+Electronics/53. Fan/MVI_4965.MOV,fan,S11,G11,3
+Electronics/53. Fan/MVI_4966.MOV,fan,S11,G11,3
+Electronics/53. Fan/MVI_5387.MOV,fan,S3,G3,0
+Electronics/53. Fan/MVI_5388.MOV,fan,S3,G3,0
+Electronics/53. Fan/MVI_5389.MOV,fan,S3,G3,0
+Electronics/53. Fan/MVI_5390.MOV,fan,S3,G3,0
+Electronics/53. Fan/MVI_9097.MP4,fan,S23,G14,1
+Electronics/53. Fan/MVI_9098.MP4,fan,S23,G14,1
+Electronics/53. Fan/MVI_9099.MP4,fan,S23,G14,1
+Electronics/54. Cell phone/MVI_4537.MOV,cellphone,S17,G6,4
+Electronics/54. Cell phone/MVI_4538.MOV,cellphone,S17,G6,4
+Electronics/54. Cell phone/MVI_4539.MOV,cellphone,S17,G6,4
+Electronics/54. Cell phone/MVI_4540.MOV,cellphone,S17,G6,4
+Electronics/54. Cell phone/MVI_4967.MOV,cellphone,S11,G11,3
+Electronics/54. Cell phone/MVI_4968.MOV,cellphone,S11,G11,3
+Electronics/54. Cell phone/MVI_4969.MOV,cellphone,S11,G11,3
+Electronics/54. Cell phone/MVI_5391.MOV,cellphone,S3,G3,0
+Electronics/54. Cell phone/MVI_5392.MOV,cellphone,S3,G3,0
+Electronics/54. Cell phone/MVI_5393.MOV,cellphone,S3,G3,0
+Electronics/54. Cell phone/MVI_5394.MOV,cellphone,S3,G3,0
+Electronics/54. Cell phone/MVI_9100.MP4,cellphone,S23,G14,1
+Electronics/54. Cell phone/MVI_9101.MP4,cellphone,S23,G14,1
+Electronics/54. Cell phone/MVI_9102.MP4,cellphone,S23,G14,1
+Greetings/48. Hello/MVI_0029.MOV,hello,S1,G1,1
+Greetings/48. Hello/MVI_0030.MOV,hello,S1,G1,1
+Greetings/48. Hello/MVI_0031.MOV,hello,S1,G1,1
+Greetings/48. Hello/MVI_0032.MOV,hello,S1,G1,1
+Greetings/48. Hello/MVI_0037.MOV,hello,S3,G3,0
+Greetings/48. Hello/MVI_0038.MOV,hello,S3,G3,0
+Greetings/48. Hello/MVI_0039.MOV,hello,S3,G3,0
+Greetings/48. Hello/MVI_0089.MOV,hello,S4,G4,3
+Greetings/48. Hello/MVI_0090.MOV,hello,S4,G4,3
+Greetings/48. Hello/MVI_0091.MOV,hello,S4,G4,3
+Greetings/48. Hello/MVI_9914.MOV,hello,S29,G13,2
+Greetings/48. Hello/MVI_9915.MOV,hello,S29,G13,2
+Greetings/48. Hello/MVI_9916.MOV,hello,S29,G13,2
+Greetings/48. Hello/MVI_9917.MOV,hello,S29,G13,2
+Greetings/48. Hello/MVI_9954.MOV,hello,S30,G23,2
+Greetings/48. Hello/MVI_9955.MOV,hello,S30,G23,2
+Greetings/48. Hello/MVI_9956.MOV,hello,S30,G23,2
+Greetings/48. Hello/MVI_9957.MOV,hello,S30,G23,2
+Greetings/48. Hello/MVI_9982.MOV,hello,S2,G2,2
+Greetings/48. Hello/MVI_9983.MOV,hello,S2,G2,2
+Greetings/48. Hello/MVI_9984.MOV,hello,S2,G2,2
+Greetings/51. Good Morning/MVI_0042.MOV,goodmorning,S1,G1,1
+Greetings/51. Good Morning/MVI_0043.MOV,goodmorning,S1,G1,1
+Greetings/51. Good Morning/MVI_0044.MOV,goodmorning,S1,G1,1
+Greetings/51. Good Morning/MVI_0045.MOV,goodmorning,S1,G1,1
+Greetings/51. Good Morning/MVI_0046.MOV,goodmorning,S3,G3,0
+Greetings/51. Good Morning/MVI_0047.MOV,goodmorning,S3,G3,0
+Greetings/51. Good Morning/MVI_0048.MOV,goodmorning,S3,G3,0
+Greetings/51. Good Morning/MVI_0098.MOV,goodmorning,S4,G4,3
+Greetings/51. Good Morning/MVI_0099.MOV,goodmorning,S4,G4,3
+Greetings/51. Good Morning/MVI_0100.MOV,goodmorning,S4,G4,3
+Greetings/51. Good Morning/MVI_9932.MOV,goodmorning,S29,G13,2
+Greetings/51. Good Morning/MVI_9933.MOV,goodmorning,S29,G13,2
+Greetings/51. Good Morning/MVI_9934.MOV,goodmorning,S29,G13,2
+Greetings/51. Good Morning/MVI_9935.MOV,goodmorning,S29,G13,2
+Greetings/51. Good Morning/MVI_9968.MOV,goodmorning,S30,G23,2
+Greetings/51. Good Morning/MVI_9969.MOV,goodmorning,S30,G23,2
+Greetings/51. Good Morning/MVI_9970.MOV,goodmorning,S30,G23,2
+Greetings/51. Good Morning/MVI_9971.MOV,goodmorning,S30,G23,2
+Greetings/51. Good Morning/MVI_9991.MOV,goodmorning,S2,G2,2
+Greetings/51. Good Morning/MVI_9992.MOV,goodmorning,S2,G2,2
+Greetings/51. Good Morning/MVI_9993.MOV,goodmorning,S2,G2,2
+Greetings/55. Thank you/MVI_0006.MOV,thankyou,S2,G2,2
+Greetings/55. Thank you/MVI_0007.MOV,thankyou,S2,G2,2
+Greetings/55. Thank you/MVI_0008.MOV,thankyou,S2,G2,2
+Greetings/55. Thank you/MVI_0058.MOV,thankyou,S3,G3,0
+Greetings/55. Thank you/MVI_0059.MOV,thankyou,S3,G3,0
+Greetings/55. Thank you/MVI_0060.MOV,thankyou,S3,G3,0
+Greetings/55. Thank you/MVI_0060_.MOV,thankyou,S1,G1,1
+Greetings/55. Thank you/MVI_0061.MOV,thankyou,S1,G1,1
+Greetings/55. Thank you/MVI_0062.MOV,thankyou,S1,G1,1
+Greetings/55. Thank you/MVI_0063.MOV,thankyou,S1,G1,1
+Greetings/55. Thank you/MVI_0111.MOV,thankyou,S4,G4,3
+Greetings/55. Thank you/MVI_0112.MOV,thankyou,S4,G4,3
+Greetings/55. Thank you/MVI_0113.MOV,thankyou,S4,G4,3
+Greetings/55. Thank you/MVI_9948.MOV,thankyou,S29,G13,2
+Greetings/55. Thank you/MVI_9949.MOV,thankyou,S29,G13,2
+Greetings/55. Thank you/MVI_9950.MOV,thankyou,S29,G13,2
+Greetings/55. Thank you/MVI_9951.MOV,thankyou,S29,G13,2
+Greetings/55. Thank you/MVI_9984.MOV,thankyou,S30,G23,2
+Greetings/55. Thank you/MVI_9985.MOV,thankyou,S30,G23,2
+Greetings/55. Thank you/MVI_9986.MOV,thankyou,S30,G23,2
+Greetings/55. Thank you/MVI_9987.MOV,thankyou,S30,G23,2
+Home/28. Window/MVI_4362.MOV,window,S3,G3,0
+Home/28. Window/MVI_4363.MOV,window,S3,G3,0
+Home/28. Window/MVI_4364.MOV,window,S3,G3,0
+Home/28. Window/MVI_4365.MOV,window,S3,G3,0
+Home/28. Window/MVI_4881.MOV,window,S11,G11,3
+Home/28. Window/MVI_4882.MOV,window,S11,G11,3
+Home/28. Window/MVI_4883.MOV,window,S11,G11,3
+Home/28. Window/MVI_8766.MP4,window,S22,G19,2
+Home/28. Window/MVI_8767.MP4,window,S22,G19,2
+Home/28. Window/MVI_8768.MP4,window,S22,G19,2
+Home/28. Window/MVI_8769.MP4,window,S22,G19,2
+Home/28. Window/MVI_9013.MP4,window,S24,G14,1
+Home/28. Window/MVI_9014.MP4,window,S24,G14,1
+Home/28. Window/MVI_9015.MP4,window,S24,G14,1
+Home/34. Pen/MVI_4387.MOV,pen,S3,G3,0
+Home/34. Pen/MVI_4388.MOV,pen,S3,G3,0
+Home/34. Pen/MVI_4389.MOV,pen,S3,G3,0
+Home/34. Pen/MVI_4390.MOV,pen,S3,G3,0
+Home/34. Pen/MVI_4906.MOV,pen,S11,G11,3
+Home/34. Pen/MVI_4907.MOV,pen,S11,G11,3
+Home/34. Pen/MVI_4908.MOV,pen,S11,G11,3
+Home/34. Pen/MVI_8791.MP4,pen,S22,G19,2
+Home/34. Pen/MVI_8793.MP4,pen,S22,G19,2
+Home/34. Pen/MVI_8794.MP4,pen,S22,G19,2
+Home/34. Pen/MVI_8795.MP4,pen,S22,G19,2
+Home/34. Pen/MVI_9032.MP4,pen,S24,G14,1
+Home/34. Pen/MVI_9033.MP4,pen,S24,G14,1
+Home/34. Pen/MVI_9034.MP4,pen,S24,G14,1
+Home/40. Paint/MVI_4412.MOV,paint,S3,G3,0
+Home/40. Paint/MVI_4413.MOV,paint,S3,G3,0
+Home/40. Paint/MVI_4414.MOV,paint,S3,G3,0
+Home/40. Paint/MVI_4415.MOV,paint,S3,G3,0
+Home/40. Paint/MVI_4926.MOV,paint,S11,G11,3
+Home/40. Paint/MVI_4927.MOV,paint,S11,G11,3
+Home/40. Paint/MVI_4928.MOV,paint,S11,G11,3
+Home/40. Paint/MVI_8817.MP4,paint,S22,G19,2
+Home/40. Paint/MVI_8818.MP4,paint,S22,G19,2
+Home/40. Paint/MVI_8819.MP4,paint,S22,G19,2
+Home/40. Paint/MVI_8820.MP4,paint,S22,G19,2
+Home/40. Paint/MVI_8821.MP4,paint,S22,G19,2
+Home/40. Paint/MVI_9051.MP4,paint,S24,G14,1
+Home/40. Paint/MVI_9052.MP4,paint,S24,G14,1
+Home/40. Paint/MVI_9053.MP4,paint,S24,G14,1
+Jobs/84. Teacher/MVI_4457.MOV,teacher,S17,G6,4
+Jobs/84. Teacher/MVI_4458.MOV,teacher,S17,G6,4
+Jobs/84. Teacher/MVI_4459.MOV,teacher,S17,G6,4
+Jobs/84. Teacher/MVI_4460.MOV,teacher,S17,G6,4
+Jobs/84. Teacher/MVI_4744.MOV,teacher,S11,G11,3
+Jobs/84. Teacher/MVI_4745.MOV,teacher,S11,G11,3
+Jobs/84. Teacher/MVI_4746.MOV,teacher,S11,G11,3
+Jobs/84. Teacher/MVI_5310.MOV,teacher,S3,G3,0
+Jobs/84. Teacher/MVI_5311.MOV,teacher,S3,G3,0
+Jobs/84. Teacher/MVI_5312.MOV,teacher,S3,G3,0
+Jobs/84. Teacher/MVI_5313.MOV,teacher,S3,G3,0
+Jobs/84. Teacher/MVI_8864.MP4,teacher,S23,G14,1
+Jobs/84. Teacher/MVI_8865.MP4,teacher,S24,G14,1
+Jobs/84. Teacher/MVI_8866.MP4,teacher,S24,G14,1
+Jobs/91. Priest/MVI_4486.MOV,priest,S17,G6,4
+Jobs/91. Priest/MVI_4487.MOV,priest,S17,G6,4
+Jobs/91. Priest/MVI_4488.MOV,priest,S17,G6,4
+Jobs/91. Priest/MVI_4489.MOV,priest,S17,G6,4
+Jobs/91. Priest/MVI_4490.MOV,priest,S17,G6,4
+Jobs/91. Priest/MVI_4770.MOV,priest,S11,G11,3
+Jobs/91. Priest/MVI_4771.MOV,priest,S11,G11,3
+Jobs/91. Priest/MVI_4772.MOV,priest,S11,G11,3
+Jobs/91. Priest/MVI_5342.MOV,priest,S3,G3,0
+Jobs/91. Priest/MVI_5343.MOV,priest,S3,G3,0
+Jobs/91. Priest/MVI_5344.MOV,priest,S3,G3,0
+Jobs/91. Priest/MVI_5345.MOV,priest,S3,G3,0
+Jobs/91. Priest/MVI_8887.MP4,priest,S24,G14,1
+Jobs/91. Priest/MVI_8888.MP4,priest,S24,G14,1
+Jobs/91. Priest/MVI_8889.MP4,priest,S24,G14,1
+Means_of_Transportation/11. Car/MVI_3116.MOV,car,S5,G5,1
+Means_of_Transportation/11. Car/MVI_3117.MOV,car,S5,G5,1
+Means_of_Transportation/11. Car/MVI_3118.MOV,car,S5,G5,1
+Means_of_Transportation/11. Car/MVI_3145.MOV,car,S9,G9,0
+Means_of_Transportation/11. Car/MVI_3146.MOV,car,S9,G9,0
+Means_of_Transportation/11. Car/MVI_3147.MOV,car,S9,G9,0
+Means_of_Transportation/11. Car/MVI_3174.MOV,car,S6,G6,4
+Means_of_Transportation/11. Car/MVI_3175.MOV,car,S6,G6,4
+Means_of_Transportation/11. Car/MVI_3176.MOV,car,S6,G6,4
+Means_of_Transportation/11. Car/MVI_3209.MOV,car,S7,G7,4
+Means_of_Transportation/11. Car/MVI_3210.MOV,car,S7,G7,4
+Means_of_Transportation/11. Car/MVI_3211.MOV,car,S7,G7,4
+Means_of_Transportation/11. Car/MVI_3238.MOV,car,S8,G8,3
+Means_of_Transportation/11. Car/MVI_3239.MOV,car,S8,G8,3
+Means_of_Transportation/11. Car/MVI_3240.MOV,car,S8,G8,3
+Means_of_Transportation/11. Car/MVI_4176.MOV,car,S3,G3,0
+Means_of_Transportation/11. Car/MVI_4177.MOV,car,S3,G3,0
+Means_of_Transportation/11. Car/MVI_4178.MOV,car,S3,G3,0
+Means_of_Transportation/11. Car/MVI_8583.MP4,car,S22,G19,2
+Means_of_Transportation/11. Car/MVI_8584.MP4,car,S22,G19,2
+Means_of_Transportation/16. train ticket/MVI_3132.MOV,trainticket,S5,G5,1
+Means_of_Transportation/16. train ticket/MVI_3133.MOV,trainticket,S5,G5,1
+Means_of_Transportation/16. train ticket/MVI_3134.MOV,trainticket,S5,G5,1
+Means_of_Transportation/16. train ticket/MVI_3162.MOV,trainticket,S9,G9,0
+Means_of_Transportation/16. train ticket/MVI_3163.MOV,trainticket,S9,G9,0
+Means_of_Transportation/16. train ticket/MVI_3164.MOV,trainticket,S9,G9,0
+Means_of_Transportation/16. train ticket/MVI_3194.MOV,trainticket,S6,G6,4
+Means_of_Transportation/16. train ticket/MVI_3195.MOV,trainticket,S6,G6,4
+Means_of_Transportation/16. train ticket/MVI_3196.MOV,trainticket,S6,G6,4
+Means_of_Transportation/16. train ticket/MVI_3197.MOV,trainticket,S6,G6,4
+Means_of_Transportation/16. train ticket/MVI_3224.MOV,trainticket,S7,G7,4
+Means_of_Transportation/16. train ticket/MVI_3225.MOV,trainticket,S7,G7,4
+Means_of_Transportation/16. train ticket/MVI_3226.MOV,trainticket,S7,G7,4
+Means_of_Transportation/16. train ticket/MVI_3253.MOV,trainticket,S8,G8,3
+Means_of_Transportation/16. train ticket/MVI_3254.MOV,trainticket,S8,G8,3
+Means_of_Transportation/16. train ticket/MVI_3255.MOV,trainticket,S8,G8,3
+Means_of_Transportation/16. train ticket/MVI_4191.MOV,trainticket,S3,G3,0
+Means_of_Transportation/16. train ticket/MVI_4192.MOV,trainticket,S3,G3,0
+Means_of_Transportation/16. train ticket/MVI_4193.MOV,trainticket,S3,G3,0
+Means_of_Transportation/16. train ticket/MVI_8596.MP4,trainticket,S22,G19,2
+Means_of_Transportation/16. train ticket/MVI_8597.MP4,trainticket,S22,G19,2
+People/61. Father/MVI_3763.MOV,father,S14,G14,1
+People/61. Father/MVI_3764.MOV,father,S14,G14,1
+People/61. Father/MVI_3765.MOV,father,S14,G14,1
+People/61. Father/MVI_3909.MOV,father,S15,G15,4
+People/61. Father/MVI_3910.MOV,father,S15,G15,4
+People/61. Father/MVI_3912.MOV,father,S15,G15,4
+People/61. Father/MVI_4060.MOV,father,S16,G16,1
+People/61. Father/MVI_4061.MOV,father,S16,G16,1
+People/61. Father/MVI_4062.MOV,father,S16,G16,1
+People/61. Father/MVI_4223.MOV,father,S3,G3,0
+People/61. Father/MVI_4940.MOV,father,S3,G3,0
+People/61. Father/MVI_4941.MOV,father,S3,G3,0
+People/61. Father/MVI_4942.MOV,father,S3,G3,0
+People/61. Father/MVI_5080.MOV,father,S4,G4,3
+People/61. Father/MVI_5081.MOV,father,S4,G4,3
+People/61. Father/MVI_5082.MOV,father,S4,G4,3
+People/61. Father/MVI_5227.MOV,father,S19,G13,2
+People/61. Father/MVI_5228.MOV,father,S19,G13,2
+People/61. Father/MVI_5229.MOV,father,S19,G13,2
+People/61. Father/MVI_8626.MP4,father,S22,G19,2
+People/66. Brother/MVI_3778.MOV,brother,S14,G14,1
+People/66. Brother/MVI_3779.MOV,brother,S14,G14,1
+People/66. Brother/MVI_3780.MOV,brother,S14,G14,1
+People/66. Brother/MVI_3781.MOV,brother,S14,G14,1
+People/66. Brother/MVI_3927.MOV,brother,S15,G15,4
+People/66. Brother/MVI_3928.MOV,brother,S15,G15,4
+People/66. Brother/MVI_3929.MOV,brother,S15,G15,4
+People/66. Brother/MVI_4075.MOV,brother,S16,G16,1
+People/66. Brother/MVI_4076.MOV,brother,S16,G16,1
+People/66. Brother/MVI_4077.MOV,brother,S16,G16,1
+People/66. Brother/MVI_4230.MOV,brother,S3,G3,0
+People/66. Brother/MVI_4955.MOV,brother,S3,G3,0
+People/66. Brother/MVI_4956.MOV,brother,S3,G3,0
+People/66. Brother/MVI_4957.MOV,brother,S3,G3,0
+People/66. Brother/MVI_5095.MOV,brother,S4,G4,3
+People/66. Brother/MVI_5096.MOV,brother,S4,G4,3
+People/66. Brother/MVI_5097.MOV,brother,S4,G4,3
+People/66. Brother/MVI_5243.MOV,brother,S19,G13,2
+People/66. Brother/MVI_5244.MOV,brother,S19,G13,2
+People/66. Brother/MVI_5245.MOV,brother,S19,G13,2
+People/66. Brother/MVI_8631.MP4,brother,S22,G19,2
+People/77. Boy/MVI_3814.MOV,boy,S14,G14,1
+People/77. Boy/MVI_3815.MOV,boy,S14,G14,1
+People/77. Boy/MVI_3816.MOV,boy,S14,G14,1
+People/77. Boy/MVI_3962.MOV,boy,S15,G15,4
+People/77. Boy/MVI_3963.MOV,boy,S15,G15,4
+People/77. Boy/MVI_3964.MOV,boy,S15,G15,4
+People/77. Boy/MVI_4109.MOV,boy,S16,G16,1
+People/77. Boy/MVI_4110.MOV,boy,S16,G16,1
+People/77. Boy/MVI_4111.MOV,boy,S16,G16,1
+People/77. Boy/MVI_4112.MOV,boy,S16,G16,1
+People/77. Boy/MVI_4242.MOV,boy,S3,G3,0
+People/77. Boy/MVI_4981.MOV,boy,S3,G3,0
+People/77. Boy/MVI_4982.MOV,boy,S3,G3,0
+People/77. Boy/MVI_4983.MOV,boy,S3,G3,0
+People/77. Boy/MVI_5132.MOV,boy,S4,G4,3
+People/77. Boy/MVI_5133.MOV,boy,S4,G4,3
+People/77. Boy/MVI_5134.MOV,boy,S4,G4,3
+People/77. Boy/MVI_5285.MOV,boy,S19,G13,2
+People/77. Boy/MVI_5286.MOV,boy,S19,G13,2
+People/77. Boy/MVI_5287.MOV,boy,S19,G13,2
+People/77. Boy/MVI_8644.MP4,boy,S22,G19,2
+People/78. Girl/MVI_3817.MOV,girl,S14,G14,1
+People/78. Girl/MVI_3818.MOV,girl,S14,G14,1
+People/78. Girl/MVI_3819.MOV,girl,S14,G14,1
+People/78. Girl/MVI_3965.MOV,girl,S15,G15,4
+People/78. Girl/MVI_3966.MOV,girl,S15,G15,4
+People/78. Girl/MVI_3967.MOV,girl,S15,G15,4
+People/78. Girl/MVI_4113.MOV,girl,S16,G16,1
+People/78. Girl/MVI_4114.MOV,girl,S16,G16,1
+People/78. Girl/MVI_4115.MOV,girl,S16,G16,1
+People/78. Girl/MVI_4243.MOV,girl,S3,G3,0
+People/78. Girl/MVI_4984.MOV,girl,S3,G3,0
+People/78. Girl/MVI_4985.MOV,girl,S3,G3,0
+People/78. Girl/MVI_4986.MOV,girl,S3,G3,0
+People/78. Girl/MVI_5135.MOV,girl,S4,G4,3
+People/78. Girl/MVI_5136.MOV,girl,S4,G4,3
+People/78. Girl/MVI_5137.MOV,girl,S4,G4,3
+People/78. Girl/MVI_5288.MOV,girl,S19,G13,2
+People/78. Girl/MVI_5289.MOV,girl,S19,G13,2
+People/78. Girl/MVI_5290.MOV,girl,S19,G13,2
+People/78. Girl/MVI_8645.MP4,girl,S22,G19,2
+Places/19. House/Extra/MVI_3439.MOV,house,S3,G3,0
+Places/19. House/MVI_3267.MOV,house,S10,G10,1
+Places/19. House/MVI_3268.MOV,house,S10,G10,1
+Places/19. House/MVI_3269.MOV,house,S10,G10,1
+Places/19. House/MVI_3270.MOV,house,S10,G10,1
+Places/19. House/MVI_3349.MOV,house,S11,G11,3
+Places/19. House/MVI_3350.MOV,house,S11,G11,3
+Places/19. House/MVI_3351.MOV,house,S11,G11,3
+Places/19. House/MVI_3352.MOV,house,S11,G11,3
+Places/19. House/MVI_3435.MOV,house,S3,G3,0
+Places/19. House/MVI_3436.MOV,house,S3,G3,0
+Places/19. House/MVI_3437.MOV,house,S3,G3,0
+Places/19. House/MVI_3438.MOV,house,S3,G3,0
+Places/19. House/MVI_3513.MOV,house,S12,G12,4
+Places/19. House/MVI_3514.MOV,house,S12,G12,4
+Places/19. House/MVI_3515.MOV,house,S12,G12,4
+Places/19. House/MVI_3516.MOV,house,S12,G12,4
+Places/19. House/MVI_3593.MOV,house,S13,G13,2
+Places/19. House/MVI_3594.MOV,house,S13,G13,2
+Places/19. House/MVI_3595.MOV,house,S13,G13,2
+Places/19. House/MVI_3596.MOV,house,S13,G13,2
+Places/23. Court/Extra/MVI_3288.MOV,court,S10,G10,1
+Places/23. Court/Extra/MVI_3368.MOV,court,S11,G11,3
+Places/23. Court/Extra/MVI_3613.MOV,court,S13,G13,2
+Places/23. Court/MVI_3284.MOV,court,S10,G10,1
+Places/23. Court/MVI_3285.MOV,court,S10,G10,1
+Places/23. Court/MVI_3286.MOV,court,S10,G10,1
+Places/23. Court/MVI_3287.MOV,court,S10,G10,1
+Places/23. Court/MVI_3365.MOV,court,S11,G11,3
+Places/23. Court/MVI_3366.MOV,court,S11,G11,3
+Places/23. Court/MVI_3367.MOV,court,S11,G11,3
+Places/23. Court/MVI_3370.MOV,court,S11,G11,3
+Places/23. Court/MVI_3452.MOV,court,S3,G3,0
+Places/23. Court/MVI_3453.MOV,court,S3,G3,0
+Places/23. Court/MVI_3454.MOV,court,S3,G3,0
+Places/23. Court/MVI_3455.MOV,court,S3,G3,0
+Places/23. Court/MVI_3531.MOV,court,S12,G12,4
+Places/23. Court/MVI_3532.MOV,court,S12,G12,4
+Places/23. Court/MVI_3533.MOV,court,S12,G12,4
+Places/23. Court/MVI_3534.MOV,court,S12,G12,4
+Places/23. Court/MVI_3609.MOV,court,S13,G13,2
+Places/23. Court/MVI_3610.MOV,court,S13,G13,2
+Places/23. Court/MVI_3611.MOV,court,S13,G13,2
+Places/23. Court/MVI_3612.MOV,court,S13,G13,2
+Places/28. Store or Shop/Extra/MVI_3636.MOV,storeorshop,S13,G13,2
+Places/28. Store or Shop/Extra/MVI_3637.MOV,storeorshop,S13,G13,2
+Places/28. Store or Shop/MVI_3307.MOV,storeorshop,S10,G10,1
+Places/28. Store or Shop/MVI_3308.MOV,storeorshop,S10,G10,1
+Places/28. Store or Shop/MVI_3309.MOV,storeorshop,S10,G10,1
+Places/28. Store or Shop/MVI_3310.MOV,storeorshop,S10,G10,1
+Places/28. Store or Shop/MVI_3384.MOV,storeorshop,S11,G11,3
+Places/28. Store or Shop/MVI_3385.MOV,storeorshop,S11,G11,3
+Places/28. Store or Shop/MVI_3386.MOV,storeorshop,S11,G11,3
+Places/28. Store or Shop/MVI_3387.MOV,storeorshop,S11,G11,3
+Places/28. Store or Shop/MVI_3472.MOV,storeorshop,S3,G3,0
+Places/28. Store or Shop/MVI_3473.MOV,storeorshop,S3,G3,0
+Places/28. Store or Shop/MVI_3474.MOV,storeorshop,S3,G3,0
+Places/28. Store or Shop/MVI_3475.MOV,storeorshop,S3,G3,0
+Places/28. Store or Shop/MVI_3552.MOV,storeorshop,S12,G12,4
+Places/28. Store or Shop/MVI_3553.MOV,storeorshop,S12,G12,4
+Places/28. Store or Shop/MVI_3554.MOV,storeorshop,S12,G12,4
+Places/28. Store or Shop/MVI_3555.MOV,storeorshop,S12,G12,4
+Places/28. Store or Shop/MVI_3632.MOV,storeorshop,S13,G13,2
+Places/28. Store or Shop/MVI_3633.MOV,storeorshop,S13,G13,2
+Places/28. Store or Shop/MVI_3634.MOV,storeorshop,S13,G13,2
+Places/28. Store or Shop/MVI_3635.MOV,storeorshop,S13,G13,2
+Places/35. Bank/Extra/MVI_3339.MOV,bank,S10,G10,1
+Places/35. Bank/Extra/MVI_3420.MOV,bank,S11,G11,3
+Places/35. Bank/MVI_3335.MOV,bank,S10,G10,1
+Places/35. Bank/MVI_3336.MOV,bank,S10,G10,1
+Places/35. Bank/MVI_3337.MOV,bank,S10,G10,1
+Places/35. Bank/MVI_3338.MOV,bank,S10,G10,1
+Places/35. Bank/MVI_3419.MOV,bank,S11,G11,3
+Places/35. Bank/MVI_3421.MOV,bank,S11,G11,3
+Places/35. Bank/MVI_3422.MOV,bank,S11,G11,3
+Places/35. Bank/MVI_3423.MOV,bank,S11,G11,3
+Places/35. Bank/MVI_3500.MOV,bank,S3,G3,0
+Places/35. Bank/MVI_3501.MOV,bank,S3,G3,0
+Places/35. Bank/MVI_3502.MOV,bank,S3,G3,0
+Places/35. Bank/MVI_3503.MOV,bank,S3,G3,0
+Places/35. Bank/MVI_3581.MOV,bank,S12,G12,4
+Places/35. Bank/MVI_3582.MOV,bank,S12,G12,4
+Places/35. Bank/MVI_3583.MOV,bank,S12,G12,4
+Places/35. Bank/MVI_3584.MOV,bank,S12,G12,4
+Places/35. Bank/MVI_3661.MOV,bank,S13,G13,2
+Places/35. Bank/MVI_3662.MOV,bank,S13,G13,2
+Places/35. Bank/MVI_3663.MOV,bank,S13,G13,2
+Places/35. Bank/MVI_3664.MOV,bank,S13,G13,2
+Pronouns/40. I/MVI_0001.MOV,i,S1,G1,1
+Pronouns/40. I/MVI_0002.MOV,i,S1,G1,1
+Pronouns/40. I/MVI_0003.MOV,i,S1,G1,1
+Pronouns/40. I/MVI_0012.MOV,i,S3,G3,0
+Pronouns/40. I/MVI_0013.MOV,i,S3,G3,0
+Pronouns/40. I/MVI_0014.MOV,i,S3,G3,0
+Pronouns/40. I/MVI_0064.MOV,i,S4,G4,3
+Pronouns/40. I/MVI_0065.MOV,i,S4,G4,3
+Pronouns/40. I/MVI_0066.MOV,i,S4,G4,3
+Pronouns/40. I/MVI_9878.MOV,i,S29,G13,2
+Pronouns/40. I/MVI_9879.MOV,i,S29,G13,2
+Pronouns/40. I/MVI_9880.MOV,i,S29,G13,2
+Pronouns/40. I/MVI_9881.MOV,i,S29,G13,2
+Pronouns/40. I/MVI_9918.MOV,i,S30,G23,2
+Pronouns/40. I/MVI_9919.MOV,i,S30,G23,2
+Pronouns/40. I/MVI_9920.MOV,i,S30,G23,2
+Pronouns/40. I/MVI_9922.MOV,i,S30,G23,2
+Pronouns/40. I/MVI_9957.MOV,i,S2,G2,2
+Pronouns/40. I/MVI_9958.MOV,i,S2,G2,2
+Pronouns/40. I/MVI_9959.MOV,i,S2,G2,2
+Pronouns/40. I/MVI_9995.MOV,i,S1,G1,1
+Pronouns/44. it/MVI_0013.MOV,it,S1,G1,1
+Pronouns/44. it/MVI_0014.MOV,it,S1,G1,1
+Pronouns/44. it/MVI_0015.MOV,it,S1,G1,1
+Pronouns/44. it/MVI_0016.MOV,it,S1,G1,1
+Pronouns/44. it/MVI_0024.MOV,it,S3,G3,0
+Pronouns/44. it/MVI_0025.MOV,it,S3,G3,0
+Pronouns/44. it/MVI_0026.MOV,it,S3,G3,0
+Pronouns/44. it/MVI_0076.MOV,it,S4,G4,3
+Pronouns/44. it/MVI_0077.MOV,it,S4,G4,3
+Pronouns/44. it/MVI_0078.MOV,it,S4,G4,3
+Pronouns/44. it/MVI_9897.MOV,it,S29,G13,2
+Pronouns/44. it/MVI_9898.MOV,it,S29,G13,2
+Pronouns/44. it/MVI_9899.MOV,it,S29,G13,2
+Pronouns/44. it/MVI_9900.MOV,it,S29,G13,2
+Pronouns/44. it/MVI_9936.MOV,it,S30,G23,2
+Pronouns/44. it/MVI_9937.MOV,it,S30,G23,2
+Pronouns/44. it/MVI_9938.MOV,it,S30,G23,2
+Pronouns/44. it/MVI_9939.MOV,it,S30,G23,2
+Pronouns/44. it/MVI_9969.MOV,it,S2,G2,2
+Pronouns/44. it/MVI_9970.MOV,it,S2,G2,2
+Pronouns/44. it/MVI_9971.MOV,it,S2,G2,2
+Pronouns/46. you (plural)/MVI_0021.MOV,youplural,S1,G1,1
+Pronouns/46. you (plural)/MVI_0022.MOV,youplural,S1,G1,1
+Pronouns/46. you (plural)/MVI_0023.MOV,youplural,S1,G1,1
+Pronouns/46. you (plural)/MVI_0024.MOV,youplural,S1,G1,1
+Pronouns/46. you (plural)/MVI_0030.MOV,youplural,S3,G3,0
+Pronouns/46. you (plural)/MVI_0031.MOV,youplural,S3,G3,0
+Pronouns/46. you (plural)/MVI_0032.MOV,youplural,S3,G3,0
+Pronouns/46. you (plural)/MVI_0082.MOV,youplural,S4,G4,3
+Pronouns/46. you (plural)/MVI_0083.MOV,youplural,S4,G4,3
+Pronouns/46. you (plural)/MVI_0084.MOV,youplural,S4,G4,3
+Pronouns/46. you (plural)/MVI_9905.MOV,youplural,S29,G13,2
+Pronouns/46. you (plural)/MVI_9907.MOV,youplural,S29,G13,2
+Pronouns/46. you (plural)/MVI_9908.MOV,youplural,S29,G13,2
+Pronouns/46. you (plural)/MVI_9909.MOV,youplural,S29,G13,2
+Pronouns/46. you (plural)/MVI_9945.MOV,youplural,S30,G23,2
+Pronouns/46. you (plural)/MVI_9946.MOV,youplural,S30,G23,2
+Pronouns/46. you (plural)/MVI_9947.MOV,youplural,S30,G23,2
+Pronouns/46. you (plural)/MVI_9948.MOV,youplural,S30,G23,2
+Pronouns/46. you (plural)/MVI_9975.MOV,youplural,S2,G2,2
+Pronouns/46. you (plural)/MVI_9976.MOV,youplural,S2,G2,2
+Pronouns/46. you (plural)/MVI_9977.MOV,youplural,S2,G2,2
+Seasons/61. Summer/MVI_4565.MOV,summer,S17,G6,4
+Seasons/61. Summer/MVI_4566.MOV,summer,S17,G6,4
+Seasons/61. Summer/MVI_4567.MOV,summer,S17,G6,4
+Seasons/61. Summer/MVI_4568.MOV,summer,S17,G6,4
+Seasons/61. Summer/MVI_4990.MOV,summer,S11,G11,3
+Seasons/61. Summer/MVI_4991.MOV,summer,S11,G11,3
+Seasons/61. Summer/MVI_4992.MOV,summer,S11,G11,3
+Seasons/61. Summer/MVI_5420.MOV,summer,S3,G3,0
+Seasons/61. Summer/MVI_5421.MOV,summer,S3,G3,0
+Seasons/61. Summer/MVI_5422.MOV,summer,S3,G3,0
+Seasons/61. Summer/MVI_5424.MOV,summer,S3,G3,0
+Seasons/61. Summer/MVI_9122.MP4,summer,S23,G14,1
+Seasons/61. Summer/MVI_9123.MP4,summer,S23,G14,1
+Seasons/61. Summer/MVI_9124.MP4,summer,S23,G14,1
+Seasons/64. Fall/MVI_4577.MOV,fall,S17,G6,4
+Seasons/64. Fall/MVI_4578.MOV,fall,S17,G6,4
+Seasons/64. Fall/MVI_4579.MOV,fall,S17,G6,4
+Seasons/64. Fall/MVI_4580.MOV,fall,S17,G6,4
+Seasons/64. Fall/MVI_4999.MOV,fall,S11,G11,3
+Seasons/64. Fall/MVI_5000.MOV,fall,S11,G11,3
+Seasons/64. Fall/MVI_5001.MOV,fall,S11,G11,3
+Seasons/64. Fall/MVI_5433.MOV,fall,S3,G3,0
+Seasons/64. Fall/MVI_5434.MOV,fall,S3,G3,0
+Seasons/64. Fall/MVI_5435.MOV,fall,S3,G3,0
+Seasons/64. Fall/MVI_5436.MOV,fall,S3,G3,0
+Seasons/64. Fall/MVI_9132.MP4,fall,S23,G14,1
+Seasons/64. Fall/MVI_9133.MP4,fall,S23,G14,1
+Seasons/64. Fall/MVI_9134.MP4,fall,S23,G14,1
+Seasons/64. Fall/MVI_9135.MP4,fall,S23,G14,1
+Society/14. Election/MVI_4304.MOV,election,S3,G3,0
+Society/14. Election/MVI_4305.MOV,election,S3,G3,0
+Society/14. Election/MVI_4306.MOV,election,S3,G3,0
+Society/14. Election/MVI_4307.MOV,election,S3,G3,0
+Society/14. Election/MVI_4839.MOV,election,S11,G11,3
+Society/14. Election/MVI_4840.MOV,election,S11,G11,3
+Society/14. Election/MVI_4841.MOV,election,S11,G11,3
+Society/14. Election/MVI_8710.MP4,election,S22,G19,2
+Society/14. Election/MVI_8711.MP4,election,S22,G19,2
+Society/14. Election/MVI_8712.MP4,election,S22,G19,2
+Society/14. Election/MVI_8713.MP4,election,S22,G19,2
+Society/14. Election/MVI_8967.MP4,election,S24,G14,1
+Society/14. Election/MVI_8968.MP4,election,S24,G14,1
+Society/14. Election/MVI_8969.MP4,election,S24,G14,1
+Society/2. Death/MVI_4255.MOV,death,S3,G3,0
+Society/2. Death/MVI_4256.MOV,death,S3,G3,0
+Society/2. Death/MVI_4257.MOV,death,S3,G3,0
+Society/2. Death/MVI_4258.MOV,death,S3,G3,0
+Society/2. Death/MVI_4800.MOV,death,S11,G11,3
+Society/2. Death/MVI_4801.MOV,death,S11,G11,3
+Society/2. Death/MVI_4802.MOV,death,S11,G11,3
+Society/2. Death/MVI_8661.MP4,death,S22,G19,2
+Society/2. Death/MVI_8662.MP4,death,S22,G19,2
+Society/2. Death/MVI_8663.MP4,death,S22,G19,2
+Society/2. Death/MVI_8664.MP4,death,S22,G19,2
+Society/2. Death/MVI_8930.MP4,death,S24,G14,1
+Society/2. Death/MVI_8931.MP4,death,S24,G14,1
+Society/2. Death/MVI_8932.MP4,death,S24,G14,1

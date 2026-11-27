@@ -12,6 +12,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from src.data.dataset import ClipRecord
@@ -69,17 +70,40 @@ def include_labels(subset: str, exclude: list[str] | None = None) -> list[str]:
     return [n for n in names if n not in exclude_set]
 
 
-def load_include(subset: str, split: str, labels: list[str]) -> list[ClipRecord]:
-    """Records for one official split of ``subset`` ("include50" or "include").
+FOLDS_DIR = _ROOT / "experiments"
 
-    Only signs in ``labels`` are returned, so passing the labels without the few-shot holdout
-    gives a model that never sees those signs. A video's split comes from the official list
-    of THIS subset only (the INCLUDE-50 and INCLUDE splits are not nested).
+
+def signer_fold_split(subset: str, fold: int) -> pd.DataFrame:
+    """Per-video split for signer-independent fold ``fold``: columns video_path, split.
+
+    In fold k: test = signers of fold k, val = fold (k+1) mod K, train = all other folds.
+    Folds are frozen in experiments/signer_folds_<subset>.csv (scripts/make_signer_folds.py).
+    """
+    folds = pd.read_csv(FOLDS_DIR / f"signer_folds_{subset}.csv")
+    k = int(folds.fold.max()) + 1
+    if not 0 <= fold < k:
+        raise ValueError(f"fold must be in [0, {k}), got {fold}")
+    split = np.where(folds.fold == fold, "test", np.where(folds.fold == (fold + 1) % k, "val", "train"))
+    return pd.DataFrame({"video_path": folds.video_path, "split": split, "signer": folds.signer})
+
+
+def load_include(subset: str, split: str, labels: list[str], fold: int | None = None) -> list[ClipRecord]:
+    """Records for one split of ``subset`` ("include50" or "include").
+
+    ``fold=None`` uses the official split; ``fold=k`` uses signer-independent fold k (see
+    :func:`signer_fold_split`). Only signs in ``labels`` are returned, so passing the labels
+    without the few-shot holdout gives a model that never sees those signs. A video's official
+    split comes from the list of THIS subset only (the INCLUDE-50 and INCLUDE splits are not nested).
     """
     if split not in {"train", "val", "test"}:
         raise ValueError(split)
     meta = pd.read_csv(LANDMARKS_DIR / "metadata.csv")
-    rows = meta[(meta[f"split_{subset}"] == split) & meta.label_key.isin(labels)]
+    if fold is None:
+        in_split = meta[f"split_{subset}"] == split
+    else:
+        fs = signer_fold_split(subset, fold)
+        in_split = meta.video_path.isin(fs.video_path[fs.split == split])
+    rows = meta[in_split & meta.label_key.isin(labels)]
     index = {name: i for i, name in enumerate(labels)}
     return [
         ClipRecord(path=LANDMARKS_DIR / r.landmarks_path, label=index[r.label_key], width=int(r.width),

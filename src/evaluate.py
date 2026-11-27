@@ -1,4 +1,4 @@
-"""Evaluate a trained checkpoint on one official split (normally run ONCE on test, after training).
+"""Evaluate a trained checkpoint on one split (official, or the signer-independent fold it was trained on) (normally run ONCE on test, after training).
 
 Usage:  python -m src.evaluate --run gru_include50 --split test
 
@@ -23,7 +23,7 @@ from sklearn.metrics import confusion_matrix
 from torch.utils.data import DataLoader
 
 from src.data.dataset import LandmarkDataset
-from src.data.datasets.include import load_include
+from src.data.datasets.include import load_include, signer_fold_split
 from src.data.preprocessing import Preprocessor
 from src.train import build_model
 from src.utils import REPO_ROOT, get_device
@@ -70,7 +70,8 @@ def main() -> None:
     device = get_device()
     model, pre, ckpt = load_checkpoint(args.run, device)
     labels = ckpt["labels"]
-    records = load_include(ckpt["subset"], args.split, labels)
+    fold = ckpt.get("fold")
+    records = load_include(ckpt["subset"], args.split, labels, fold)
     logits = predict(model, LandmarkDataset(records, pre), device)
     y = np.array([r.label for r in records])
     pred = logits.argmax(1)
@@ -82,18 +83,23 @@ def main() -> None:
     hand = pd.read_csv(REPO_ROOT / "experiments" / "handedness_include50.csv").set_index("label_key").handedness
     df["handedness"] = df.label.map(hand)
 
+    if fold is not None:
+        sig = signer_fold_split(ckpt["subset"], fold).set_index("video_path").signer
+        df["signer"] = df.video.map(sig)
+
     def group(col: str) -> dict:
         return {k: {"n": int(len(g)), "top1": round(float(g.correct.mean()), 4)} for k, g in df.groupby(col)}
 
     per_class = df.groupby("label").correct.agg(["mean", "size"])
     result = {
-        "run": args.run, "split": args.split, "subset": ckpt["subset"], "checkpoint_epoch": ckpt["epoch"],
+        "run": args.run, "split": args.split, "subset": ckpt["subset"], "fold": fold, "checkpoint_epoch": ckpt["epoch"],
         "clips": int(len(df)), "classes_present": int(df.label.nunique()), "classes_total": len(labels),
         "top1": round(float(df.correct.mean()), 4),
         "top1_95ci": wilson_ci(int(df.correct.sum()), len(df)),
         "top5": round(float(df.top5.mean()), 4),
         "mean_per_class_top1": round(float(per_class["mean"].mean()), 4),
         "by_session": group("session"), "by_handedness": group("handedness"),
+        **({"by_signer": group("signer")} if fold is not None else {}),
         "per_class": {k: {"n": int(v["size"]), "top1": round(float(v["mean"]), 4)} for k, v in per_class.iterrows()},
         "errors": df[~df.correct][["video", "label", "pred"]].to_dict("records"),
     }
