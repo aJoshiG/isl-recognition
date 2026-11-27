@@ -1,12 +1,12 @@
 {
   "spearman_with_signer_accuracy": {
-    "detect_right_hand": 0.246,
-    "detect_left_hand": 0.032,
-    "mp4_share": -0.302,
-    "one_handed_share": -0.16,
-    "median_frames": -0.065,
-    "same_signs_other_signers": 0.038,
-    "gap": 0.831
+    "detect_right_hand": 0.234,
+    "detect_left_hand": 0.078,
+    "mp4_share": -0.225,
+    "one_handed_share": -0.135,
+    "median_frames": 0.135,
+    "same_signs_other_signers": -0.018,
+    "gap": 0.813
   },
   "one_handed_clips_by_active_hand": {
     "right": 397
@@ -60,56 +60,6 @@
         "acc": 1.0,
         "other_signers": 0.912,
         "detect_right_hand": 0.867
-      }
-    },
-    "S23": {
-      "cellphone": {
-        "clips": 3,
-        "acc": 1.0,
-        "other_signers": 0.5,
-        "detect_right_hand": 0.838
-      },
-      "fall": {
-        "clips": 4,
-        "acc": 0.0,
-        "other_signers": 0.182,
-        "detect_right_hand": 0.801
-      },
-      "fan": {
-        "clips": 3,
-        "acc": 1.0,
-        "other_signers": 0.958,
-        "detect_right_hand": 0.794
-      },
-      "monday": {
-        "clips": 3,
-        "acc": 0.0,
-        "other_signers": 0.955,
-        "detect_right_hand": 0.832
-      },
-      "summer": {
-        "clips": 3,
-        "acc": 1.0,
-        "other_signers": 0.909,
-        "detect_right_hand": 0.655
-      },
-      "teacher": {
-        "clips": 1,
-        "acc": 1.0,
-        "other_signers": 1.0,
-        "detect_right_hand": 0.822
-      },
-      "time": {
-        "clips": 4,
-        "acc": 0.5,
-        "other_signers": 0.955,
-        "detect_right_hand": 0.779
-      },
-      "year": {
-        "clips": 4,
-        "acc": 0.75,
-        "other_signers": 0.455,
-        "detect_right_hand": 0.735
       }
     },
     "S17": {
@@ -228,6 +178,92 @@
         "acc": 0.667,
         "other_signers": 1.0,
         "detect_right_hand": 0.704
+      }
+    },
+    "S23": {
+      "cellphone": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 0.5,
+        "detect_right_hand": 0.838
+      },
+      "death": {
+        "clips": 3,
+        "acc": 0.833,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.699
+      },
+      "election": {
+        "clips": 3,
+        "acc": 0.667,
+        "other_signers": 0.773,
+        "detect_right_hand": 0.799
+      },
+      "fall": {
+        "clips": 4,
+        "acc": 0.0,
+        "other_signers": 0.182,
+        "detect_right_hand": 0.801
+      },
+      "fan": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 0.958,
+        "detect_right_hand": 0.794
+      },
+      "monday": {
+        "clips": 3,
+        "acc": 0.0,
+        "other_signers": 0.955,
+        "detect_right_hand": 0.832
+      },
+      "paint": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 0.5,
+        "detect_right_hand": 0.609
+      },
+      "pen": {
+        "clips": 3,
+        "acc": 0.5,
+        "other_signers": 0.818,
+        "detect_right_hand": 0.799
+      },
+      "priest": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 0.833,
+        "detect_right_hand": 0.487
+      },
+      "summer": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 0.909,
+        "detect_right_hand": 0.655
+      },
+      "teacher": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.803
+      },
+      "time": {
+        "clips": 4,
+        "acc": 0.5,
+        "other_signers": 0.955,
+        "detect_right_hand": 0.779
+      },
+      "window": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.813
+      },
+      "year": {
+        "clips": 4,
+        "acc": 0.75,
+        "other_signers": 0.455,
+        "detect_right_hand": 0.735
       }
     },
     "S18": {

@@ -37,3 +37,22 @@ def test_every_sign_has_enough_training_signers(folds, k):
     train = s[s.split == "train"].groupby("label_key").signer.nunique()
     assert len(train) == 50
     assert train.min() >= CFG["min_train_signers_per_sign"]
+
+
+FULL = REPO_ROOT / "experiments" / "signer_folds_include.csv"
+CFG_FULL = load_config("data")["splits"]["signer_independent"]["include"]
+
+
+@pytest.mark.skipif(not FULL.exists(), reason="full-INCLUDE folds not generated")
+@pytest.mark.parametrize("k", range(CFG_FULL["num_folds"]))
+def test_full_include_folds(k):
+    folds = pd.read_csv(FULL)
+    assert (folds.groupby("signer").fold.nunique() == 1).all()
+    assert (folds.groupby("group").fold.nunique() == 1).all()
+    s = signer_fold_split("include", k).merge(folds[["video_path", "label_key"]], on="video_path")
+    sides = {name: set(g.signer) for name, g in s.groupby("split")}
+    assert sides["train"].isdisjoint(sides["test"]) and sides["train"].isdisjoint(sides["val"])
+    kept = s[~s.label_key.isin(CFG_FULL["exclude_signs"])]
+    train = kept[kept.split == "train"].groupby("label_key").signer.nunique()
+    assert len(train) == kept.label_key.nunique()   # every evaluated sign has training data
+    assert train.min() >= CFG_FULL["min_train_signers_per_sign"]

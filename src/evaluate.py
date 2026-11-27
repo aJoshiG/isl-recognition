@@ -80,7 +80,7 @@ def main() -> None:
     df = pd.DataFrame({"video": [r.video_path for r in records], "label": [labels[i] for i in y],
                        "pred": [labels[i] for i in pred], "correct": pred == y, "top5": top5})
     df["session"] = np.where(df.video.str.upper().str.endswith(".MP4"), "MP4", "MOV")
-    hand = pd.read_csv(REPO_ROOT / "experiments" / "handedness_include50.csv").set_index("label_key").handedness
+    hand = pd.read_csv(REPO_ROOT / "experiments" / f"handedness_{ckpt['subset']}.csv").set_index("label_key").handedness
     df["handedness"] = df.label.map(hand)
 
     if fold is not None:

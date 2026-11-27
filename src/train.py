@@ -100,6 +100,11 @@ def main() -> None:
     exclude = None
     if args.exclude_holdout:
         exclude = data_cfg["splits"]["fewshot_holdout"][args.subset]["signs"]
+    if args.fold is not None:
+        # Signs that cannot be tested on unseen signers (only one signer) are left out of the
+        # signer-independent experiment; see configs/data.yaml.
+        si_exclude = data_cfg["splits"]["signer_independent"][args.subset].get("exclude_signs", [])
+        exclude = sorted(set(exclude or []) | set(si_exclude)) or None
     labels = include_labels(args.subset, exclude)
     pre = Preprocessor(data_cfg["preprocessing"])
     train_ds = LandmarkDataset(load_include(args.subset, "train", labels, args.fold), pre,

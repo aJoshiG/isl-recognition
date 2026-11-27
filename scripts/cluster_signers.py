@@ -1,4 +1,4 @@
-"""Recover anonymous signer IDs for INCLUDE-50 (the dataset does not publish them).
+"""Recover anonymous signer IDs for INCLUDE-50 / INCLUDE (the dataset does not publish them).
 
 Step 1 (automatic): group videos by OUTFIT. Within a recording session a signer's clothing
 is constant and differs between signers, even when two signers alternate clip by clip
@@ -9,20 +9,27 @@ hierarchically.
 
 Step 2 (human): one person can wear several outfits across sessions, and telling faces
 apart is a human judgement. A reviewer checks the contact sheets and fills in
-data/signers/outfit_to_person.csv, which maps each outfit to an anonymous person ID.
+data/signers/<subset>/outfit_to_person.csv, which maps each outfit to an anonymous person ID.
+For full INCLUDE, `seed` pre-fills that file from the already reviewed INCLUDE-50 IDs: an
+outfit whose INCLUDE-50 videos all belong to one reviewed signer inherits that signer's ID,
+so only outfits with no reviewed videos (or conflicting ones) need a human decision.
 
-Step 3: `apply` writes the final per-video signer IDs (S1, S2, ...).
+Step 3: `apply` writes the final per-video signer IDs (S1, S2, ...). A person given as an
+existing ID ("S5") keeps it; other persons get new IDs after the highest existing one, so
+INCLUDE-50 and INCLUDE share IDs for the same people.
 
 Usage:
-  python scripts/cluster_signers.py cluster [--threshold 0.35]  # outfits + contact sheets
-  python scripts/cluster_signers.py apply                        # after the human review
+  python scripts/cluster_signers.py cluster [--subset include50] [--threshold 0.35]  # outfits + sheets
+  python scripts/cluster_signers.py seed --subset include --from include50           # inherit reviewed IDs
+  python scripts/cluster_signers.py apply [--subset include50]                       # after the review
 
-Everything goes to data/signers/ (gitignored): images of people stay off GitHub.
+Everything goes to data/signers/<subset>/ (gitignored): images of people stay off GitHub.
 """
 
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -36,7 +43,11 @@ from tqdm import tqdm
 REPO_ROOT = Path(__file__).resolve().parents[1]
 VIDEOS = REPO_ROOT / "data" / "raw" / "include" / "videos"
 LANDMARKS = REPO_ROOT / "data" / "landmarks" / "include"
-OUT = REPO_ROOT / "data" / "signers"
+SIGNERS_ROOT = REPO_ROOT / "data" / "signers"
+
+
+def out_dir(subset: str) -> Path:
+    return SIGNERS_ROOT / subset
 
 P = 489  # pose block offset
 NOSE, L_SH, R_SH, L_HIP, R_HIP = P + 0, P + 11, P + 12, P + 23, P + 24
@@ -112,7 +123,9 @@ def _grid(tiles: list[np.ndarray], cols: int) -> np.ndarray:
 
 
 def cmd_cluster(args: argparse.Namespace) -> None:
+    OUT = out_dir(args.subset)
     meta = pd.read_csv(LANDMARKS / "metadata.csv")
+    meta = meta[meta[f"split_{args.subset}"].notna()]
     feats, faces, bodies, keep = [], [], [], []
     for i, row in tqdm(list(meta.iterrows()), desc="describing videos"):
         hist, face = describe(row)
@@ -128,7 +141,7 @@ def cmd_cluster(args: argparse.Namespace) -> None:
         print(f"threshold {t:.2f}: {len(set(fcluster(Z, t, 'distance')))} outfits")
     labels = fcluster(Z, args.threshold, "distance")
 
-    df = meta.loc[keep, ["video_path", "sign", "label_key", "split_include50"]].copy()
+    df = meta.loc[keep, ["video_path", "sign", "label_key", f"split_{args.subset}"]].copy()
     df["file_number"] = df.video_path.str.extract(r"MVI_(\d+)", expand=False).astype(int)
     df["session"] = np.where(df.video_path.str.upper().str.endswith(".MP4"), "MP4", "MOV")
     # Name outfits O1, O2, ... in order of their first file number, so the IDs are stable and readable.
@@ -178,7 +191,36 @@ def cmd_cluster(args: argparse.Namespace) -> None:
           .sort_values("first").to_string())
 
 
-def cmd_apply(_: argparse.Namespace) -> None:
+def cmd_seed(args: argparse.Namespace) -> None:
+    """Pre-fill outfit_to_person.csv for ``--subset`` from the reviewed IDs of ``--from``."""
+    OUT = out_dir(args.subset)
+    outfits = pd.read_csv(OUT / "outfits.csv")
+    ref = pd.read_csv(out_dir(args.ref) / "signers.csv")[["video_path", "signer"]]
+    m = outfits.merge(ref, on="video_path", how="left")
+    rows = []
+    for outfit, g in m.groupby("outfit"):
+        known = g.signer.dropna().value_counts()
+        files = f"{g.file_number.min()}-{g.file_number.max()}"
+        base = {"outfit": outfit, "videos": len(g), "file_numbers": files, "session": g.session.iloc[0]}
+        if len(known) == 1:
+            rows.append({**base, "person": known.index[0], "confidence": "inherited",
+                         "note": f"{known.iloc[0]}/{len(g)} videos reviewed in {args.ref}"})
+        elif len(known) > 1:
+            rows.append({**base, "person": "", "confidence": "conflict",
+                         "note": "mixes reviewed signers " + ", ".join(f"{s} ({n})" for s, n in known.items())})
+        else:
+            rows.append({**base, "person": "", "confidence": "new", "note": ""})
+    df = pd.DataFrame(rows).sort_values("outfit", key=lambda o: o.str[1:].astype(int))
+    path = OUT / "outfit_to_person.csv"
+    if path.exists() and not args.force:
+        sys.exit(f"{path} exists; pass --force to overwrite (it may hold review decisions)")
+    df[["outfit", "person", "confidence", "note", "videos", "file_numbers", "session"]].to_csv(path, index=False)
+    print(df.confidence.value_counts().to_string())
+    print(f"-> {path}")
+
+
+def cmd_apply(args: argparse.Namespace) -> None:
+    OUT = out_dir(args.subset)
     outfits = pd.read_csv(OUT / "outfits.csv")
     mapping = pd.read_csv(OUT / "outfit_to_person.csv", dtype=str).fillna("")
     missing = mapping.outfit[mapping.person.str.strip() == ""].tolist()
@@ -195,10 +237,14 @@ def cmd_apply(_: argparse.Namespace) -> None:
             o = parent[o]
         return o
     mapping["person"] = mapping.outfit.map(root)
-    # Anonymous IDs S1, S2, ... in order of each person's first appearance.
+    # Anonymous IDs: persons already given as "S<n>" keep their ID; the others get S1, S2, ...
+    # (after the highest existing ID) in order of first appearance.
     m = outfits.merge(mapping, on="outfit", how="left")
     first = m.groupby("person").file_number.min().sort_values()
-    sid = {p: f"S{k + 1}" for k, p in enumerate(first.index)}
+    existing = [p for p in first.index if re.fullmatch(r"S\d+", p)]
+    start = max((int(p[1:]) for p in existing), default=0)
+    sid = {p: p for p in existing}
+    sid.update({p: f"S{start + k + 1}" for k, p in enumerate(p for p in first.index if p not in sid)})
     m["signer"] = m.person.map(sid)
     m[["video_path", "outfit", "signer"]].to_csv(OUT / "signers.csv", index=False)
     print(f"{m.signer.nunique()} signers from {m.outfit.nunique()} outfits -> {OUT / 'signers.csv'}")
@@ -210,9 +256,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(required=True)
     p = sub.add_parser("cluster")
+    p.add_argument("--subset", default="include50", choices=["include50", "include"])
     p.add_argument("--threshold", type=float, default=0.35)
     p.set_defaults(func=cmd_cluster)
-    sub.add_parser("apply").set_defaults(func=cmd_apply)
+    p = sub.add_parser("seed")
+    p.add_argument("--subset", default="include", choices=["include50", "include"])
+    p.add_argument("--from", dest="ref", default="include50", choices=["include50", "include"])
+    p.add_argument("--force", action="store_true")
+    p.set_defaults(func=cmd_seed)
+    p = sub.add_parser("apply")
+    p.add_argument("--subset", default="include50", choices=["include50", "include"])
+    p.set_defaults(func=cmd_apply)
     args = parser.parse_args()
     args.func(args)
 

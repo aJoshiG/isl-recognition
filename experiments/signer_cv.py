@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import binomtest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -35,8 +36,9 @@ def main() -> None:
     k = load_config("data")["splits"]["signer_independent"][args.subset]["num_folds"]
 
     summary: dict = {"subset": args.subset, "num_folds": k, "models": {}}
+    wrong: dict[str, set[str]] = {}
     for model in args.models:
-        folds = []
+        folds, errors = [], set()
         for f in range(k):
             run = f"{model}_{args.subset}_si_f{f}"
             result = ROOT / "experiments" / run / "eval_test.json"
@@ -46,6 +48,7 @@ def main() -> None:
                     subprocess.run([sys.executable, *cmd], cwd=ROOT, check=True)
             ev = json.loads(result.read_text(encoding="utf-8"))
             tr = json.loads((ROOT / "experiments" / run / "train_summary.json").read_text(encoding="utf-8"))
+            errors.update(e["video"] for e in ev["errors"])
             folds.append({"fold": f, "clips": ev["clips"], "top1": ev["top1"], "top5": ev["top5"],
                           "mean_per_class_top1": ev["mean_per_class_top1"], "best_val_top1": tr["best_val"]["top1"],
                           "best_epoch": tr["best_epoch"], "by_handedness": ev["by_handedness"],
@@ -59,9 +62,18 @@ def main() -> None:
             "pooled_top1": round(c / n, 4), "pooled_top1_95ci": wilson_ci(c, n), "pooled_clips": n,
             "folds": folds,
         }
+        wrong[model] = errors
         m = summary["models"][model]
         print(f"{model}: top-1 {m['top1_mean']:.3f} ± {m['top1_std']:.3f} over {k} folds | pooled {m['pooled_top1']:.3f} "
               f"({n} clips) | per fold {[round(x, 3) for x in top1]}")
+    if len(wrong) == 2:
+        # Paired comparison on the same clips: exact McNemar test over the clips that exactly
+        # one model gets wrong (the clips both get right or both get wrong say nothing).
+        (a, ea), (b, eb) = wrong.items()
+        only_a, only_b = len(ea - eb), len(eb - ea)
+        summary["mcnemar"] = {f"only_{a}_wrong": only_a, f"only_{b}_wrong": only_b,
+                              "p_exact": round(binomtest(only_a, only_a + only_b, 0.5).pvalue, 4)}
+        print(f"McNemar: only {a} wrong {only_a}, only {b} wrong {only_b}, p = {summary['mcnemar']['p_exact']}")
     out = ROOT / "experiments" / f"signer_cv_{args.subset}.json"
     out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(f"-> {out}")

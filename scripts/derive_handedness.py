@@ -1,15 +1,16 @@
 """Derive one- vs two-handed labels per sign (majority vote over each sign's videos).
 
 Writes:
-  data/landmarks/include/handedness_videos.csv  per-video activity fractions and vote
-  experiments/handedness_include50.csv          per-sign label (small, derived: committed)
+  data/landmarks/include/handedness_videos_<subset>.csv  per-video activity fractions and vote
+  experiments/handedness_<subset>.csv                   per-sign label (small, derived: committed)
 and prints a sensitivity check: does any sign flip label as the threshold changes?
 
-Usage:  python scripts/derive_handedness.py
+Usage:  python scripts/derive_handedness.py [--subset include50|include]
 """
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -36,7 +37,11 @@ def sign_labels(videos: pd.DataFrame, active_fraction: float) -> pd.DataFrame:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--subset", default="include50", choices=["include50", "include"])
+    args = parser.parse_args()
     meta = pd.read_csv(LANDMARKS_DIR / "metadata.csv")
+    meta = meta[meta[f"split_{args.subset}"].notna()]
     rows = []
     for r in meta.itertuples():
         act = hand_activity(np.load(LANDMARKS_DIR / r.landmarks_path), r.width, r.height)
@@ -46,10 +51,10 @@ def main() -> None:
                      "right_active_fraction": round(act.right_active_fraction, 4),
                      "two_handed": act.two_handed()})
     videos = pd.DataFrame(rows)
-    videos.to_csv(LANDMARKS_DIR / "handedness_videos.csv", index=False)
+    videos.to_csv(LANDMARKS_DIR / f"handedness_videos_{args.subset}.csv", index=False)
 
     signs = sign_labels(videos, ACTIVE_FRACTION)
-    out = REPO_ROOT / "experiments" / "handedness_include50.csv"
+    out = REPO_ROOT / "experiments" / f"handedness_{args.subset}.csv"
     signs.to_csv(out, index=False)
 
     print(f"{len(signs)} signs: {signs.handedness.value_counts().to_dict()}  (threshold {ACTIVE_FRACTION})")
