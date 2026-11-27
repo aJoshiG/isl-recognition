@@ -8,7 +8,7 @@ import pytest
 
 from src.data.augmentation import flip, flip_permutation
 from src.data.dataset import ClipRecord, LandmarkDataset
-from src.data.datasets.google_asl import load_google_asl, participant_split
+from src.data.datasets.google_asl import load_google_asl, mirror_decisions, participant_split
 from src.data.landmark_io import PART_OFFSETS, PART_SIZES, load_landmarks, read_parquet_landmarks
 from src.data.preprocessing import Preprocessor
 from src.utils import load_config
@@ -90,3 +90,14 @@ def test_loader_refuses_unmeasured_frame_size() -> None:
     cfg = {**load_config("data")["datasets"]["google_asl"], "frame_size": None}
     with pytest.raises(ValueError, match="frame_size"):
         load_google_asl(cfg, "train")
+
+
+def test_mirror_is_decided_per_clip_with_participant_fallback() -> None:
+    index = pd.DataFrame({
+        "participant_id":     [1,   1,   1,   1,   2,   2],
+        "detected_left_hand": [0.8, 0.7, 0.1, 0.5, 0.0, 0.4],
+        "detected_right_hand": [0.0, 0.1, 0.9, 0.4, 0.9, 0.3],
+    })
+    # Participant 1: two left votes, one right vote, one undecided (falls back to majority: left).
+    # Participant 2: one right vote, one undecided (falls back to right).
+    assert mirror_decisions(index, 0.2).tolist() == [True, True, False, True, False, False]

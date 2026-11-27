@@ -44,11 +44,22 @@ datasets:
   google_asl:              # Kaggle asl-signs (ASL), pretraining only
     root: data/raw/asl_signs
     index: data/landmarks/asl_signs/metadata.csv   # written by scripts/index_asl.py
-    # Not stored in the parquet files, so measured from the landmarks in the distribution
-    # check (step 2) and frozen here. The loader refuses to run while they are null.
-    frame_size: null       # [width, height] of the source videos, for the aspect correction
-    fps: null
-    mirror_participants: []  # left-handed participants; their clips are mirrored with the hand swap
+    # Not stored in the parquet files. Measured in experiments/asl_distribution.py (results in
+    # experiments/asl_distribution/summary.json) and frozen here on 2026-11-28.
+    # Aspect: hand-bone rotation self-calibration (bias measured on INCLUDE's known 16:9) gives
+    # w/h = 0.748, i.e. 3:4 portrait. The PopSign paper (source of this data) reports Pixel 4a
+    # selfie videos at 1944x2592, also 3:4. Only the ratio is used.
+    frame_size: [1944, 2592]
+    # ASSUMED, not measured: 30 fps (Pixel camera default). Landmarks cannot identify the fps
+    # here: duration- and speed-matching give 14 vs 42 because ASL clips contain ~3x less wrist
+    # travel than INCLUDE's active segments. fps only scales the velocity features, and the
+    # speed augmentation (x0.8-1.25) already covers 24-37 fps.
+    fps: 30
+    # Mirror left-dominant clips (with the left/right swap) so the dominant hand is right_hand,
+    # as in INCLUDE. Decided per clip from hand-detection rates; see
+    # src/data/datasets/google_asl.mirror_decisions. 9 of 21 participants are left-dominant.
+    mirror:
+      margin: 0.2
     # Whole participants held out for early stopping during pretraining. FROZEN 2026-11-27:
     # np.random.default_rng(42).choice(sorted(participant ids), 2, replace=False); 8,467 clips (9.0%).
     val_participants: [4718, 49445]

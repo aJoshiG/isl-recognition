@@ -1,0 +1,229 @@
+{
+  "include_timing": {
+    "videos": 4284,
+    "fps_values": {
+      "25.0": 4284
+    },
+    "all_constant_frame_rate": true,
+    "duration_s": {
+      "count": 4284.0,
+      "mean": 2.57,
+      "std": 0.6,
+      "min": 1.32,
+      "10%": 1.92,
+      "25%": 2.16,
+      "50%": 2.48,
+      "75%": 2.85,
+      "90%": 3.32,
+      "max": 6.16
+    }
+  },
+  "aspect": {
+    "include_rotation_estimate": {
+      "wrist-index_mcp": 1.735,
+      "wrist-pinky_mcp": 1.975,
+      "wrist-middle_mcp": 1.83,
+      "middle_mcp-pip": 1.805
+    },
+    "include_true": 1.7777777777777777,
+    "method_bias": {
+      "wrist-index_mcp": 0.9759375000000001,
+      "wrist-pinky_mcp": 1.1109375000000001,
+      "wrist-middle_mcp": 1.0293750000000002,
+      "middle_mcp-pip": 1.0153125
+    },
+    "asl_rotation_raw": {
+      "wrist-index_mcp": 0.735,
+      "wrist-pinky_mcp": 0.825,
+      "wrist-middle_mcp": 0.805,
+      "middle_mcp-pip": 0.75
+    },
+    "asl_rotation_bias_corrected": {
+      "wrist-index_mcp": 0.7531219980787703,
+      "wrist-pinky_mcp": 0.7426160337552742,
+      "wrist-middle_mcp": 0.7820279295689131,
+      "middle_mcp-pip": 0.7386888273314866
+    },
+    "asl_estimate_w_over_h": 0.7478690159170223,
+    "nearest_common_ratio": "3:4",
+    "nearest_ratio_value": 0.75,
+    "relative_error_to_nearest": 0.0028494081685745964,
+    "proportion_estimates_median_over_participants": {
+      "proportion[face_w/face_h]": 0.7626969171730918,
+      "proportion[shoulder_w/nose_h]": 0.6803003384121623,
+      "proportion[shoulder_w/face_h]": 0.8988965824993872
+    },
+    "per_participant_rotation_corrected": {
+      "median": 0.7690595111064986,
+      "min": 0.6770056380387245,
+      "max": 0.8618293329644231
+    }
+  },
+  "include_handedness": {
+    "clips": 4284,
+    "share_right_wrist_travels_further": 0.8688141923436041,
+    "share_right_hand_detected_more (all clips)": 0.27497665732959853
+  },
+  "asl_handedness": {
+    "dominance_margin": 0.2,
+    "left_dominant_participants": [
+      16069,
+      22343,
+      27610,
+      32319,
+      34503,
+      36257,
+      37055,
+      55372,
+      61333
+    ],
+    "left_dominant_clips": 42368,
+    "least_decisive_participant": {
+      "participant_id": 37055,
+      "left_share_of_votes": 0.5498460809850817,
+      "left_votes": 2322,
+      "right_votes": 1901
+    }
+  },
+  "activity": {
+    "calibration": {
+      "threshold_shoulder_widths": -1.35,
+      "balanced_error": 0.025668192935209763,
+      "rest_frames_above": 0.01727357609710551,
+      "mid_frames_below": 0.034062809773314016,
+      "rest_height_pct_5_50_95": [
+        -1.86,
+        -1.61,
+        -1.49
+      ],
+      "mid_height_pct_5_50_95": [
+        -1.13,
+        -0.13,
+        0.55
+      ]
+    },
+    "include": {
+      "clip_frames": {
+        "count": 4284.0,
+        "mean": 64.27,
+        "std": 14.97,
+        "min": 33.0,
+        "10%": 48.0,
+        "25%": 54.0,
+        "50%": 62.0,
+        "75%": 71.25,
+        "90%": 83.0,
+        "max": 154.0
+      },
+      "active_frames": {
+        "count": 4284.0,
+        "mean": 39.36,
+        "std": 11.96,
+        "min": 10.0,
+        "10%": 27.0,
+        "25%": 32.0,
+        "50%": 37.0,
+        "75%": 45.0,
+        "90%": 54.0,
+        "max": 115.0
+      },
+      "active_seconds": {
+        "count": 4284.0,
+        "mean": 1.57,
+        "std": 0.48,
+        "min": 0.4,
+        "10%": 1.08,
+        "25%": 1.28,
+        "50%": 1.48,
+        "75%": 1.8,
+        "90%": 2.16,
+        "max": 4.6
+      },
+      "idle_share_of_frames": 0.388,
+      "lead_idle_frames": {
+        "count": 4284.0,
+        "mean": 9.28,
+        "std": 4.45,
+        "min": 0.0,
+        "10%": 5.0,
+        "25%": 7.0,
+        "50%": 9.0,
+        "75%": 11.0,
+        "90%": 15.0,
+        "max": 53.0
+      },
+      "trail_idle_frames": {
+        "count": 4284.0,
+        "mean": 15.63,
+        "std": 7.7,
+        "min": 0.0,
+        "10%": 6.0,
+        "25%": 10.0,
+        "50%": 15.0,
+        "75%": 20.0,
+        "90%": 25.0,
+        "max": 65.0
+      },
+      "no_active_frame": 0,
+      "absolute_vs_relative_detector_abs_diff_frames": {
+        "count": 4284.0,
+        "mean": 3.34,
+        "std": 3.22,
+        "min": 0.0,
+        "10%": 1.0,
+        "25%": 2.0,
+        "50%": 3.0,
+        "75%": 4.0,
+        "90%": 5.0,
+        "max": 49.0
+      }
+    },
+    "asl": {
+      "clip_frames_all": {
+        "count": 94477.0,
+        "mean": 37.94,
+        "std": 44.18,
+        "min": 2.0,
+        "10%": 6.0,
+        "25%": 12.0,
+        "50%": 22.0,
+        "75%": 44.0,
+        "90%": 92.0,
+        "max": 537.0
+      },
+      "clip_frames_sample": {
+        "count": 3150.0,
+        "mean": 35.51,
+        "std": 42.13,
+        "min": 2.0,
+        "10%": 6.0,
+        "25%": 11.0,
+        "50%": 21.0,
+        "75%": 40.0,
+        "90%": 84.0,
+        "max": 311.0
+      },
+      "active_frames": {
+        "count": 3150.0,
+        "mean": 35.51,
+        "std": 42.13,
+        "min": 2.0,
+        "10%": 6.0,
+        "25%": 11.0,
+        "50%": 21.0,
+        "75%": 40.0,
+        "90%": 84.0,
+        "max": 311.0
+      },
+      "idle_share_of_frames": 0.0,
+      "share_first_frame_active": 0.998,
+      "no_active_frame": 0
+    }
+  },
+  "fps_estimates": {
+    "from_active_duration (median ASL active frames / median INCLUDE active seconds)": 14.2,
+    "from_wrist_speed (median INCLUDE speed per s / median ASL speed per frame)": 42.4,
+    "include_dominant_wrist_speed_sw_per_s_median": 1.039,
+    "asl_dominant_wrist_speed_sw_per_frame_median": 0.0245
+  }
+}

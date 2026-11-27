@@ -11,8 +11,8 @@ Three facts about the source videos are NOT in the files and must be supplied by
 * ``frame_size``: the video width and height. Needed for the aspect correction in
   preprocessing (MediaPipe divides x by width and y by height).
 * ``fps``: needed so velocities are per second, like INCLUDE's.
-* ``mirror_participants``: participants who sign left-handed. Their clips are mirrored
-  (with the left/right swap) so the dominant hand matches INCLUDE's.
+* ``mirror``: how to find left-dominant clips, which are mirrored (with the left/right swap)
+  so the dominant hand matches INCLUDE's (``right_hand``). See :func:`mirror_decisions`.
 
 ``scripts/index_asl.py`` writes ``data/landmarks/asl_signs/metadata.csv`` (one row per clip:
 frame count, detection rates). The loader reads that index rather than scanning 94k files.
@@ -28,6 +28,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 from src.data.dataset import ClipRecord
@@ -61,6 +62,24 @@ def participant_split(index: pd.DataFrame, val_participants: list[int]) -> pd.Se
     return index.participant_id.isin(val_participants).map({True: "val", False: "train"})
 
 
+def mirror_decisions(index: pd.DataFrame, margin: float) -> pd.Series:
+    """True for clips whose dominant hand is MediaPipe's ``left_hand``; these get mirrored.
+
+    In these phone videos the non-dominant hand usually hangs below the frame, so the
+    dominant hand is the one DETECTED more often. A clip decides for itself when the two
+    detection rates differ by at least ``margin``. Otherwise (both hands visible, or
+    neither) it follows its participant's majority over the clips that did decide.
+
+    Per clip rather than per participant: one participant (37055) switches hands from clip
+    to clip (no sign is signed consistently with one hand), so no single per-participant
+    choice is right for them. For the other participants the two rules almost coincide.
+    """
+    diff = index.detected_left_hand - index.detected_right_hand
+    vote = pd.Series(np.select([diff >= margin, diff <= -margin], [1.0, 0.0], np.nan), index=index.index)
+    majority = vote.groupby(index.participant_id).transform("mean") > 0.5
+    return pd.Series(np.where(vote.isna(), majority, vote == 1.0), index=index.index)
+
+
 def load_google_asl(cfg: dict[str, Any], split: str, labels: list[str] | None = None) -> list[ClipRecord]:
     """Records for ``split`` ("train", "val" or "all"); ``cfg`` is ``datasets.google_asl``.
 
@@ -75,14 +94,14 @@ def load_google_asl(cfg: dict[str, Any], split: str, labels: list[str] | None = 
     labels = labels if labels is not None else asl_labels(cfg)
 
     index = asl_index(cfg)
+    index = index.assign(mirror=mirror_decisions(index, float(cfg["mirror"]["margin"])))
     if split != "all":
         index = index[participant_split(index, cfg["val_participants"]) == split]
     index = index[index.sign.isin(labels)]
-    mirror = set(cfg.get("mirror_participants") or [])
     label_of = {name: i for i, name in enumerate(labels)}
     root = _path(cfg, "root")
     return [
         ClipRecord(path=root / r.path, label=label_of[r.sign], width=width, height=height,
-                   fps=float(cfg["fps"]), video_path=r.path, mirror=int(r.participant_id) in mirror)
+                   fps=float(cfg["fps"]), video_path=r.path, mirror=bool(r.mirror))
         for r in index.itertuples()
     ]

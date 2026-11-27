@@ -196,7 +196,17 @@ Found while building the pipeline, and handled in code:
 ### Datasets
 
 - **INCLUDE** (ISL, AI4Bharat / IIT Madras, CC BY 4.0): the primary dataset.
-- **Google Isolated Sign Language Recognition** (`asl-signs`, Kaggle): ASL, used for pretraining only. Its landmark layout was checked against a real file and matches ours (face, left hand, pose, right hand; 468 face points).
+- **Google Isolated Sign Language Recognition** (`asl-signs`, Kaggle): ASL, used for pretraining only. Its landmark layout was checked against a real file and matches ours (face, left hand, pose, right hand; 468 face points). All 94,477 clips parse with our reader ([`scripts/index_asl.py`](scripts/index_asl.py)).
+
+### Matching the ASL data to INCLUDE
+
+The ASL files are landmarks only, so the facts below were measured from the landmarks ([`experiments/asl_distribution.py`](experiments/asl_distribution.py), results in [`experiments/asl_distribution/summary.json`](experiments/asl_distribution/summary.json)):
+
+- **Frame rate of INCLUDE:** 25.000 fps, constant, in all 4,284 videos, read from the MP4/MOV container headers ([`scripts/probe_video_timing.py`](scripts/probe_video_timing.py)). Clips last 2.57 s on average.
+- **Aspect ratio of the ASL videos:** the frame size is not stored, but MediaPipe divides x by the width and y by the height, so a wrong ratio stretches every body. A palm bone has a fixed length, and its apparent length stays constant while the hand rotates only for the true ratio. Validated on INCLUDE (known 16:9, which the method reads within −2% to +11% depending on the bone; that bias is divided out), it gives **0.748 for ASL, i.e. 3:4 portrait**. That matches the 1944×2592 phone recordings reported for PopSign, the source of this data. Body-proportion checks agree roughly (0.68–0.90).
+- **Dominant hand:** INCLUDE's dominant hand is MediaPipe's `right_hand` (it travels further in 87% of clips). In the ASL phone videos the non-dominant hand usually hangs below the frame, so the dominant hand is the one detected more often. **9 of 21 participants are left-dominant**, and one (37055) switches hands from clip to clip, so mirroring (with the left/right swap) is decided **per clip**: 39,931 of 94,477 clips (42%) are mirrored.
+- **Frame rate of the ASL videos:** not identifiable from landmarks. **30 fps is assumed** (the phone camera default). It only scales the velocity features, and the speed augmentation already covers 24–37 fps.
+- **Clip length:** ASL clips are short (median 22 frames) and already trimmed to the sign: 99.8% start with a hand raised. INCLUDE clips (median 62 frames) start and end at rest; **39% of INCLUDE frames are idle**. The median active segment is 37 frames (1.48 s). A frame counts as active when a wrist is above 1.35 shoulder widths below the shoulder line, a threshold calibrated on INCLUDE rest frames versus mid-clip frames (2.6% balanced error).
 
 ## Related work
 
