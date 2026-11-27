@@ -1,6 +1,6 @@
 # Real-time Indian Sign Language Recognition in the Browser
 
-> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50. Next: full INCLUDE (263 signs), then ASL pretraining. Every number below comes from a run saved in `experiments/`.
+> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, landmarks extracted for full INCLUDE (4,284 videos). Next: train on full INCLUDE (262 usable signs), then ASL pretraining. Every number below comes from a run saved in `experiments/`.
 
 A web app that recognises isolated **Indian Sign Language (ISL)** word signs live from a webcam, running entirely in the browser. The model reads **MediaPipe Holistic body and hand landmarks**, not raw pixels, so it stays small, fast and trainable on a single laptop GPU.
 
@@ -120,6 +120,8 @@ python scripts/download_include.py fetch-splits             # official splits (A
 python scripts/download_include.py index                    # read the contents of all 44 zips remotely (~1.5 min)
 python scripts/download_include.py fetch-videos include50   # 958 videos, 13.0 GB (not the 45.5 GB of zips they span)
 python scripts/extract_landmarks.py include50 --workers 8   # MediaPipe Holistic -> [frames, 543, 3]; ~14 min on CPU
+python scripts/download_include.py fetch-videos include     # full INCLUDE: 4,284 videos, 57.8 GB (resumable; skips videos on disk)
+python scripts/extract_landmarks.py include --workers 12    # skips videos already extracted; ~55 min for the remaining 3,326 on CPU
 python scripts/visualize_landmarks.py "Adjectives/1. loud/MVI_5177.MOV"   # sanity-check overlay
 python scripts/derive_handedness.py                         # one- vs two-handed label per sign
 python scripts/cluster_signers.py cluster                   # outfits + face sheets for human review
@@ -142,6 +144,9 @@ Found while building the pipeline, and handled in code:
 - The 86 `.MP4` videos come from a different recording session (darker room, signer farther away). Hand detection there is lower (left 67%, right 58% of frames, vs. 84% / 75% for `.MOV`). Higher input resolution did not help (checked on 5 videos), so the cause is the recording conditions.
 
 **INCLUDE-50 extraction, measured:** 958/958 videos extracted, 0 failures. All 1920×1080 at 25 fps, 36–154 frames (median 60). Face and pose detected in 99.9% of frames; left hand 82%, right hand 74%. Missing hands occur mostly mid-sign from motion blur, so masking and hand-dropout augmentation matter.
+
+**Full INCLUDE extraction, measured:** 4,284/4,284 videos extracted (262 signs, 15 categories), 0 failures. Official split: 3,121 train, 347 val, 816 test. All 1920×1080 at 25 fps, 33–154 frames (median 62). Face and pose detected in 99.9% of frames; left hand 82%, right hand 73%. The `.MP4` session again has lower hand detection (left 69%, right 62% vs. 84% / 75% for `.MOV`). Only 3 videos have pose in fewer than 90% of frames (lowest 89%), and every video has at least one hand detected. The landmarks take 1.7 GB.
+
 
 ### Derived labels
 
