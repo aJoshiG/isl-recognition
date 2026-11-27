@@ -1,0 +1,25 @@
+{
+  "run": "transformer_include_si_f4",
+  "model": "transformer",
+  "subset": "include",
+  "fold": 4,
+  "num_classes": 261,
+  "excluded_signs": [
+    "nice",
+    "thin"
+  ],
+  "train_clips": 2613,
+  "val_clips": 836,
+  "parameters": 1346565,
+  "epochs_run": 172,
+  "best_epoch": 132,
+  "best_val": {
+    "top1": 0.7847,
+    "top5": 0.9282,
+    "loss": 1.8007
+  },
+  "train_minutes": 7.28,
+  "seed": 42,
+  "device": "cuda",
+  "torch": "2.14.1+cu126"
+}

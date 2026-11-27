@@ -1,6 +1,6 @@
 # Real-time Indian Sign Language Recognition in the Browser
 
-> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, landmarks extracted for full INCLUDE (4,284 videos). Next: train on full INCLUDE (262 usable signs), then ASL pretraining. Every number below comes from a run saved in `experiments/`.
+> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, both models on full INCLUDE (262 usable signs) with the official split and with signer-independent cross-validation. Next: ASL pretraining. Every number below comes from a run saved in `experiments/`.
 
 A web app that recognises isolated **Indian Sign Language (ISL)** word signs live from a webcam, running entirely in the browser. The model reads **MediaPipe Holistic body and hand landmarks**, not raw pixels, so it stays small, fast and trainable on a single laptop GPU.
 
@@ -44,7 +44,7 @@ Source: [`experiments/gru_include50/`](experiments/gru_include50/). Training too
 
 ### Signer-independent evaluation, INCLUDE-50 (GRU vs. Transformer)
 
-INCLUDE publishes no signer IDs, so they were recovered: videos were clustered by outfit colour, then outfits were merged into people by face review (`scripts/cluster_signers.py`). Result: **30 anonymous signers**. On the official split, **185 of 192 test clips** have the same signer signing the same sign in train, which explains the 97% above.
+INCLUDE publishes no signer IDs, so they were recovered: videos were clustered by outfit colour, then outfits were merged into people by face review (`scripts/cluster_signers.py`). Result: **25 anonymous signers** (first 30; a later face *and clothing* review on full INCLUDE showed that S21 = S3, S19 = S26 = S29 = S13 and S24 = S23. Each of these groups was already kept in one fold by the lookalike guard, so the folds and all results below are unchanged; only the IDs were merged). On the official split, **185 of 192 test clips** have the same signer signing the same sign in train, which explains the 97% above.
 
 **Protocol:** 5-fold cross-validation **grouped by signer** (`scripts/make_signer_folds.py`, frozen in [`experiments/signer_folds_include50.csv`](experiments/signer_folds_include50.csv)). In fold *k*, test = signers of fold *k*, validation = fold *k*+1 (early stopping also only sees unseen signers), train = the other 3 folds (≈570 clips). Outfits that *might* be the same person (judged different in review) are kept in the same fold, so a missed merge cannot leak. Every sign keeps ≥ 2 training signers in every fold. Each of the 958 clips is tested exactly once.
 
@@ -57,7 +57,7 @@ Source: [`experiments/signer_cv_include50.json`](experiments/signer_cv_include50
 
 - **Unseen signers cost about 10 points** compared with the official split (97.4% → 87.5% for the GRU).
 - **The two models are tied.** On the same 958 clips the GRU alone is wrong on 57, the Transformer alone on 63 (exact McNemar test p = 0.65). The Transformer does it with 39% fewer parameters and varies less across folds (std 4.7 vs. 7.1). Its real test is ASL pretraining, where its larger-data advantage should show.
-- **Who signs matters more than which model.** Per-signer accuracy ranges from 46% to 100%. The hardest signers (S1: 46% GRU / 54% Transformer; S23: 52% / 68%) are in fold 1, which also holds most of the darker `.MP4` session (GRU 64%, Transformer 78% on those 45 clips).
+- **Who signs matters more than which model.** Per-signer accuracy ranges from 46% to 100%. The hardest signers (S1: 46% GRU / 54% Transformer; S23: 64% / 78%) are in fold 1, which also holds most of the darker `.MP4` session (GRU 64%, Transformer 78% on those 45 clips).
 - **One-handed signs are not easier** here: on fold 1, one-handed accuracy is 66% (GRU) / 76% (Transformer) against 88% / 87% two-handed.
 
 #### Why some signers score low
@@ -67,23 +67,53 @@ Source: [`experiments/signer_cv_include50.json`](experiments/signer_cv_include50
 | Signer | Accuracy | Same signs, other signers | Right-hand detection | Session | One-handed signs | Most frequent error |
 |---|---|---|---|---|---|---|
 | S1 | 50% | 93% | 87% | .MOV | 83% | goodmorning → good |
-| S23 | 60% | 69% | 78% | .MP4 | 52% | monday → year |
 | S17 | 68% | 77% | 61% | .MOV | 58% | year → monday |
 | S16 | 69% | 95% | 78% | .MOV | 71% | girl, black → summer |
+| S23 | 71% | 76% | 75% | .MP4 | 42% | monday → year |
 | S18 | 73% | 92% | 84% | .MOV | 27% | smalllittle → thankyou / monday |
 | *all signers* | *87%* | | *73%* | | | |
 
-What was ruled out, across all 30 signers (Spearman correlation with signer accuracy):
-- **Hand detection is not the main cause** (ρ = 0.25 for the right hand, 0.03 for the left). S1 and S16 have normal or above-average detection; S22 is in the dark `.MP4` session with only 39% right-hand detection and still scores 90%.
+What was ruled out, across all 25 signers (Spearman correlation with signer accuracy):
+- **Hand detection is not the main cause** (ρ = 0.23 for the right hand, 0.08 for the left). S1 and S16 have normal or above-average detection; S22 is in the dark `.MP4` session with only 39% right-hand detection and still scores 90%.
 - **Left-handed signing is not the cause:** in all 397 one-handed clips, from every signer, the active hand is the right one (pose-wrist rule from `src/data/handedness.py`).
-- **Recording session** has a weak effect (ρ = −0.30 with the `.MP4` share). Only S23 among the worst five is from that session.
-- **Clip length** has no effect (ρ = −0.07), though S1 signs slower than average (median 76 frames vs. 60).
+- **Recording session** has a weak effect (ρ = −0.23 with the `.MP4` share). Only S23 among the worst five is from that session.
+- **Clip length** has no clear effect (ρ = 0.14), though S1 signs slower than average (median 76 frames vs. 60).
 
 Likely causes:
 - **Signer-specific execution (S1, S16, S18):** they fail on signs that other signers get right 92–95% of the time, and the errors are *consistent*. All 4 of S1's `goodmorning` clips are read as `good` by both models, which suggests the second part of this compound sign (GOOD + MORNING) is executed differently from the training signers. S16's errors collapse onto one class (`summer`) across several signs made near the face. With only 2–4 training signers per sign, a signing style not seen in training is not covered. More signers per sign (e.g. FDMSE-ISL) is the direct fix.
-- **Hard signs (S23, S17):** their gaps are small (−8 to −9 points) because they recorded the hardest signs in INCLUDE-50: `fall` (13% for all signers), `year` (53%), and the `monday`/`year` pair, which is confused in both directions and was already the main error on the official split.
+- **Hard signs (S23, S17):** their gaps are small (−5 to −8 points) because they recorded the hardest signs in INCLUDE-50: `fall` (13% for all signers), `year` (53%), and the `monday`/`year` pair, which is confused in both directions and was already the main error on the official split.
 
 These are hypotheses from landmark statistics and error patterns, not from inspecting the videos frame by frame.
+
+### Full INCLUDE (262 signs): official split vs. unseen signers
+
+**Official split** (3,121 train / 347 val / 816 test clips, 262 signs):
+
+| Model | Params | Test top-1 (95% CI) | Test top-5 | Mean per-class | Train time |
+|---|---|---|---|---|---|
+| BiGRU (2 × 256 per direction) | 2.23M | **97.9%** (96.7–98.7%) | 99.4% | 98.0% | 14.6 min |
+| Transformer (4 layers, d=192) | 1.35M | **97.4%** (96.1–98.3%) | 99.3% | 97.7% | 11.3 min |
+
+Source: [`experiments/gru_include/`](experiments/gru_include/), [`experiments/transformer_include/`](experiments/transformer_include/). As on INCLUDE-50, test signers also appear in training, so these numbers measure recognition of known people.
+
+**Signer recovery for full INCLUDE.** Outfit clustering was re-run on all 4,284 videos (`cluster_signers.py --subset include`). Outfits whose videos were already reviewed in INCLUDE-50 inherit that signer ID (`cluster_signers.py seed`), and only the uncertain outfits went to human face review. That review found that four INCLUDE-50 IDs belonged to people already listed (S21 = S3, S19 = S26 = S29 = S13, S24 = S23). Each merged group had already been kept in one INCLUDE-50 fold by the lookalike guard, so no INCLUDE-50 result changed; only the IDs were relabelled. Result: **27 anonymous signers**. The largest, S3, recorded 979 videos covering 261 of the 262 signs, and the smallest recorded 4 videos. Two new outfits that might be existing signers (S31 ~ S22, S32 ~ S27) are kept in the same fold as their lookalike.
+
+**Protocol:** the same signer-grouped 5-fold cross-validation as for INCLUDE-50 ([`experiments/signer_folds_include.csv`](experiments/signer_folds_include.csv)), with two differences:
+- **Balanced by clip count:** S3 fills one fold alone (979 clips). The other folds have 818–836 clips each.
+- **At least 1 training signer per sign, not 2:** 32 signs have only two signers, and one of them is always S3, so a minimum of 2 is impossible. Two signs (`nice`, `thin`) were signed by S3 alone, so they cannot be tested on an unseen signer; they are excluded from this experiment only (4,276 of 4,284 clips evaluated, 261 classes trained per fold).
+
+| Model | Params | Top-1, mean ± std over folds | Pooled top-1 (95% CI), 4,276 clips | Top-5 |
+|---|---|---|---|---|
+| BiGRU (2 × 256 per direction) | 2.23M | **73.9% ± 1.9** | 74.0% (72.6–75.2%) | 91.6% |
+| Transformer (4 layers, d=192) | 1.35M | **75.1% ± 4.0** | 75.0% (73.7–76.3%) | 91.9% |
+
+Source: [`experiments/signer_cv_include.json`](experiments/signer_cv_include.json), per-fold runs in `experiments/<model>_include_si_f<k>/`.
+
+- **Unseen signers cost about 23 points on full INCLUDE** (97.9% → 74.0% for the GRU), against about 10 on INCLUDE-50. Likely reasons: 5× more classes to separate, and thinner signer coverage. Over all signs and folds, 66% of sign/fold pairs have at most 3 training signers (51% on INCLUDE-50), and some have just 1 (the INCLUDE-50 minimum is 2).
+- **The Transformer is ahead by 1 point, but the difference is not significant.** On the same 4,276 clips the GRU alone is wrong on 384 and the Transformer alone on 338 (exact McNemar test p = 0.094). This time the Transformer varies *more* across folds (std 4.0 vs. 1.9).
+- **The held-out-S3 fold (fold 1)** scores 74.4% (GRU) and 71.9% (Transformer). Here the model has never seen S3, who recorded 23% of all clips.
+- **Two-handed signs are slightly easier:** 75.3% / 76.8% (GRU / Transformer) vs. 72.0% / 72.5% for one-handed.
+- **Per-signer accuracy** ranges from 49–55% (S16) to 100%, ignoring the two signers with only 4–5 clips. S16 is again the hardest signer, as on INCLUDE-50.
 
 ## Setup
 
@@ -128,6 +158,15 @@ python scripts/cluster_signers.py cluster                   # outfits + face she
 python scripts/cluster_signers.py apply                     # after review -> anonymous signer IDs
 python scripts/make_signer_folds.py                         # signer-grouped 5-fold split (frozen CSV)
 python experiments/signer_cv.py --models gru transformer    # train + evaluate every fold (~20 min)
+# full INCLUDE (official split, then signer-independent CV)
+python -m src.train --model gru --subset include --run-name gru_include && python -m src.evaluate --run gru_include --split test
+python -m src.train --model transformer --subset include --run-name transformer_include && python -m src.evaluate --run transformer_include --split test
+python scripts/derive_handedness.py --subset include
+python scripts/cluster_signers.py cluster --subset include          # outfits for all 4,284 videos
+python scripts/cluster_signers.py seed --subset include --from include50   # inherit reviewed IDs
+python scripts/cluster_signers.py apply --subset include            # after reviewing the uncertain outfits
+python scripts/make_signer_folds.py --subset include
+python experiments/signer_cv.py --subset include --models gru transformer  # ~1.5 h of training on an RTX 4060 Laptop
 ```
 
 `fetch-videos` reads single videos out of the remote zips with HTTP range requests, checks each one's CRC, retries, and resumes. INCLUDE-50 videos are spread over 35 of the 44 category zips, so fetching whole zips would download 3.5× more data.
@@ -151,6 +190,7 @@ Found while building the pipeline, and handled in code:
 ### Derived labels
 
 - **One- vs two-handed** (not part of INCLUDE; derived for the transfer analysis). Per video, a hand counts as used if its pose wrist is raised at least 0.6 shoulder widths above its rest position in at least 15% of frames. Pose wrists are used instead of hand detections because hands are often undetected in the darker session. Each sign gets a **majority vote over its videos**. Result: 29 two-handed and 21 one-handed signs, 49 of 50 unanimous, and no sign changes label for any threshold from 0.05 to 0.25 ([`experiments/handedness_include50.csv`](experiments/handedness_include50.csv)). Every one-handed video in INCLUDE-50 is signed with the right hand.
+  - **Full INCLUDE** ([`experiments/handedness_include.csv`](experiments/handedness_include.csv)): 153 two-handed and 109 one-handed signs, 241 of 262 unanimous. Labels are stable from 0.10 to 0.15; 1 sign flips at 0.05 and 0.20, and 5 or more at 0.25 and above (e.g. `son`, `grandfather`), so the 0.15 threshold sits in the stable range. All 1,799 one-handed videos are signed with the right hand.
 - **Few-shot holdout:** 10 signs, stratified by handedness, seed 42 ([`experiments/fewshot_holdout_include50.json`](experiments/fewshot_holdout_include50.json)). Only the separate few-shot model is trained without them; headline models use all signs.
 
 ### Datasets
