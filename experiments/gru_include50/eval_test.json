@@ -2,6 +2,7 @@
   "run": "gru_include50",
   "split": "test",
   "subset": "include50",
+  "fold": null,
   "checkpoint_epoch": 106,
   "clips": 192,
   "classes_present": 49,

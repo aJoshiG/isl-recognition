@@ -1,0 +1,270 @@
+{
+  "run": "gru_include50_si_f2",
+  "split": "test",
+  "subset": "include50",
+  "fold": 2,
+  "checkpoint_epoch": 89,
+  "clips": 189,
+  "classes_present": 41,
+  "classes_total": 50,
+  "top1": 0.963,
+  "top1_95ci": [
+    0.9255,
+    0.9819
+  ],
+  "top5": 1.0,
+  "mean_per_class_top1": 0.9588,
+  "by_session": {
+    "MOV": {
+      "n": 148,
+      "top1": 0.973
+    },
+    "MP4": {
+      "n": 41,
+      "top1": 0.9268
+    }
+  },
+  "by_handedness": {
+    "one": {
+      "n": 96,
+      "top1": 0.9896
+    },
+    "two": {
+      "n": 93,
+      "top1": 0.9355
+    }
+  },
+  "by_signer": {
+    "S13": {
+      "n": 19,
+      "top1": 1.0
+    },
+    "S19": {
+      "n": 30,
+      "top1": 1.0
+    },
+    "S2": {
+      "n": 18,
+      "top1": 1.0
+    },
+    "S22": {
+      "n": 41,
+      "top1": 0.9268
+    },
+    "S26": {
+      "n": 33,
+      "top1": 0.9091
+    },
+    "S29": {
+      "n": 24,
+      "top1": 0.9583
+    },
+    "S30": {
+      "n": 24,
+      "top1": 1.0
+    }
+  },
+  "per_class": {
+    "bank": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "biglarge": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "bird": {
+      "n": 2,
+      "top1": 1.0
+    },
+    "black": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "boy": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "brother": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "car": {
+      "n": 2,
+      "top1": 1.0
+    },
+    "court": {
+      "n": 5,
+      "top1": 1.0
+    },
+    "cow": {
+      "n": 2,
+      "top1": 1.0
+    },
+    "death": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "dog": {
+      "n": 2,
+      "top1": 1.0
+    },
+    "dry": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "election": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "father": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "girl": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "good": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "goodmorning": {
+      "n": 11,
+      "top1": 0.9091
+    },
+    "happy": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "hat": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "hello": {
+      "n": 11,
+      "top1": 1.0
+    },
+    "hot": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "house": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "i": {
+      "n": 11,
+      "top1": 1.0
+    },
+    "it": {
+      "n": 11,
+      "top1": 1.0
+    },
+    "long": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "loud": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "new": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "paint": {
+      "n": 5,
+      "top1": 0.4
+    },
+    "pen": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "quiet": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "red": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "shoes": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "short": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "smalllittle": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "storeorshop": {
+      "n": 6,
+      "top1": 1.0
+    },
+    "thankyou": {
+      "n": 11,
+      "top1": 1.0
+    },
+    "trainticket": {
+      "n": 2,
+      "top1": 1.0
+    },
+    "tshirt": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "white": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "window": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "youplural": {
+      "n": 11,
+      "top1": 1.0
+    }
+  },
+  "errors": [
+    {
+      "video": "Adjectives/78. long/MVI_9298.MOV",
+      "label": "long",
+      "pred": "time"
+    },
+    {
+      "video": "Adjectives/78. long/MVI_9299.MOV",
+      "label": "long",
+      "pred": "time"
+    },
+    {
+      "video": "Adjectives/78. long/MVI_9300.MOV",
+      "label": "long",
+      "pred": "time"
+    },
+    {
+      "video": "Greetings/51. Good Morning/MVI_9935.MOV",
+      "label": "goodmorning",
+      "pred": "good"
+    },
+    {
+      "video": "Home/40. Paint/MVI_8819.MP4",
+      "label": "paint",
+      "pred": "year"
+    },
+    {
+      "video": "Home/40. Paint/MVI_8820.MP4",
+      "label": "paint",
+      "pred": "monday"
+    },
+    {
+      "video": "Home/40. Paint/MVI_8821.MP4",
+      "label": "paint",
+      "pred": "monday"
+    }
+  ]
+}

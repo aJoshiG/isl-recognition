@@ -1,0 +1,404 @@
+{
+  "run": "gru_include50_si_f3",
+  "split": "test",
+  "subset": "include50",
+  "fold": 3,
+  "checkpoint_epoch": 46,
+  "clips": 189,
+  "classes_present": 50,
+  "classes_total": 50,
+  "top1": 0.8466,
+  "top1_95ci": [
+    0.7883,
+    0.891
+  ],
+  "top5": 0.9735,
+  "mean_per_class_top1": 0.8533,
+  "by_session": {
+    "MOV": {
+      "n": 189,
+      "top1": 0.8466
+    }
+  },
+  "by_handedness": {
+    "one": {
+      "n": 72,
+      "top1": 0.8194
+    },
+    "two": {
+      "n": 117,
+      "top1": 0.8632
+    }
+  },
+  "by_signer": {
+    "S11": {
+      "n": 60,
+      "top1": 0.8333
+    },
+    "S18": {
+      "n": 33,
+      "top1": 0.8182
+    },
+    "S28": {
+      "n": 33,
+      "top1": 0.7576
+    },
+    "S4": {
+      "n": 48,
+      "top1": 0.8958
+    },
+    "S8": {
+      "n": 15,
+      "top1": 1.0
+    }
+  },
+  "per_class": {
+    "bank": {
+      "n": 5,
+      "top1": 1.0
+    },
+    "biglarge": {
+      "n": 6,
+      "top1": 1.0
+    },
+    "bird": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "black": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "boy": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "brother": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "car": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "cellphone": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "court": {
+      "n": 5,
+      "top1": 1.0
+    },
+    "cow": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "death": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "dog": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "dry": {
+      "n": 6,
+      "top1": 0.8333
+    },
+    "election": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "fall": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "fan": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "father": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "girl": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "good": {
+      "n": 6,
+      "top1": 0.5
+    },
+    "goodmorning": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "happy": {
+      "n": 6,
+      "top1": 0.3333
+    },
+    "hat": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "hello": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "hot": {
+      "n": 6,
+      "top1": 0.8333
+    },
+    "house": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "i": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "it": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "long": {
+      "n": 6,
+      "top1": 0.8333
+    },
+    "loud": {
+      "n": 6,
+      "top1": 0.8333
+    },
+    "monday": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "new": {
+      "n": 6,
+      "top1": 1.0
+    },
+    "paint": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "pen": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "priest": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "quiet": {
+      "n": 6,
+      "top1": 1.0
+    },
+    "red": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "shoes": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "short": {
+      "n": 6,
+      "top1": 1.0
+    },
+    "smalllittle": {
+      "n": 6,
+      "top1": 0.5
+    },
+    "storeorshop": {
+      "n": 4,
+      "top1": 1.0
+    },
+    "summer": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "teacher": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "thankyou": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "time": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "trainticket": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "tshirt": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "white": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "window": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "year": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "youplural": {
+      "n": 3,
+      "top1": 0.0
+    }
+  },
+  "errors": [
+    {
+      "video": "Adjectives/1. loud/MVI_9536.MOV",
+      "label": "loud",
+      "pred": "dog"
+    },
+    {
+      "video": "Adjectives/3. happy/MVI_5185.MOV",
+      "label": "happy",
+      "pred": "bank"
+    },
+    {
+      "video": "Adjectives/3. happy/MVI_9540.MOV",
+      "label": "happy",
+      "pred": "thankyou"
+    },
+    {
+      "video": "Adjectives/3. happy/MVI_9541.MOV",
+      "label": "happy",
+      "pred": "thankyou"
+    },
+    {
+      "video": "Adjectives/3. happy/MVI_9542.MOV",
+      "label": "happy",
+      "pred": "thankyou"
+    },
+    {
+      "video": "Adjectives/78. long/MVI_9460.MOV",
+      "label": "long",
+      "pred": "time"
+    },
+    {
+      "video": "Adjectives/84. small little/MVI_5126.MOV",
+      "label": "smalllittle",
+      "pred": "thankyou"
+    },
+    {
+      "video": "Adjectives/84. small little/MVI_5127.MOV",
+      "label": "smalllittle",
+      "pred": "monday"
+    },
+    {
+      "video": "Adjectives/84. small little/MVI_5128.MOV",
+      "label": "smalllittle",
+      "pred": "monday"
+    },
+    {
+      "video": "Adjectives/87. hot/MVI_5138.MOV",
+      "label": "hot",
+      "pred": "year"
+    },
+    {
+      "video": "Adjectives/94. good/MVI_9510.MOV",
+      "label": "good",
+      "pred": "goodmorning"
+    },
+    {
+      "video": "Adjectives/94. good/MVI_9511.MOV",
+      "label": "good",
+      "pred": "goodmorning"
+    },
+    {
+      "video": "Adjectives/94. good/MVI_9512.MOV",
+      "label": "good",
+      "pred": "goodmorning"
+    },
+    {
+      "video": "Adjectives/97. dry/MVI_5167.MOV",
+      "label": "dry",
+      "pred": "year"
+    },
+    {
+      "video": "Days_and_Time/86. Time/MVI_5077.MOV",
+      "label": "time",
+      "pred": "long"
+    },
+    {
+      "video": "Electronics/54. Cell phone/MVI_4968.MOV",
+      "label": "cellphone",
+      "pred": "black"
+    },
+    {
+      "video": "Electronics/54. Cell phone/MVI_4969.MOV",
+      "label": "cellphone",
+      "pred": "black"
+    },
+    {
+      "video": "Home/34. Pen/MVI_4908.MOV",
+      "label": "pen",
+      "pred": "bank"
+    },
+    {
+      "video": "Home/40. Paint/MVI_4928.MOV",
+      "label": "paint",
+      "pred": "bank"
+    },
+    {
+      "video": "Pronouns/40. I/MVI_0064.MOV",
+      "label": "i",
+      "pred": "white"
+    },
+    {
+      "video": "Pronouns/40. I/MVI_0065.MOV",
+      "label": "i",
+      "pred": "fall"
+    },
+    {
+      "video": "Pronouns/46. you (plural)/MVI_0082.MOV",
+      "label": "youplural",
+      "pred": "white"
+    },
+    {
+      "video": "Pronouns/46. you (plural)/MVI_0083.MOV",
+      "label": "youplural",
+      "pred": "red"
+    },
+    {
+      "video": "Pronouns/46. you (plural)/MVI_0084.MOV",
+      "label": "youplural",
+      "pred": "white"
+    },
+    {
+      "video": "Seasons/64. Fall/MVI_5000.MOV",
+      "label": "fall",
+      "pred": "new"
+    },
+    {
+      "video": "Seasons/64. Fall/MVI_5001.MOV",
+      "label": "fall",
+      "pred": "new"
+    },
+    {
+      "video": "Society/14. Election/MVI_4839.MOV",
+      "label": "election",
+      "pred": "long"
+    },
+    {
+      "video": "Society/14. Election/MVI_4840.MOV",
+      "label": "election",
+      "pred": "shoes"
+    },
+    {
+      "video": "Society/14. Election/MVI_4841.MOV",
+      "label": "election",
+      "pred": "shoes"
+    }
+  ]
+}

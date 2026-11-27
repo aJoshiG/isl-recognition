@@ -1,0 +1,22 @@
+{
+  "run": "gru_include50_si_f1",
+  "model": "gru",
+  "subset": "include50",
+  "fold": 1,
+  "num_classes": 50,
+  "excluded_signs": [],
+  "train_clips": 572,
+  "val_clips": 189,
+  "parameters": 2125106,
+  "epochs_run": 131,
+  "best_epoch": 91,
+  "best_val": {
+    "top1": 0.9524,
+    "top5": 1.0,
+    "loss": 0.9108
+  },
+  "train_minutes": 1.36,
+  "seed": 42,
+  "device": "cuda",
+  "torch": "2.14.1+cu126"
+}

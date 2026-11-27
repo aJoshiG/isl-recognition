@@ -1,6 +1,6 @@
 # Real-time Indian Sign Language Recognition in the Browser
 
-> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer (built and unit-tested). Next: signer-independent split, GRU vs. Transformer comparison on it, full INCLUDE. Every number below comes from a run saved in `experiments/`.
+> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50. Next: full INCLUDE (263 signs), then ASL pretraining. Every number below comes from a run saved in `experiments/`.
 
 A web app that recognises isolated **Indian Sign Language (ISL)** word signs live from a webcam, running entirely in the browser. The model reads **MediaPipe Holistic body and hand landmarks**, not raw pixels, so it stays small, fast and trainable on a single laptop GPU.
 
@@ -40,9 +40,25 @@ Source: [`experiments/gru_include50/`](experiments/gru_include50/). Training too
 - **By session:** `.MOV` 97.8% (178 clips), `.MP4` 92.9% (14 clips).
 - **By handedness:** one-handed 98.7% (76 clips), two-handed 96.6% (116 clips).
 
-**Caveat:** the official split appears to put the same signers in train and test, and each signer typically records 3 repetitions of a sign. A test clip can therefore have a near-identical training clip from the same person and session, so this number measures recognition of *known signers*. Validation also saturated at 100% (77 clips), so it can no longer distinguish models. A **signer-independent** evaluation (held-out signers, from the hand-verified signer IDs) is the next step and is expected to be lower.
+**Caveat:** the official split appears to put the same signers in train and test, and each signer typically records 3 repetitions of a sign. A test clip can therefore have a near-identical training clip from the same person and session, so this number measures recognition of *known signers*. Validation also saturated at 100% (77 clips), so it cannot distinguish models. The signer-independent evaluation below fixes both problems.
 
-**GRU vs. Transformer:** both models reach 100% on the 77 official validation clips, so the official split cannot separate them. The comparison will be reported on the signer-independent split only. The Transformer has not been evaluated on the official test set.
+### Signer-independent evaluation, INCLUDE-50 (GRU vs. Transformer)
+
+INCLUDE publishes no signer IDs, so they were recovered: videos were clustered by outfit colour, then outfits were merged into people by face review (`scripts/cluster_signers.py`). Result: **30 anonymous signers**. On the official split, **185 of 192 test clips** have the same signer signing the same sign in train, which explains the 97% above.
+
+**Protocol:** 5-fold cross-validation **grouped by signer** (`scripts/make_signer_folds.py`, frozen in [`experiments/signer_folds_include50.csv`](experiments/signer_folds_include50.csv)). In fold *k*, test = signers of fold *k*, validation = fold *k*+1 (early stopping also only sees unseen signers), train = the other 3 folds (≈570 clips). Outfits that *might* be the same person (judged different in review) are kept in the same fold, so a missed merge cannot leak. Every sign keeps ≥ 2 training signers in every fold. Each of the 958 clips is tested exactly once.
+
+| Model | Params | Top-1, mean ± std over folds | Pooled top-1 (95% CI), 958 clips | Top-5 |
+|---|---|---|---|---|
+| BiGRU (2 × 256 per direction) | 2.13M | **87.6% ± 7.1** | 87.5% (85.2–89.4%) | 97.8% |
+| Transformer (4 layers, d=192) | 1.31M | **86.9% ± 4.7** | 86.9% (84.6–88.8%) | 97.7% |
+
+Source: [`experiments/signer_cv_include50.json`](experiments/signer_cv_include50.json), per-fold runs in `experiments/<model>_include50_si_f<k>/`.
+
+- **Unseen signers cost about 10 points** compared with the official split (97.4% → 87.5% for the GRU).
+- **The two models are tied.** On the same 958 clips the GRU alone is wrong on 57, the Transformer alone on 63 (exact McNemar test p = 0.65). The Transformer does it with 39% fewer parameters and varies less across folds (std 4.7 vs. 7.1). Its real test is ASL pretraining, where its larger-data advantage should show.
+- **Who signs matters more than which model.** Per-signer accuracy ranges from 46% to 100%. The hardest signers (S1: 46% GRU / 54% Transformer; S23: 52% / 68%) are in fold 1, which also holds most of the darker `.MP4` session (GRU 64%, Transformer 78% on those 45 clips).
+- **One-handed signs are not easier** here: on fold 1, one-handed accuracy is 66% (GRU) / 76% (Transformer) against 88% / 87% two-handed.
 
 ## Setup
 
@@ -81,6 +97,10 @@ python scripts/download_include.py fetch-videos include50   # 958 videos, 13.0 G
 python scripts/extract_landmarks.py include50 --workers 8   # MediaPipe Holistic -> [frames, 543, 3]; ~14 min on CPU
 python scripts/visualize_landmarks.py "Adjectives/1. loud/MVI_5177.MOV"   # sanity-check overlay
 python scripts/derive_handedness.py                         # one- vs two-handed label per sign
+python scripts/cluster_signers.py cluster                   # outfits + face sheets for human review
+python scripts/cluster_signers.py apply                     # after review -> anonymous signer IDs
+python scripts/make_signer_folds.py                         # signer-grouped 5-fold split (frozen CSV)
+python experiments/signer_cv.py --models gru transformer    # train + evaluate every fold (~20 min)
 ```
 
 `fetch-videos` reads single videos out of the remote zips with HTTP range requests, checks each one's CRC, retries, and resumes. INCLUDE-50 videos are spread over 35 of the 44 category zips, so fetching whole zips would download 3.5× more data.
