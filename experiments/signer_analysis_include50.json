@@ -1,0 +1,302 @@
+{
+  "spearman_with_signer_accuracy": {
+    "detect_right_hand": 0.246,
+    "detect_left_hand": 0.032,
+    "mp4_share": -0.302,
+    "one_handed_share": -0.16,
+    "median_frames": -0.065,
+    "same_signs_other_signers": 0.038,
+    "gap": 0.831
+  },
+  "one_handed_clips_by_active_hand": {
+    "right": 397
+  },
+  "overall": {
+    "acc": 0.8716,
+    "detect_right_hand": 0.7348,
+    "median_frames": 60.0
+  },
+  "sign_acc_all_signers": {
+    "fall": 0.133,
+    "year": 0.533,
+    "paint": 0.6,
+    "cellphone": 0.607,
+    "girl": 0.7
+  },
+  "worst_signers_per_sign": {
+    "S1": {
+      "goodmorning": {
+        "clips": 4,
+        "acc": 0.0,
+        "other_signers": 0.941,
+        "detect_right_hand": 0.909
+      },
+      "hello": {
+        "clips": 4,
+        "acc": 0.75,
+        "other_signers": 0.882,
+        "detect_right_hand": 0.873
+      },
+      "i": {
+        "clips": 4,
+        "acc": 0.125,
+        "other_signers": 0.882,
+        "detect_right_hand": 0.822
+      },
+      "it": {
+        "clips": 4,
+        "acc": 0.375,
+        "other_signers": 0.971,
+        "detect_right_hand": 0.826
+      },
+      "thankyou": {
+        "clips": 4,
+        "acc": 0.75,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.92
+      },
+      "youplural": {
+        "clips": 4,
+        "acc": 1.0,
+        "other_signers": 0.912,
+        "detect_right_hand": 0.867
+      }
+    },
+    "S23": {
+      "cellphone": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 0.5,
+        "detect_right_hand": 0.838
+      },
+      "fall": {
+        "clips": 4,
+        "acc": 0.0,
+        "other_signers": 0.182,
+        "detect_right_hand": 0.801
+      },
+      "fan": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 0.958,
+        "detect_right_hand": 0.794
+      },
+      "monday": {
+        "clips": 3,
+        "acc": 0.0,
+        "other_signers": 0.955,
+        "detect_right_hand": 0.832
+      },
+      "summer": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 0.909,
+        "detect_right_hand": 0.655
+      },
+      "teacher": {
+        "clips": 1,
+        "acc": 1.0,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.822
+      },
+      "time": {
+        "clips": 4,
+        "acc": 0.5,
+        "other_signers": 0.955,
+        "detect_right_hand": 0.779
+      },
+      "year": {
+        "clips": 4,
+        "acc": 0.75,
+        "other_signers": 0.455,
+        "detect_right_hand": 0.735
+      }
+    },
+    "S17": {
+      "cellphone": {
+        "clips": 4,
+        "acc": 0.75,
+        "other_signers": 0.55,
+        "detect_right_hand": 0.629
+      },
+      "fall": {
+        "clips": 4,
+        "acc": 0.0,
+        "other_signers": 0.182,
+        "detect_right_hand": 0.447
+      },
+      "fan": {
+        "clips": 5,
+        "acc": 1.0,
+        "other_signers": 0.95,
+        "detect_right_hand": 0.603
+      },
+      "monday": {
+        "clips": 4,
+        "acc": 0.875,
+        "other_signers": 0.7,
+        "detect_right_hand": 0.731
+      },
+      "priest": {
+        "clips": 5,
+        "acc": 0.7,
+        "other_signers": 0.95,
+        "detect_right_hand": 0.541
+      },
+      "summer": {
+        "clips": 4,
+        "acc": 0.75,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.553
+      },
+      "teacher": {
+        "clips": 4,
+        "acc": 1.0,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.676
+      },
+      "time": {
+        "clips": 4,
+        "acc": 1.0,
+        "other_signers": 0.773,
+        "detect_right_hand": 0.618
+      },
+      "year": {
+        "clips": 4,
+        "acc": 0.0,
+        "other_signers": 0.727,
+        "detect_right_hand": 0.666
+      }
+    },
+    "S16": {
+      "black": {
+        "clips": 3,
+        "acc": 0.5,
+        "other_signers": 0.912,
+        "detect_right_hand": 0.746
+      },
+      "boy": {
+        "clips": 4,
+        "acc": 0.375,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.766
+      },
+      "brother": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.764
+      },
+      "father": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.811
+      },
+      "girl": {
+        "clips": 3,
+        "acc": 0.0,
+        "other_signers": 0.824,
+        "detect_right_hand": 0.748
+      },
+      "hat": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 0.882,
+        "detect_right_hand": 0.804
+      },
+      "red": {
+        "clips": 3,
+        "acc": 0.5,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.743
+      },
+      "shoes": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 0.912,
+        "detect_right_hand": 0.872
+      },
+      "tshirt": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.852
+      },
+      "white": {
+        "clips": 3,
+        "acc": 0.667,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.704
+      }
+    },
+    "S18": {
+      "biglarge": {
+        "clips": 3,
+        "acc": 0.833,
+        "other_signers": 0.972,
+        "detect_right_hand": 0.81
+      },
+      "dry": {
+        "clips": 3,
+        "acc": 0.667,
+        "other_signers": 0.861,
+        "detect_right_hand": 0.847
+      },
+      "good": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 0.889,
+        "detect_right_hand": 0.878
+      },
+      "happy": {
+        "clips": 3,
+        "acc": 0.5,
+        "other_signers": 0.833,
+        "detect_right_hand": 0.847
+      },
+      "hot": {
+        "clips": 3,
+        "acc": 0.5,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.75
+      },
+      "long": {
+        "clips": 3,
+        "acc": 0.833,
+        "other_signers": 0.694,
+        "detect_right_hand": 0.909
+      },
+      "loud": {
+        "clips": 3,
+        "acc": 0.833,
+        "other_signers": 0.889,
+        "detect_right_hand": 0.892
+      },
+      "new": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.806
+      },
+      "quiet": {
+        "clips": 3,
+        "acc": 1.0,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.853
+      },
+      "short": {
+        "clips": 3,
+        "acc": 0.833,
+        "other_signers": 0.947,
+        "detect_right_hand": 0.847
+      },
+      "smalllittle": {
+        "clips": 3,
+        "acc": 0.0,
+        "other_signers": 1.0,
+        "detect_right_hand": 0.832
+      }
+    }
+  }
+}

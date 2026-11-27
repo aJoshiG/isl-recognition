@@ -60,6 +60,31 @@ Source: [`experiments/signer_cv_include50.json`](experiments/signer_cv_include50
 - **Who signs matters more than which model.** Per-signer accuracy ranges from 46% to 100%. The hardest signers (S1: 46% GRU / 54% Transformer; S23: 52% / 68%) are in fold 1, which also holds most of the darker `.MP4` session (GRU 64%, Transformer 78% on those 45 clips).
 - **One-handed signs are not easier** here: on fold 1, one-handed accuracy is 66% (GRU) / 76% (Transformer) against 88% / 87% two-handed.
 
+#### Why some signers score low
+
+`experiments/signer_analysis.py` checks the lowest-scoring signers against easy explanations ([`signer_analysis_include50.csv`](experiments/signer_analysis_include50.csv)). Accuracy is the mean of both models. The key control is **the same signs performed by other signers**: if those are also hard, the signs are to blame, not the signer.
+
+| Signer | Accuracy | Same signs, other signers | Right-hand detection | Session | One-handed signs | Most frequent error |
+|---|---|---|---|---|---|---|
+| S1 | 50% | 93% | 87% | .MOV | 83% | goodmorning → good |
+| S23 | 60% | 69% | 78% | .MP4 | 52% | monday → year |
+| S17 | 68% | 77% | 61% | .MOV | 58% | year → monday |
+| S16 | 69% | 95% | 78% | .MOV | 71% | girl, black → summer |
+| S18 | 73% | 92% | 84% | .MOV | 27% | smalllittle → thankyou / monday |
+| *all signers* | *87%* | | *73%* | | | |
+
+What was ruled out, across all 30 signers (Spearman correlation with signer accuracy):
+- **Hand detection is not the main cause** (ρ = 0.25 for the right hand, 0.03 for the left). S1 and S16 have normal or above-average detection; S22 is in the dark `.MP4` session with only 39% right-hand detection and still scores 90%.
+- **Left-handed signing is not the cause:** in all 397 one-handed clips, from every signer, the active hand is the right one (pose-wrist rule from `src/data/handedness.py`).
+- **Recording session** has a weak effect (ρ = −0.30 with the `.MP4` share). Only S23 among the worst five is from that session.
+- **Clip length** has no effect (ρ = −0.07), though S1 signs slower than average (median 76 frames vs. 60).
+
+Likely causes:
+- **Signer-specific execution (S1, S16, S18):** they fail on signs that other signers get right 92–95% of the time, and the errors are *consistent*. All 4 of S1's `goodmorning` clips are read as `good` by both models, which suggests the second part of this compound sign (GOOD + MORNING) is executed differently from the training signers. S16's errors collapse onto one class (`summer`) across several signs made near the face. With only 2–4 training signers per sign, a signing style not seen in training is not covered. More signers per sign (e.g. FDMSE-ISL) is the direct fix.
+- **Hard signs (S23, S17):** their gaps are small (−8 to −9 points) because they recorded the hardest signs in INCLUDE-50: `fall` (13% for all signers), `year` (53%), and the `monday`/`year` pair, which is confused in both directions and was already the main error on the official split.
+
+These are hypotheses from landmark statistics and error patterns, not from inspecting the videos frame by frame.
+
 ## Setup
 
 Requires Python 3.10 or 3.11. Tested on Windows 11 with an RTX 4060 Laptop GPU (8 GB) and CUDA 12.6 PyTorch.
