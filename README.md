@@ -1,6 +1,6 @@
 # Real-time Indian Sign Language Recognition in the Browser
 
-> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, both models on full INCLUDE (262 usable signs) with the official split and with signer-independent cross-validation. Next: ASL pretraining. Every number below comes from a run saved in `experiments/`.
+> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, both models on full INCLUDE (262 usable signs) with the official split and with signer-independent cross-validation. Next: ASL pretraining (Phase 5). Every number below comes from a run saved in `experiments/`.
 
 A web app that recognises isolated **Indian Sign Language (ISL)** word signs live from a webcam, running entirely in the browser. The model reads **MediaPipe Holistic body and hand landmarks**, not raw pixels, so it stays small, fast and trainable on a single laptop GPU.
 
@@ -79,11 +79,11 @@ What was ruled out, across all 25 signers (Spearman correlation with signer accu
 - **Recording session** has a weak effect (ρ = −0.23 with the `.MP4` share). Only S23 among the worst five is from that session.
 - **Clip length** has no clear effect (ρ = 0.14), though S1 signs slower than average (median 76 frames vs. 60).
 
-Likely causes:
+Likely causes (**hypotheses, not visually verified**: inferred from landmarks and error patterns; the `fall` and `goodmorning` videos have not been watched yet to confirm sign variants or rule out labelling errors):
 - **Signer-specific execution (S1, S16, S18):** they fail on signs that other signers get right 92–95% of the time, and the errors are *consistent*. All 4 of S1's `goodmorning` clips are read as `good` by both models, which suggests the second part of this compound sign (GOOD + MORNING) is executed differently from the training signers. S16's errors collapse onto one class (`summer`) across several signs made near the face. With only 2–4 training signers per sign, a signing style not seen in training is not covered. More signers per sign (e.g. FDMSE-ISL) is the direct fix.
 - **Hard signs (S23, S17):** their gaps are small (−5 to −8 points) because they recorded the hardest signs in INCLUDE-50: `fall` (13% for all signers), `year` (53%), and the `monday`/`year` pair, which is confused in both directions and was already the main error on the official split.
 
-These are hypotheses from landmark statistics and error patterns, not from inspecting the videos frame by frame.
+Until the clips are checked by eye, treat both explanations as open questions. `fall` scoring 13% for every signer could equally be a labelling problem or several sign variants under one label.
 
 ### Full INCLUDE (262 signs): official split vs. unseen signers
 
