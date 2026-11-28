@@ -1,0 +1,25 @@
+{
+  "run": "transformer_asl_pretrain",
+  "model": "transformer",
+  "dataset": "google_asl",
+  "subset": null,
+  "fold": null,
+  "num_classes": 250,
+  "excluded_signs": [],
+  "train_clips": 86010,
+  "val_clips": 8467,
+  "parameters": 1344442,
+  "epochs_run": 86,
+  "best_epoch": 74,
+  "best_val": {
+    "top1": 0.5577,
+    "top5": 0.7325,
+    "loss": 3.0581
+  },
+  "train_minutes": 88.42,
+  "seed": 42,
+  "resumed": false,
+  "train_config_override": "pretrain",
+  "device": "cuda",
+  "torch": "2.14.1+cu126"
+}

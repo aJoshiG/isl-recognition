@@ -1,6 +1,6 @@
 # Real-time Indian Sign Language Recognition in the Browser
 
-> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, both models on full INCLUDE (262 usable signs) with the official split and with signer-independent cross-validation. Next: ASL pretraining (Phase 5). Every number below comes from a run saved in `experiments/`.
+> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, both models on full INCLUDE (262 usable signs) with the official split and with signer-independent cross-validation, idle-frame trimming, and ASL pretraining on Google ISLR. Next: the transfer experiment (Phase 5, step 4). Every number below comes from a run saved in `experiments/`.
 
 A web app that recognises isolated **Indian Sign Language (ISL)** word signs live from a webcam, running entirely in the browser. The model reads **MediaPipe Holistic body and hand landmarks**, not raw pixels, so it stays small, fast and trainable on a single laptop GPU.
 
@@ -130,6 +130,22 @@ Source: [`experiments/trim_ablation_include.json`](experiments/trim_ablation_inc
 - **The low-body signs did not get worse:** `skirt` 18/19 → 18/19, `dress` 2/20 → 2/20, `pant` 17/20 → 20/20, `fall` 1/15 → 1/15.
 - Single seed per setting; the consistency over folds and the paired test make noise an unlikely explanation.
 - **Adopted:** `trim_idle` is on for all later runs (ASL pretraining, transfer experiment, demo). The earlier tables were made without it and are kept as recorded; the GRU was not re-run.
+
+### ASL pretraining (Google ISLR, 250 signs)
+
+The same Transformer (1.34 M parameters, trimming on) was trained on 86,010 ASL clips from 19 participants. It was validated on 8,467 clips from 2 held-out participants (4718, 49445), with batch size 256, warmup + cosine schedule, and early stopping after 12 epochs without improvement ([`configs/pretrain.yaml`](configs/pretrain.yaml)). It ran for 86 epochs; the best epoch was 74; training took 88 minutes on an RTX 4060 laptop GPU.
+
+| Held-out participant | Clips | Top-1 | Top-5 |
+|---|---|---|---|
+| 4718 | 3,499 | 43.9% | 60.3% |
+| 49445 | 4,968 | 64.1% | 82.4% |
+| **Both** | **8,467** | **55.8%** | **73.3%** |
+
+Source: [`experiments/transformer_asl_pretrain/train_summary.json`](experiments/transformer_asl_pretrain/train_summary.json), [`val_by_participant.json`](experiments/transformer_asl_pretrain/val_by_participant.json) ([`experiments/asl_pretrain_val.py`](experiments/asl_pretrain_val.py)).
+
+- Chance is 0.4% (1 in 250), so the encoder clearly learned ASL signs. This is a sanity check, not a competition score: those use a different split and much larger ensembles.
+- The two participants differ by 20 points, the same kind of per-signer spread seen on INCLUDE.
+- An earlier run was stopped by the operating system at epoch 34 (out of memory). It was not used. The rerun stores prepared clips as float16 (half the RAM) and can resume from the last epoch.
 
 ## Setup
 

@@ -1,0 +1,22 @@
+{
+  "run": "transformer_asl_pretrain",
+  "checkpoint_epoch": 74,
+  "chance_top1": 0.004,
+  "overall": {
+    "clips": 8467,
+    "top1": 0.5575,
+    "top5": 0.7326
+  },
+  "per_participant": {
+    "4718": {
+      "clips": 3499,
+      "top1": 0.4393,
+      "top5": 0.6033
+    },
+    "49445": {
+      "clips": 4968,
+      "top1": 0.6407,
+      "top5": 0.8237
+    }
+  }
+}
