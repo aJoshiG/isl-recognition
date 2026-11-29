@@ -33,6 +33,27 @@ class ClipRecord:
     mirror: bool = False
 
 
+def few_shot_subset(records: list[ClipRecord], shots: int, seed: int) -> list[ClipRecord]:
+    """Keep at most ``shots`` clips per class, chosen at random with ``seed``.
+
+    The draws are **nested**: with the same seed, the 1-shot set is inside the 3-shot set, which
+    is inside the 5-shot set, so a larger k only ever adds clips. The choice depends on the
+    seed alone, so a from-scratch run and an ASL-pretrained run with the same seed see exactly
+    the same clips (a paired comparison). A class with fewer than ``shots`` clips keeps them all.
+    """
+    if shots < 1:
+        raise ValueError(f"shots must be >= 1, got {shots}")
+    rng = np.random.default_rng(seed)
+    by_class: dict[int, list[ClipRecord]] = {}
+    for r in sorted(records, key=lambda r: r.video_path):  # file order must not matter
+        by_class.setdefault(r.label, []).append(r)
+    out: list[ClipRecord] = []
+    for label in sorted(by_class):
+        clips = by_class[label]
+        out.extend(clips[i] for i in rng.permutation(len(clips))[:shots])
+    return out
+
+
 class LandmarkDataset(Dataset):
     """Loads every clip once (they are small) and builds features on the fly.
 

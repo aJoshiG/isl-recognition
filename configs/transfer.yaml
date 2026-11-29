@@ -1,0 +1,14 @@
+# Transfer experiment (Phase 5, step 4): overrides on top of configs/train.yaml, used by BOTH
+# arms (from scratch and ASL-pretrained) so the only difference between them is the init.
+# Launched by experiments/transfer.py. Fixed BEFORE any transfer run; not tuned on test.
+
+# With 1 clip per sign (261 clips) an epoch is 5 batches, so 200 epochs would be ~1,000 updates
+# against ~7,800 on the full data. Below this many optimiser steps, epochs, warmup and
+# early-stopping patience are stretched by the same factor (src/train.py). The full-data runs
+# (~39 steps/epoch x 200 epochs) are above it and therefore unchanged.
+min_steps: 6000
+
+# Only used when --init-from is given (the ASL-pretrained arm).
+finetune:
+  head_only_fraction: 0.1   # first 10% of the epochs: encoder frozen, only the new head trains
+  encoder_lr_scale: 0.3     # then all layers; the encoder LR is 0.3 x the head LR (1e-3)

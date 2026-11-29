@@ -6,6 +6,9 @@ Usage:
   python -m src.train --model gru --subset include50 --run-name gru_include50
   python -m src.train --model gru --subset include50 --exclude-holdout --run-name gru_include50_fewshot
   python -m src.train --model transformer --fold 0 --run-name transformer_include50_si_f0   # signer-independent
+  # transfer experiment (normally launched by experiments/transfer.py):
+  python -m src.train --model transformer --subset include --fold 0 --trim-idle --train-config transfer \
+      --shots 3 --seed 1 --init-from transformer_asl_pretrain --run-name transfer_asl_k3_s1_f0
 
 Writes:
   checkpoints/<run>/best.pt            best epoch by VALIDATION accuracy (gitignored)
@@ -25,6 +28,15 @@ Concepts:
   early-stopping state and every random-number generator) is written to
   ``checkpoints/<run>/last.pt``. ``--resume`` continues from it, so an interrupted run loses at
   most one epoch and continues exactly as it would have.
+* **Transfer learning (``--init-from``):** the encoder starts from a pretrained run (ASL), and
+  the head is new because the classes differ. Fine-tuning has two stages (often called LP-FT):
+  first only the new head trains while the encoder is frozen, then everything trains with the
+  encoder at a lower LR. Training the whole model with a random head straight away would send
+  large, random gradients into the pretrained encoder and partly wipe out what it learned.
+* **Minimum step budget (``min_steps``):** with 1 clip per sign an epoch is only 5 batches, so
+  "200 epochs" would be far fewer updates than on the full data. When a config sets
+  ``min_steps``, epochs, warmup and patience are stretched by the same factor. Both arms of the
+  transfer experiment use the same rule, so neither gets more training.
 """
 
 from __future__ import annotations
@@ -39,11 +51,11 @@ from typing import Any
 import numpy as np
 import torch
 from torch import nn
-from torch.utils.data import DataLoader
+from torch.utils.data import DataLoader, TensorDataset
 from torch.utils.tensorboard import SummaryWriter
 
 from src.data.augmentation import Augmenter
-from src.data.dataset import LandmarkDataset
+from src.data.dataset import LandmarkDataset, few_shot_subset
 from src.data.datasets.google_asl import asl_labels, load_google_asl
 from src.data.datasets.include import include_labels, load_include
 from src.data.landmark_cache import LandmarkCache
@@ -77,6 +89,25 @@ def warmup_cosine(step: int, warmup_steps: int, total_steps: int) -> float:
         return (step + 1) / warmup_steps
     progress = (step - warmup_steps) / max(1, total_steps - warmup_steps)
     return 0.5 * (1 + math.cos(math.pi * min(1.0, progress)))
+
+
+def load_pretrained_encoder(model: SignModel, run: str, model_name: str, model_cfg: dict[str, Any],
+                            preprocessing: dict[str, Any]) -> None:
+    """Copy every weight except the classifier head from ``checkpoints/<run>/best.pt``.
+
+    Refuses a checkpoint whose model or preprocessing differs, because the encoder would then
+    be fed inputs it was never trained on.
+    """
+    ckpt = torch.load(REPO_ROOT / "checkpoints" / run / "best.pt", map_location="cpu", weights_only=False)
+    if ckpt["model"] != model_name or ckpt["model_cfg"] != model_cfg:
+        raise ValueError(f"--init-from {run}: model/model_cfg differ from this run")
+    if ckpt["preprocessing"] != preprocessing:
+        raise ValueError(f"--init-from {run}: preprocessing differs from this run")
+    encoder = {k: v for k, v in ckpt["state_dict"].items() if not k.startswith("head.")}
+    missing, unexpected = model.load_state_dict(encoder, strict=False)
+    if unexpected or sorted(missing) != ["head.bias", "head.weight"]:
+        raise ValueError(f"--init-from {run}: missing {missing}, unexpected {unexpected}")
+    print(f"encoder initialised from {run} (epoch {ckpt['epoch']}, {len(ckpt['labels'])} classes); new head")
 
 
 @torch.no_grad()
@@ -115,11 +146,20 @@ def main() -> None:
                         help="stop after this many epochs in THIS session (resume later with --resume)")
     parser.add_argument("--trim-idle", action="store_true",
                         help="enable preprocessing.trim_idle (cut rest frames); saved in the checkpoint")
+    parser.add_argument("--seed", type=int, default=None, help="override train.yaml seed (also picks the --shots clips)")
+    parser.add_argument("--shots", type=int, default=None,
+                        help="INCLUDE only: keep at most this many training clips per sign (val/test untouched)")
+    parser.add_argument("--init-from", default=None,
+                        help="run name whose best.pt encoder initialises this model (new head, two-stage fine-tuning)")
     args = parser.parse_args()
 
     data_cfg, model_cfg, train_cfg = load_config("data"), load_config("model"), load_config("train")
     if args.train_config:
         train_cfg = merge(train_cfg, load_config(args.train_config))
+    if args.seed is not None:
+        train_cfg["seed"] = args.seed
+    if args.shots is not None and args.dataset != "include":
+        raise ValueError("--shots is only supported for INCLUDE")
     epochs = args.epochs or train_cfg["epochs"]
     if args.trim_idle:
         data_cfg["preprocessing"]["trim_idle"]["enabled"] = True
@@ -151,8 +191,10 @@ def main() -> None:
         val_ds = LandmarkDataset(load_google_asl(asl_cfg, "val", labels), pre, cache=cache, store_dtype=np.float16)
     else:
         labels = include_labels(args.subset, exclude)
-        train_ds = LandmarkDataset(load_include(args.subset, "train", labels, args.fold), pre, augmenter,
-                                   seed=train_cfg["seed"])
+        train_records = load_include(args.subset, "train", labels, args.fold)
+        if args.shots is not None:
+            train_records = few_shot_subset(train_records, args.shots, train_cfg["seed"])
+        train_ds = LandmarkDataset(train_records, pre, augmenter, seed=train_cfg["seed"])
         val_ds = LandmarkDataset(load_include(args.subset, "val", labels, args.fold), pre)
     print(f"data loaded in {(time.time() - t_load) / 60:.1f} min")
     print(f"{len(labels)} classes | train {len(train_ds)} | val {len(val_ds)} | features {pre.feature_dim} | {device}")
@@ -160,19 +202,60 @@ def main() -> None:
     g = torch.Generator().manual_seed(train_cfg["seed"])
     train_dl = DataLoader(train_ds, batch_size=train_cfg["batch_size"], shuffle=True, generator=g,
                           num_workers=train_cfg["num_workers"], drop_last=False)
-    val_dl = DataLoader(val_ds, batch_size=256, shuffle=False, num_workers=0)
+    if args.dataset == "include":
+        # Val has no augmentation, so its features never change: build them once instead of every
+        # epoch (identical numbers, and it matters for the many short transfer runs).
+        xs, ms, ys = zip(*(val_ds[i] for i in range(len(val_ds))))
+        val_dl = DataLoader(TensorDataset(torch.stack(xs), torch.stack(ms), torch.tensor(ys)), batch_size=256)
+    else:
+        val_dl = DataLoader(val_ds, batch_size=256, shuffle=False, num_workers=0)
 
     model = build_model(args.model, model_cfg, pre.feature_dim, len(labels), pre.num_frames).to(device)
     n_params = sum(p.numel() for p in model.parameters())
     print(f"{args.model}: {n_params / 1e6:.2f}M parameters")
+    if args.init_from:
+        load_pretrained_encoder(model, args.init_from, args.model, model_cfg[args.model], data_cfg["preprocessing"])
 
-    opt_cfg = train_cfg["optimizer"]
-    optimizer = torch.optim.AdamW(model.parameters(), lr=opt_cfg["lr"], weight_decay=opt_cfg["weight_decay"])
     steps_per_epoch = len(train_dl)
+    patience = train_cfg["early_stopping_patience"]
+    warmup_epochs: float = train_cfg["scheduler"]["warmup_epochs"]
+    min_steps = train_cfg.get("min_steps")
+    if min_steps and not args.epochs and epochs * steps_per_epoch < min_steps:
+        stretch = min_steps / (epochs * steps_per_epoch)
+        epochs, patience = math.ceil(epochs * stretch), math.ceil(patience * stretch)
+        warmup_epochs *= stretch
+        print(f"min_steps {min_steps}: {steps_per_epoch} steps/epoch -> {epochs} epochs, patience {patience}")
     total_steps = epochs * steps_per_epoch
-    warmup_steps = train_cfg["scheduler"]["warmup_epochs"] * steps_per_epoch
-    scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda s: warmup_cosine(s, warmup_steps, total_steps))
+    warmup_steps = round(warmup_epochs * steps_per_epoch)
+
+    # Two parameter groups so the encoder can have its own LR schedule when fine-tuning.
+    opt_cfg = train_cfg["optimizer"]
+    head_params = list(model.head.parameters())
+    head_ids = {id(p) for p in head_params}
+    encoder_params = [p for p in model.parameters() if id(p) not in head_ids]
+    optimizer = torch.optim.AdamW([{"params": encoder_params}, {"params": head_params}],
+                                  lr=opt_cfg["lr"], weight_decay=opt_cfg["weight_decay"])
+    head_epochs = 0
+    encoder_scale = 1.0
+    if args.init_from:
+        ft = train_cfg["finetune"]
+        head_epochs = max(1, round(ft["head_only_fraction"] * epochs))
+        encoder_scale = ft["encoder_lr_scale"]
+    head_steps = head_epochs * steps_per_epoch
+
+    def encoder_lr(s: int) -> float:
+        # Stage 1 (head only): 0. Stage 2: its own warmup + cosine over the remaining steps.
+        if s < head_steps:
+            return 0.0
+        return encoder_scale * warmup_cosine(s - head_steps, warmup_steps, total_steps - head_steps)
+
+    scheduler = torch.optim.lr_scheduler.LambdaLR(
+        optimizer, [encoder_lr, lambda s: warmup_cosine(s, warmup_steps, total_steps)])
+    if head_epochs:
+        print(f"fine-tuning: head only for {head_epochs} epochs, then all layers (encoder LR x{encoder_scale})")
     criterion = nn.CrossEntropyLoss(label_smoothing=train_cfg["loss"]["label_smoothing"])
+    run_args = {"dataset": args.dataset, "subset": args.subset, "fold": args.fold, "shots": args.shots,
+                "init_from": args.init_from, "exclude": exclude, "epochs": epochs}
 
     ckpt_dir = REPO_ROOT / train_cfg["logging"]["checkpoint_dir"] / args.run_name
     exp_dir = REPO_ROOT / "experiments" / args.run_name
@@ -181,15 +264,14 @@ def main() -> None:
     writer = SummaryWriter(str(REPO_ROOT / train_cfg["logging"]["tensorboard_dir"] / args.run_name))
 
     best = {"top1": -1.0, "loss": float("inf"), "epoch": -1}
-    patience = train_cfg["early_stopping_patience"]
     start_epoch, minutes_before = 1, 0.0
     last_path = ckpt_dir / "last.pt"
     if args.resume:
         if not last_path.exists():
             raise FileNotFoundError(f"--resume: {last_path} not found")
         state = torch.load(last_path, map_location=device, weights_only=False)
-        if state["labels"] != labels or state["train_cfg"] != train_cfg or state["model"] != args.model                 or state["preprocessing"] != data_cfg["preprocessing"]:
-            raise ValueError("--resume: labels, model or configs differ from the interrupted run")
+        if state["labels"] != labels or state["train_cfg"] != train_cfg or state["model"] != args.model                 or state["preprocessing"] != data_cfg["preprocessing"] or state.get("run_args") != run_args:
+            raise ValueError("--resume: labels, model, configs or run arguments differ from the interrupted run")
         model.load_state_dict(state["state_dict"])
         optimizer.load_state_dict(state["optimizer"])
         scheduler.load_state_dict(state["scheduler"])
@@ -201,13 +283,17 @@ def main() -> None:
             torch.cuda.set_rng_state_all([t.cpu() for t in state["rng"]["cuda"]])
         print(f"resumed after epoch {state['epoch']} (best val top1 {best['top1']:.3f} at epoch {best['epoch']})")
         if state.get("finished"):
-            print("that run had already finished; nothing to do")
-            return
+            print("that run had already finished; only rewriting its summary")
+            start_epoch = epochs + 1
     t0 = time.time()
-    epoch = start_epoch - 1
+    epoch = state["epoch"] if args.resume else 0
     finished = False
     for epoch in range(start_epoch, epochs + 1):
         model.train()
+        # Fine-tuning stage 1 freezes the encoder (no gradients, so AdamW leaves it untouched).
+        encoder_trainable = epoch > head_epochs
+        for p in encoder_params:
+            p.requires_grad_(encoder_trainable)
         seen, loss_sum, correct = 0, 0.0, 0
         for x, mask, y in train_dl:
             x, mask, y = x.to(device), mask.to(device), y.to(device)
@@ -229,7 +315,8 @@ def main() -> None:
                   f"(early stopping after {patience} epochs without improvement usually ends sooner)", flush=True)
         writer.add_scalars("loss", {"train": loss_sum / seen, "val": val["loss"]}, epoch)
         writer.add_scalars("top1", {"train": correct / seen, "val": val["top1"]}, epoch)
-        writer.add_scalar("lr", scheduler.get_last_lr()[0], epoch)
+        lr_encoder, lr_head = scheduler.get_last_lr()
+        writer.add_scalars("lr", {"encoder": lr_encoder, "head": lr_head}, epoch)
 
         improved = val["top1"] > best["top1"] or (val["top1"] == best["top1"] and val["loss"] < best["loss"])
         if improved:
@@ -237,7 +324,8 @@ def main() -> None:
             torch.save({"model": args.model, "model_cfg": model_cfg[args.model], "state_dict": model.state_dict(),
                         "labels": labels, "dataset": args.dataset,
                         "subset": args.subset if args.dataset == "include" else None, "fold": args.fold, "excluded_signs": exclude or [],
-                        "preprocessing": data_cfg["preprocessing"], "train_cfg": train_cfg, "epoch": epoch},
+                        "preprocessing": data_cfg["preprocessing"], "train_cfg": train_cfg, "epoch": epoch,
+                        "shots": args.shots, "init_from": args.init_from},
                        ckpt_dir / "best.pt")
         if epoch == 1 or epoch % 10 == 0 or improved:
             print(f"epoch {epoch:3d} | train loss {loss_sum / seen:.3f} acc {correct / seen:.3f} | "
@@ -249,6 +337,7 @@ def main() -> None:
         torch.save({"model": args.model, "state_dict": model.state_dict(), "optimizer": optimizer.state_dict(),
                     "scheduler": scheduler.state_dict(), "best": best, "epoch": epoch, "finished": finished,
                     "labels": labels, "train_cfg": train_cfg, "preprocessing": data_cfg["preprocessing"],
+                    "run_args": run_args,
                     "train_minutes": minutes_before + (time.time() - t0) / 60,
                     "rng": {"dataset": train_ds.rng.bit_generator.state, "loader": g.get_state(),
                             "torch": torch.get_rng_state(),
@@ -273,6 +362,8 @@ def main() -> None:
         "train_minutes": round(minutes_before + (time.time() - t0) / 60, 2), "seed": train_cfg["seed"],
         "resumed": args.resume,
         "train_config_override": args.train_config,
+        "shots": args.shots, "init_from": args.init_from, "max_epochs": epochs, "patience": patience,
+        "head_only_epochs": head_epochs,
         "device": str(device), "torch": torch.__version__,
     }
     (exp_dir / "train_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
