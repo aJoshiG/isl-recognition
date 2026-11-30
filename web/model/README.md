@@ -8,6 +8,10 @@
 
 These files contain **no dataset content**: no videos, landmarks or samples.
 
+## Licence
+
+The weights are released under the repository's [MIT licence](../../LICENSE). The datasets they were trained on are NOT covered by it: they keep their CC BY 4.0 licences, so reuse also requires the attributions below.
+
 ## Attribution (required for reuse, CC BY 4.0)
 
 The weights were derived from:

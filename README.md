@@ -542,6 +542,9 @@ The ASL files are landmarks only, so the facts below were measured from the land
 
 ## Licences
 
+- **This repository's code and the trained model weights** (`web/model/`) are released under the [MIT licence](LICENSE).
+- **The datasets are not covered by the MIT licence.** They keep their own licences (CC BY 4.0, details below), and none of their content is included here. Anyone reusing the weights must also give the dataset attributions below.
+
 - **INCLUDE:** [Creative Commons Attribution 4.0](https://zenodo.org/records/4010759) (Zenodo record 4010759). Sridhar, Ganesan, Kumar and Khapra, *INCLUDE: A Large Scale Dataset for Indian Sign Language Recognition*, ACM Multimedia 2020, [doi:10.1145/3394171.3413528](https://doi.org/10.1145/3394171.3413528).
 - **Google Isolated Sign Language Recognition (Kaggle `asl-signs`):** "Google - Isolated Sign Language Recognition", Google, Kaggle, 2023, <https://www.kaggle.com/competitions/asl-signs>, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Section 7 ("Competition Data") of the competition rules allows using the data for any purpose, commercial or non-commercial, including academic research and education. The same section forbids publishing or redistributing the data itself.
   - **Changes made:** the landmarks were preprocessed (subset, normalisation, mirroring of left-dominant clips; see [Matching the ASL data to INCLUDE](#matching-the-asl-data-to-include)) and used only to pretrain the Transformer. The published demo model (`web/model/`) was then fine-tuned on INCLUDE.
