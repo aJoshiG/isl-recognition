@@ -6,28 +6,28 @@
 
 *Teaching the demo a new sign ("love") with 3 examples; shown at 2x speed.*
 
-> **Status: complete.** All planned phases are finished: data pipeline (MediaPipe landmarks for all 4,284 INCLUDE videos), GRU baseline and Transformer, signer-independent evaluation on INCLUDE-50 and full INCLUDE (262 usable signs), idle-frame trimming, ASL pretraining on Google ISLR and the [transfer experiment](#transfer-experiment-does-asl-pretraining-help-isl-when-data-is-scarce), [open-set handling](#open-set-staying-silent-between-signs-and-on-signs-it-does-not-know), [few-shot enrolment](#few-shot-enrolling-new-signs-from-a-few-clips), the [final demo model](#final-demo-model), the [browser demo](#browser-demo) ([live](https://ajoshig.github.io/isl-recognition/)) and an [offline robustness report](#robustness-offline-include). ASL pretraining lifts unseen-signer accuracy from 32.4% to 52.0% with 1 clip per sign, and from 76.8% to 78.8% with all the data. Known gaps are listed under [Limitations](#limitations-so-far). Every number below comes from a run saved in `experiments/`.
+> **Status: complete.** All planned phases are finished: data pipeline (MediaPipe landmarks for all 4,284 INCLUDE videos), GRU baseline and Transformer, signer-independent evaluation on INCLUDE-50 and full INCLUDE (262 usable signs), idle-frame trimming, ASL pretraining on Google ISLR and the [transfer experiment](#transfer-experiment-does-asl-pretraining-help-isl-when-data-is-scarce), [open-set handling](#open-set-staying-silent-between-signs-and-on-signs-it-does-not-know), [few-shot enrolment](#few-shot-enrolling-new-signs-from-a-few-clips), the [final demo model](#final-demo-model), the [browser demo](#browser-demo) ([live](https://ajoshig.github.io/isl-recognition/)) and an [offline robustness report](#robustness-offline-include). ASL pretraining lifts unseen-signer accuracy from 32.4% to 52.0% with 1 clip per sign, and from 76.8% to 78.8% with all the data. Known gaps are listed under [Limitations](#limitations). Every number below comes from a run saved in `experiments/`.
 
 A web app that recognises isolated **Indian Sign Language (ISL)** word signs live from a webcam, running entirely in the browser. The model reads **MediaPipe Holistic body and hand landmarks**, not raw pixels, so it stays small, fast and trainable on a single laptop GPU.
 
 The project also asks one research question: **does pretraining on a large American Sign Language dataset (Google ISLR) improve ISL recognition when ISL data is scarce?**
 
-## Planned pipeline
+## Pipeline
 
 ```
 webcam → MediaPipe Holistic (543 landmarks/frame) → preprocessing → Transformer → sign prediction
 ```
 
-## Planned features
+## Features
 
 Beyond the core recognise-from-webcam pipeline:
 
-1. **Few-shot custom signs:** record a few examples of a new sign in the browser. The app stores the mean embedding as a prototype and recognises the sign by cosine similarity, with no retraining. Evaluated offline on 40 held-out INCLUDE signs (done, see [few-shot](#few-shot-enrolling-new-signs-from-a-few-clips)).
-2. **Open-set handling:** a "no sign" class trained on rest and sign transitions, plus rejection of low-confidence inputs and inputs far from every class centroid. Evaluated with a sliding window over continuous recordings (done, see [open-set](#open-set-staying-silent-between-signs-and-on-signs-it-does-not-know)).
-3. **Robustness report:** accuracy under mirroring (left-handed signers), hand-landmark dropout (occlusion) and reduced frame rate, plus a small self-recorded webcam test set to measure the gap between lab and real-world conditions.
-4. **Transfer analysis:** ASL-pretraining gains broken down by one-handed vs. two-handed signs and by INCLUDE category (done, see [the transfer experiment](#transfer-experiment-does-asl-pretraining-help-isl-when-data-is-scarce)).
+1. **Few-shot custom signs:** record a few examples of a new sign in the browser. The app stores the mean embedding as a prototype and recognises the sign by cosine similarity, with no retraining. Evaluated offline on 40 held-out INCLUDE signs (see [few-shot](#few-shot-enrolling-new-signs-from-a-few-clips)) and built into the [browser demo](#browser-demo) as "Teach a new sign".
+2. **Open-set handling:** a "no sign" class trained on rest and sign transitions, plus rejection of low-confidence inputs and inputs far from every class centroid. Evaluated with a sliding window over continuous recordings (see [open-set](#open-set-staying-silent-between-signs-and-on-signs-it-does-not-know)).
+3. **Robustness report:** accuracy under mirroring (left-handed signers), hand-landmark dropout (occlusion) and reduced frame rate, measured offline on INCLUDE (see [robustness](#robustness-offline-include)). A self-recorded webcam test set for the gap between lab and real-world conditions was not made (see [Limitations](#limitations)).
+4. **Transfer analysis:** ASL-pretraining gains broken down by one-handed vs. two-handed signs and by INCLUDE category (see [the transfer experiment](#transfer-experiment-does-asl-pretraining-help-isl-when-data-is-scarce)).
 
-## Results so far
+## Results
 
 ### GRU baseline, INCLUDE-50, official split
 
@@ -80,11 +80,11 @@ What was ruled out, across all 25 signers (Spearman correlation with signer accu
 - **Recording session** has a weak effect (ρ = −0.23 with the `.MP4` share). Only S23 among the worst five is from that session.
 - **Clip length** has no clear effect (ρ = 0.14), though S1 signs slower than average (median 76 frames vs. 60).
 
-Likely causes (**hypotheses, not visually verified**: inferred from landmarks and error patterns; the `fall` and `goodmorning` videos have not been watched yet to confirm sign variants or rule out labelling errors):
+Likely causes (**hypotheses, not visually verified**: inferred from landmarks and error patterns; the `fall` and `goodmorning` videos have not been watched to confirm sign variants or rule out labelling errors):
 - **Signer-specific execution (S1, S16, S18):** they fail on signs that other signers get right 92–95% of the time, and the errors are *consistent*. All 4 of S1's `goodmorning` clips are read as `good` by both models, which suggests the second part of this compound sign (GOOD + MORNING) is executed differently from the training signers. S16's errors collapse onto one class (`summer`) across several signs made near the face. With only 2–4 training signers per sign, a signing style not seen in training is not covered. More signers per sign (e.g. FDMSE-ISL) is the direct fix.
 - **Hard signs (S23, S17):** their gaps are small (−5 to −8 points) because they recorded the hardest signs in INCLUDE-50: `fall` (13% for all signers), `year` (53%), and the `monday`/`year` pair, which is confused in both directions and was already the main error on the official split.
 
-Until the clips are checked by eye, treat both explanations as open questions. `fall` scoring 13% for every signer could equally be a labelling problem or several sign variants under one label.
+The clips have not been checked by eye, so both explanations remain open questions. `fall` scoring 13% for every signer could equally be a labelling problem or several sign variants under one label.
 
 ### Full INCLUDE (262 signs): official split vs. unseen signers
 
@@ -286,7 +286,7 @@ Test clips, pooled over 5 folds ([`experiments/open_set.py`](experiments/open_se
 
 ### Few-shot: enrolling new signs from a few clips
 
-The app will let a user teach it a new sign without retraining:
+The app lets a user teach it a new sign without retraining ("Teach a new sign" in the [browser demo](#browser-demo)):
 1. The frozen encoder embeds k recordings of the new sign.
 2. Their mean becomes a **prototype**.
 3. A new input gets the label of the most similar prototype (cosine similarity).
@@ -419,7 +419,7 @@ Random conditions use 3 seeds; the table gives the mean and, in brackets, the ra
 - **Detection flicker** up to 25% of frames costs nothing measurable; 50% costs 3.4 points. **Longer gaps hurt more:** losing each hand for a quarter of the clip costs 6.2 points, and for half of it 35.8. The training augmentation blanks a hand for up to 40% of a clip, but only in 20% of the clips.
 - **One hand missing:** without the dominant hand (MediaPipe's `right_hand` in INCLUDE), one-handed signs drop to 4.0% (chance is 0.4%), as expected: that hand is the sign. Two-handed signs keep 61.9%. Without the non-dominant hand, accuracy falls 9.5 points. One-handed signs also lose 11.5 points there, so the "resting" hand still carries information. The labels are derived per sign (see [Derived labels](#derived-labels)); this is an observation, not an explanation.
 - **Slow cameras:** resampling onto the 25 fps grid, as the browser does, keeps accuracy within 2.3 points down to 12.5 fps and within 5.7 points at 7.5 fps. Feeding the frames at their own rate collapses below 15 fps (31.4% at 10 fps): the model was fine-tuned on 25 fps clips (±25% from speed augmentation), so fewer, sparser frames look like a different, faster sign. This confirms the demo's design choice.
-- **Not measured here:** the gap between INCLUDE's lab recordings and real webcam use (other cameras, lighting, backgrounds, framing, people). That needs labelled recordings of new signers, which this project does not have (see [Limitations](#limitations-so-far)).
+- **Not measured here:** the gap between INCLUDE's lab recordings and real webcam use (other cameras, lighting, backgrounds, framing, people). That needs labelled recordings of new signers, which this project does not have (see [Limitations](#limitations)).
 
 ## Setup
 
@@ -433,7 +433,7 @@ python scripts/check_env.py       # verifies PyTorch/CUDA and MediaPipe Holistic
 pytest
 ```
 
-**Version pinning:** `mediapipe==0.10.21` is pinned on purpose: INCLUDE and the self-recorded test set are extracted with it, and the browser demo uses the same release (`@mediapipe/tasks-vision@0.10.21`; the landmark agreement is measured in [Browser demo](#browser-demo)). All sources share the same Holistic landmark layout (543 points: face 468, left hand 21, pose 33, right hand 21). The Kaggle ASL landmarks were made with an older release, 0.9.0.1 (see [Limitations](#limitations-so-far)). The pin requires `numpy<2`, which in turn caps `pandas` and `pyarrow` (see comments in `requirements.txt`).
+**Version pinning:** `mediapipe==0.10.21` is pinned on purpose: INCLUDE and the self-recorded test set are extracted with it, and the browser demo uses the same release (`@mediapipe/tasks-vision@0.10.21`; the landmark agreement is measured in [Browser demo](#browser-demo)). All sources share the same Holistic landmark layout (543 points: face 468, left hand 21, pose 33, right hand 21). The Kaggle ASL landmarks were made with an older release, 0.9.0.1 (see [Limitations](#limitations)). The pin requires `numpy<2`, which in turn caps `pandas` and `pyarrow` (see comments in `requirements.txt`).
 
 ## Repository layout
 
@@ -533,7 +533,7 @@ The ASL files are landmarks only, so the facts below were measured from the land
 - **Frame rate of the ASL videos:** not identifiable from landmarks. **30 fps is assumed** (the phone camera default). It only scales the velocity features, and the speed augmentation already covers 24–37 fps.
 - **Clip length:** ASL clips are short (median 22 frames) and already trimmed to the sign: 99.8% start with a hand raised. INCLUDE clips (median 62 frames) start and end at rest; **39% of INCLUDE frames are idle**. The median active segment is 37 frames (1.48 s). A frame counts as active when a wrist is above 1.35 shoulder widths below the shoulder line, a threshold calibrated on INCLUDE rest frames versus mid-clip frames (2.6% balanced error).
 
-## Limitations (so far)
+## Limitations
 
 - **MediaPipe version of the ASL data.** The ASL pretraining data was extracted with MediaPipe Holistic **0.9.0.1**, as stated on the [Kaggle competition data page](https://www.kaggle.com/competitions/asl-signs/data). Our INCLUDE extraction and the browser demo use **0.10.21**. The raw ASL videos are not available to re-extract with 0.10.21, so pretraining and fine-tuning data may differ slightly in landmark behaviour (for example detection rates or jitter), even though the landmark layout is identical (checked on real files). The transfer experiment measures pretraining's net benefit with this mismatch included.
 - **ASL frame rate is assumed** (30 fps), not measured; see [Matching the ASL data to INCLUDE](#matching-the-asl-data-to-include).
