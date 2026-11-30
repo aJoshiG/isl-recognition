@@ -359,7 +359,9 @@ Every step was checked against the Python pipeline:
 
 The Python Tasks API in mediapipe 0.10.21 aborts the process when a hand is not detected (it reads an empty output packet). `src/data/landmarks.py` patches the result builder; the JS API is not affected.
 
-In the headless run the model took about 7–9 ms per window. MediaPipe took about 30 ms per frame on software-emulated WebGL. That is not representative of a real browser; latency on real hardware will be measured for the README.
+In the headless run the model took about 7–9 ms per window. MediaPipe took about 30 ms per frame on software-emulated WebGL. That is not representative of a real browser.
+
+**Informal check on a real webcam (by the author, not a measurement):** the page ran in a normal browser on a laptop webcam. "Teach a new sign" worked with the author's own gestures: three recordings, then live recognition. The FPS and latency counters looked fine during use. **No figures were recorded**, so none are reported here. **The built-in ISL signs were not tested live**, because the author does not know ISL. Their accuracy figures come only from the offline evaluations above.
 
 **Run it locally:**
 
@@ -492,7 +494,7 @@ The ASL files are landmarks only, so the facts below were measured from the land
 - **Open-set:** the model still fires on most signs outside its vocabulary (71% in the sliding-window test), and false triggers were measured on joined INCLUDE clips with short pauses, not on real webcam use.
 - **Few-shot same-signer accuracy is optimistic:** INCLUDE repetitions of a sign by one signer are recorded back to back, so they are near-duplicates.
 - **Taught signs in the demo** use a decision rule (beat every built-in centroid, then the threshold) that has not been evaluated offline. The few-shot numbers above measure classification among new signs only.
-- **The live demo has not yet been measured on real webcam recordings.** The robustness report with a self-recorded test set is still to come.
+- **The live demo has only been tried informally on a real webcam** (see [Browser demo](#browser-demo)). No live latency or FPS figures were recorded, and no built-in ISL sign was tested live by a signer. The robustness report with a self-recorded test set is still to come.
 - Isolated signs only, limited vocabulary and signers, sensitivity to camera angle and lighting. Not a substitute for interpreters.
 
 ## Licences
