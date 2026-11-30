@@ -1,0 +1,32 @@
+{
+  "run": "final_isl_demo",
+  "model": "transformer",
+  "dataset": "include",
+  "subset": "include",
+  "fold": null,
+  "num_classes": 263,
+  "excluded_signs": [
+    "secondnumber"
+  ],
+  "train_clips": 5141,
+  "val_clips": 0,
+  "parameters": 1346951,
+  "epochs_run": 126,
+  "best_epoch": 126,
+  "best_val": null,
+  "train_minutes": 7.71,
+  "seed": 42,
+  "resumed": false,
+  "train_config_override": "transfer",
+  "shots": null,
+  "init_from": "transformer_asl_pretrain",
+  "max_epochs": 200,
+  "patience": 127,
+  "head_only_epochs": 20,
+  "no_sign": true,
+  "all_data": true,
+  "fixed_epochs": 126,
+  "no_sign_train_clips": 857,
+  "device": "cuda",
+  "torch": "2.14.1+cu126"
+}

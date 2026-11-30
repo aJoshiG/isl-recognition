@@ -1,6 +1,6 @@
 # Real-time Indian Sign Language Recognition in the Browser
 
-> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, both models on full INCLUDE (262 usable signs) with the official split and with signer-independent cross-validation, idle-frame trimming, ASL pretraining on Google ISLR, and the [transfer experiment](#transfer-experiment-does-asl-pretraining-help-isl-when-data-is-scarce). ASL pretraining lifts unseen-signer accuracy from 32.4% to 52.0% with 1 clip per sign, and from 76.8% to 78.8% with all the data. Next: ONNX export and the browser demo (Phase 6). Every number below comes from a run saved in `experiments/`.
+> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, both models on full INCLUDE (262 usable signs) with the official split and with signer-independent cross-validation, idle-frame trimming, ASL pretraining on Google ISLR, the [transfer experiment](#transfer-experiment-does-asl-pretraining-help-isl-when-data-is-scarce), [open-set handling](#open-set-staying-silent-between-signs-and-on-signs-it-does-not-know), [few-shot enrolment](#few-shot-enrolling-new-signs-from-a-few-clips) and the [final demo model](#final-demo-model). ASL pretraining lifts unseen-signer accuracy from 32.4% to 52.0% with 1 clip per sign, and from 76.8% to 78.8% with all the data. Next: ONNX export and the browser demo (Phase 6). Every number below comes from a run saved in `experiments/`.
 
 A web app that recognises isolated **Indian Sign Language (ISL)** word signs live from a webcam, running entirely in the browser. The model reads **MediaPipe Holistic body and hand landmarks**, not raw pixels, so it stays small, fast and trainable on a single laptop GPU.
 
@@ -16,13 +16,8 @@ webcam → MediaPipe Holistic (543 landmarks/frame) → preprocessing → Transf
 
 Beyond the core recognise-from-webcam pipeline:
 
-1. **Few-shot custom signs:** record 3–5 examples of a new sign in the browser. The app stores the mean embedding as a prototype and recognises the sign by cosine similarity, with no retraining. Evaluation plan:
-   - **Signs held out of training:** a separate few-shot model never sees 10 frozen INCLUDE-50 signs (listed in `configs/data.yaml`).
-   - **Episodic:** each episode enrols k random clips per held-out sign and classifies the remaining clips. Results are the mean and 95% confidence interval over many episodes.
-   - **Two settings:** *same-signer* (enrolment and query clips from the same signer, as in the app) and *cross-signer* (from different signers). The gap between them shows how much a prototype captures the person rather than the sign.
-   - **No tuning on held-out signs:** anything tuned uses validation videos of the trained signs.
-   - **Later, on full INCLUDE (263 signs):** repeat with about 30–50 held-out signs, for both a from-scratch and an ASL-pretrained encoder.
-2. **Open-set handling:** a "no sign / transition" class, plus rejection of low-confidence inputs and inputs far from every prototype. The rejection-threshold trade-off is reported.
+1. **Few-shot custom signs:** record a few examples of a new sign in the browser. The app stores the mean embedding as a prototype and recognises the sign by cosine similarity, with no retraining. Evaluated offline on 40 held-out INCLUDE signs (done, see [few-shot](#few-shot-enrolling-new-signs-from-a-few-clips)).
+2. **Open-set handling:** a "no sign" class trained on rest and sign transitions, plus rejection of low-confidence inputs and inputs far from every class centroid. Evaluated with a sliding window over continuous recordings (done, see [open-set](#open-set-staying-silent-between-signs-and-on-signs-it-does-not-know)).
 3. **Robustness report:** accuracy under mirroring (left-handed signers), hand-landmark dropout (occlusion) and reduced frame rate, plus a small self-recorded webcam test set to measure the gap between lab and real-world conditions.
 4. **Transfer analysis:** ASL-pretraining gains broken down by one-handed vs. two-handed signs and by INCLUDE category (done, see [the transfer experiment](#transfer-experiment-does-asl-pretraining-help-isl-when-data-is-scarce)).
 
@@ -180,6 +175,171 @@ Top-1 on unseen signers, mean ± std over 3 seeds. Seeds are listed in the order
   - The fine-tuning settings (10% head-only, 0.3× encoder LR) were not tuned, so the gains may be underestimates.
   - The gains already include the MediaPipe version mismatch between the ASL data (0.9.0.1) and INCLUDE (0.10.21).
 
+### Open-set: staying silent between signs and on signs it does not know
+
+A live demo slides a window over a continuous webcam stream. Most of the time the window holds no complete sign: the signer is at rest, starting a sign, finishing one, or signing something outside the vocabulary. A closed-set classifier always names one of its signs, so the system needs two ways to stay silent:
+
+- **A "no sign" class**, trained on clips that hold no complete sign:
+  - **25% are rest frames:** the idle segments that trimming removes.
+  - **75% are transitions:** the rest before a sign plus its first 10–40%, the last 10–40% of a sign plus the rest after it, or a 10–40% fragment from inside a sign.
+
+  There are 20% as many no-sign samples as sign clips. All are cut from training-fold clips, and each is processed exactly like a live window ([`configs/data.yaml`](configs/data.yaml) `open_set.no_sign`, `no_sign_records` in [`src/data/datasets/include.py`](src/data/datasets/include.py)).
+- **A rejection threshold** on one of two scores:
+  - *max softmax:* the top softmax probability;
+  - *centroid cosine:* the cosine similarity between the input's embedding and the nearest class centroid. A centroid is the mean embedding of a class's training clips.
+
+  The threshold is set on the **validation** fold only: 95% of its known-sign clips must be accepted ([`src/open_set.py`](src/open_set.py)). A window is answered with a sign only if the top class is not "no sign" and its score passes the threshold.
+
+**Protocol** ([`experiments/openset_runs.py`](experiments/openset_runs.py)):
+- **Folds:** the same 5 signer-grouped folds as above, so every test signer is unseen.
+- **Unknown signs:** the 40 signs of the frozen few-shot holdout are removed from training and serve as unknown signs. They are stratified by handedness ([`experiments/fewshot_holdout_include.json`](experiments/fewshot_holdout_include.json)).
+- **Two arms:** from scratch and ASL-pretrained, with the recipe of the transfer experiment (all training clips, LP-FT for the pretrained arm).
+- **One seed (42):** differences of about a point are within noise.
+
+#### The realistic test: a sliding window over continuous recordings
+
+Clip-level tests turned out to be too easy here (see below), so the main test copies what the demo does ([`experiments/stream_eval.py`](experiments/stream_eval.py), [`src/stream.py`](src/stream.py)):
+
+- **Recordings:** each test signer's clips (known signs, unknown signs, everything) are joined in file order into one recording. Every INCLUDE clip starts and ends at rest, so the result looks like a signer signing, returning to rest and signing again. In total there are 184 minutes and 4,284 sign occurrences, about 23 per minute.
+- **Windows:** a demo-sized window (64 frames, 2.56 s) every 4 frames, 68,418 windows in all. Each goes through the live pipeline:
+  1. skip the model if no wrist is raised;
+  2. normalise and trim;
+  3. run the model;
+  4. apply the rejection threshold.
+- **Ground truth per window** comes from how much of a sign's active part the window covers:
+  - *full:* at least 90% of one sign. It should name that sign.
+  - *transition:* under 50% of every sign. It should stay silent.
+  - *ambiguous:* in between, or two signs at once. Not scored.
+- **Smoothing:** a sign is shown only once it is the output of 3 windows in a row. This adds 0.48 s of latency.
+- **False fire:** a run of the same output that never matches a fully visible sign of that name.
+
+Pooled over 5 folds ([`experiments/stream_eval_results.json`](experiments/stream_eval_results.json)):
+
+| Sliding-window test, unseen signers | From scratch | ASL-pretrained |
+|---|---|---|
+| Transition windows answered with a sign, argmax only | 73.0% | 85.8% |
+| ... with max softmax threshold + smoothing | 18.9% | 16.6% |
+| ... with centroid cosine threshold + smoothing | 18.4% | **13.0%** |
+| Known signs detected, argmax only | 82.4% | 82.3% |
+| Known signs detected, centroid cosine + smoothing | 76.4% | 76.9% |
+| Unknown signs that fire, centroid cosine + smoothing | 76.3% | 71.0% |
+| False fires per minute, centroid cosine + smoothing | 13.0 | 12.6 |
+| ... of which entirely between signs | 0.96 | 0.76 |
+
+*Known signs detected* means the share of known-sign occurrences named correctly in at least one window that shows the whole sign. The test has 5,782 transition windows, 3,559 known-sign occurrences and 628 unknown-sign occurrences.
+
+- **The no-sign class alone is not enough.**
+  - With argmax only, 73–86% of transition windows still name a sign.
+  - The threshold and the smoothing together bring this down to 13% (ASL, centroid cosine).
+  - Of those 13.0 points, 5.3 name the very sign that is starting or ending: the answer is early or late, not wrong.
+- **The cost is about 5 points of detection:** 82.3% → 76.9% of known signs (ASL).
+- **Silence between signs is mostly solved; the remaining errors happen during signs.**
+  - Of 12.6 false fires per minute, only 0.76 fall entirely between signs.
+  - The rest are wrong-sign answers while a sign is at least half in view, and fires on unknown signs: 71% of unknown-sign occurrences still fire.
+  - Rejecting out-of-vocabulary signs is the weak spot.
+- **ASL pretraining with the centroid score gives the fewest transition false triggers:** 13.0%, against 18.4% from scratch, at the same detection rate. This is one seed with no significance test, so it is a lead, not a finding.
+- **Caveat on the recordings:**
+  - The pauses between joined INCLUDE clips last about 1 s, shorter than the window, so only 13 of 68,418 windows show no raised wrist at all. A real user who pauses longer would trip the raised-wrist gate, which this test barely exercises.
+  - The recordings also contain no fidgeting or other gestures that are not signs.
+
+**Why transitions are in the no-sign class.** The first version trained the no-sign class on rest frames only. Both versions were compared on fold 0 ([`experiments/stream_eval_fold0.json`](experiments/stream_eval_fold0.json)):
+
+| Fold 0, sliding-window test | Scratch, rest only | Scratch, + transitions | ASL, rest only | ASL, + transitions |
+|---|---|---|---|---|
+| Transition windows answered with a sign, argmax only | 95.7% | 67.9% | 92.6% | 79.6% |
+| ... centroid cosine + smoothing | 35.4% | **19.8%** | 20.7% | **12.8%** |
+| Known signs detected, centroid cosine + smoothing | 77.8% | 76.5% | 80.7% | 81.3% |
+| Clip-level top-1, known signs | 78.4% | 80.4% | 83.5% | 85.0% |
+
+Adding transitions cuts transition false triggers by about 40% in both arms, with no loss in detection or accuracy. With rest frames only, the class is trivially easy to recognise (no hand is raised), and the model never learns that half a sign is not a sign.
+
+#### Clip-level results and the rejection trade-off
+
+![Unknown signs rejected vs. known signs accepted, as the threshold moves](assets/open_set_tradeoff.png)
+
+Test clips, pooled over 5 folds ([`experiments/open_set.py`](experiments/open_set.py), [`experiments/open_set_results.json`](experiments/open_set_results.json)):
+- 3,651 known-sign clips and 625 unknown-sign clips;
+- no-sign samples cut from the test clips the same way as the training ones: 4,968 rest and 11,496 transition samples.
+
+| Clip level, unseen signers | Scratch, max softmax | Scratch, centroid | ASL, max softmax | ASL, centroid |
+|---|---|---|---|---|
+| Closed-set top-1, known signs | 78.5% | 78.5% | 79.1% | 79.1% |
+| Known clips accepted (target: 95% on validation) | 94.6% | 94.6% | 93.9% | 94.3% |
+| Accuracy of accepted clips | 81.1% | 81.1% | 82.3% | 82.1% |
+| Unknown clips rejected | 25.8% | 25.6% | 30.7% | 30.6% |
+| AUROC, known vs. unknown | 0.813 | 0.810 | 0.813 | 0.824 |
+| Transition samples answered with a sign | 0.9% | 0.9% | 1.3% | 1.3% |
+
+- **Thresholds set on validation carry over to unseen test signers:** 93.9–94.6% of known test clips are accepted, against the 95% target.
+- **Unknown signs are hard to reject.**
+  - At the chosen threshold only 26–31% are rejected.
+  - Rejecting 80% of them would also reject about 30% of known signs (see the plot).
+  - An unknown ISL sign uses the same handshapes and locations as known ones, so it often lands close to a known class.
+- **ASL pretraining rejects slightly more unknown signs:** 30.6% vs. 25.6% with centroid cosine. On the same 625 clips, 120 are rejected only by the ASL model and 89 only by the scratch model (exact McNemar p = 0.038). With max softmax the split is 135 vs. 104 (p = 0.052). This is one seed with two scores tested, so it is suggestive at best.
+- **Clip-level no-sign numbers are misleading.** Only 0.9–1.3% of transition samples are answered with a sign, against 13–19% of transition windows in the sliding-window test. The test samples are cut exactly like the training samples, while a sliding window sees every offset. That is why the sliding-window test leads this section.
+
+### Few-shot: enrolling new signs from a few clips
+
+The app will let a user teach it a new sign without retraining:
+1. The frozen encoder embeds k recordings of the new sign.
+2. Their mean becomes a **prototype**.
+3. A new input gets the label of the most similar prototype (cosine similarity).
+
+This works only if the embedding space separates signs the encoder never saw.
+
+**Protocol**, fixed before the run ([`experiments/few_shot.py`](experiments/few_shot.py), [`src/few_shot.py`](src/few_shot.py)):
+- **Encoders:** the open-set models above, from scratch and ASL-pretrained. They were trained without the 40 held-out signs, so no model has seen a clip of a held-out sign.
+- **Queries:** the fold-k model is tested only on fold k's signers, whom it never saw. Every query is a new sign from a new signer.
+- **Episodes:**
+  - The classes are all the held-out signs the query signer recorded: about 14 per episode, so chance is about 11%.
+  - There are 20 random draws per signer and setting, and both encoders get the same draws.
+- **Two enrolment settings:**
+  - *same signer:* prototypes from k of the query signer's own other clips, as in the app. This stops at k = 3, because a signer has only 3–4 clips of a sign in INCLUDE.
+  - *other signers:* prototypes from other signers' clips.
+- **95% confidence intervals:** bootstrap over query signers.
+
+![Few-shot accuracy on new signs vs. enrolment clips per sign](assets/few_shot.png)
+
+| Enrolment | k | From scratch | ASL-pretrained | ASL − scratch, points (95% CI) |
+|---|---|---|---|---|
+| Same signer | 1 | 96.7% | 97.6% | +0.9 (−0.05 to +1.5) |
+| Same signer | 3 | 99.5% | 99.6% | +0.1 (−0.1 to +0.6) |
+| Other signers | 1 | 78.4% | 77.6% | −0.8 (−3.8 to +1.8) |
+| Other signers | 3 | 86.9% | 87.5% | +0.6 (−2.2 to +2.9) |
+| Other signers | 5 | 88.3% | 88.5% | +0.2 (−2.7 to +2.5) |
+
+Source: [`experiments/few_shot_results.json`](experiments/few_shot_results.json).
+- The other-signer rows use all of the query signer's clips as queries (setting `cross`).
+- The `matched` setting classifies the same smaller query set both ways. Its other-signer numbers are within 2 points of these.
+
+- **Prototypes work for signs the encoder never saw.** With prototypes from other signers' clips, accuracy is 78% with 1 clip per sign and 87–88% with 3–5.
+- **Same-signer enrolment is near-perfect: 97% with 1 clip, 99.5% with 3.** Treat this as an upper bound. INCLUDE records a signer's repetitions of a sign back to back, in the same session, clothes and position, so the enrolment and query clips are near-duplicates. A user who enrols a sign at one moment and uses it later will vary more.
+- **The 19–20-point gap between same-signer and other-signer enrolment** at k = 1 shows that a 1-clip prototype captures a lot about the person, not just the sign.
+- **ASL pretraining does not improve the embeddings for new signs.**
+  - Every difference is within ±1 point, and every 95% CI includes 0.
+  - Pretraining helps the *classifier* when ISL data is scarce (transfer experiment).
+  - But once the encoder is fine-tuned on about 220 ISL signs, it embeds a new sign about as well with or without ASL pretraining.
+- **Caveats:**
+  - The episodes are about 14-way, while in the app a custom sign competes with the 262 built-in signs.
+  - Each encoder was trained with one seed.
+
+### Final demo model
+
+The demo model uses the best recipe from above: ASL-pretrained, with the no-sign class (rest and transitions), trained on **all 4,284 clips of all signers**. That is 262 signs plus no sign, with 857 no-sign samples ([`experiments/final_model.py`](experiments/final_model.py)).
+
+- **Fixed epoch count:**
+  - No signer is left over for early stopping, so training stops after a fixed **126 epochs**.
+  - That is the median best epoch of the same recipe in 5-fold CV (152, 161, 122, 88, 126; runs `democv_f*`).
+  - Training took 7.7 minutes.
+- **Expected accuracy:**
+  - The final model has no test set of its own. The CV runs of the same recipe score **79.5% top-1 on unseen signers** (clip level, 4,276 clips; `democv` in [`open_set_results.json`](experiments/open_set_results.json)).
+  - That is on par with the transfer experiment's 78.8% without a no-sign class (3-seed mean), so the extra class costs nothing measurable.
+  - In the sliding-window test, the same recipe with centroid cosine and smoothing answers 12.1% of transition windows with a sign and detects 76.4% of known signs.
+- **Rejection thresholds for the demo:**
+  - Each CV fold sets its own threshold on validation. The demo uses the median over the 5 folds: max softmax 0.187, centroid cosine 0.418 ([`experiments/final_isl_demo/demo_config.json`](experiments/final_isl_demo/demo_config.json)).
+  - The per-fold values are close (centroid cosine 0.410–0.437), so the median should transfer to the final model reasonably well.
+  - The final model's centroids will be computed from its own training clips (Phase 6).
+
 ## Setup
 
 Requires Python 3.10 or 3.11. Tested on Windows 11 with an RTX 4060 Laptop GPU (8 GB) and CUDA 12.6 PyTorch.
@@ -238,6 +398,14 @@ python -m src.train --dataset google_asl --model transformer --train-config pret
 python experiments/transfer.py --dry-run                 # lists the 115 runs (~10 h at most on an RTX 4060 Laptop)
 python experiments/transfer.py
 python experiments/transfer_report.py                   # table, plot, McNemar tests, breakdowns
+# open-set, few-shot and the final demo model (~1.5 h of training; resumable)
+python scripts/make_fewshot_split.py --subset include --num-signs 40   # frozen holdout (committed)
+python scripts/find_idle_segments.py                    # rest segments per clip -> experiments/idle_segments_include.csv
+python experiments/openset_runs.py                      # 15 runs: scratch/ASL without the 40 held-out signs + demo recipe CV
+python experiments/open_set.py                          # clip-level open-set results + trade-off plot
+python experiments/stream_eval.py                       # sliding-window test
+python experiments/few_shot.py                          # prototype episodes, scratch vs. ASL
+python experiments/final_model.py                       # ASL-pretrained, all signers, fixed 126 epochs
 ```
 
 `fetch-videos` reads single videos out of the remote zips with HTTP range requests, checks each one's CRC, retries, and resumes. INCLUDE-50 videos are spread over 35 of the 44 category zips, so fetching whole zips would download 3.5× more data.
@@ -262,7 +430,11 @@ Found while building the pipeline, and handled in code:
 
 - **One- vs two-handed** (not part of INCLUDE; derived for the transfer analysis). Per video, a hand counts as used if its pose wrist is raised at least 0.6 shoulder widths above its rest position in at least 15% of frames. Pose wrists are used instead of hand detections because hands are often undetected in the darker session. Each sign gets a **majority vote over its videos**. Result: 29 two-handed and 21 one-handed signs, 49 of 50 unanimous, and no sign changes label for any threshold from 0.05 to 0.25 ([`experiments/handedness_include50.csv`](experiments/handedness_include50.csv)). Every one-handed video in INCLUDE-50 is signed with the right hand.
   - **Full INCLUDE** ([`experiments/handedness_include.csv`](experiments/handedness_include.csv)): 153 two-handed and 109 one-handed signs, 241 of 262 unanimous. Labels are stable from 0.10 to 0.15; 1 sign flips at 0.05 and 0.20, and 5 or more at 0.25 and above (e.g. `son`, `grandfather`), so the 0.15 threshold sits in the stable range. All 1,799 one-handed videos are signed with the right hand.
-- **Few-shot holdout:** 10 signs, stratified by handedness, seed 42 ([`experiments/fewshot_holdout_include50.json`](experiments/fewshot_holdout_include50.json)). Only the separate few-shot model is trained without them; headline models use all signs.
+- **Few-shot holdout:** signs stratified by handedness, seed 42, frozen before any run that uses them:
+  - INCLUDE-50: 10 signs ([`experiments/fewshot_holdout_include50.json`](experiments/fewshot_holdout_include50.json));
+  - full INCLUDE: 40 signs ([`experiments/fewshot_holdout_include.json`](experiments/fewshot_holdout_include.json)).
+
+  Only the open-set and few-shot models are trained without them; headline models and the demo model use all signs.
 
 ### Datasets
 
@@ -285,7 +457,9 @@ The ASL files are landmarks only, so the facts below were measured from the land
 - **MediaPipe version of the ASL data.** The ASL pretraining data was extracted with MediaPipe Holistic **0.9.0.1**, as stated on the [Kaggle competition data page](https://www.kaggle.com/competitions/asl-signs/data). Our INCLUDE extraction and the browser demo use **0.10.21**. The raw ASL videos are not available to re-extract with 0.10.21, so pretraining and fine-tuning data may differ slightly in landmark behaviour (for example detection rates or jitter), even though the landmark layout is identical (checked on real files). The transfer experiment measures pretraining's net benefit with this mismatch included.
 - **ASL frame rate is assumed** (30 fps), not measured; see [Matching the ASL data to INCLUDE](#matching-the-asl-data-to-include).
 - **Low-data results use a full-size validation set** for early stopping (about 970 clips), which a real user with a few clips per sign would not have. The scratch vs. pretrained comparison is fair, but absolute few-clip accuracies are optimistic.
-- **Most results before the transfer experiment are single-seed.** Seed-to-seed spread is about ±1 point (transfer experiment, 3 seeds).
+- **Most results outside the transfer experiment are single-seed**, including open-set and few-shot. Seed-to-seed spread is about ±1 point (transfer experiment, 3 seeds).
+- **Open-set:** the model still fires on most signs outside its vocabulary (71% in the sliding-window test), and false triggers were measured on joined INCLUDE clips with short pauses, not on real webcam use.
+- **Few-shot same-signer accuracy is optimistic:** INCLUDE repetitions of a sign by one signer are recorded back to back, so they are near-duplicates.
 - Isolated signs only, limited vocabulary and signers, sensitivity to camera angle and lighting. Not a substitute for interpreters.
 
 ## Related work

@@ -1,0 +1,258 @@
+{
+  "protocol": "Few-shot evaluation (roadmap step 2): enrol NEW signs from k clips, scratch vs ASL-pretrained.\n\nUsage:  python experiments/few_shot.py            # every fold with both openset_<arm>_f<k> runs\n\nProtocol (src/few_shot.py has the episode rules):\n* Encoders: the ``openset_*`` models (experiments/openset_runs.py), trained WITHOUT the 40 frozen\n  held-out signs. The held-out signs are the \"new\" signs; no model has seen any of their clips.\n* Query signers: for the fold-k model, only the signers of fold k, whom that model has never\n  seen. So every query is an unseen sign from an unseen signer. Cross-signer enrolment clips come\n  from any other signer (they too are clips of signs the model never saw).\n* Episodes: 20 random draws per (query signer, k, setting), N-way over all held-out signs that\n  qualify for that signer. The same draws are used for both encoders (paired comparison).\n* Accuracy is pooled over all queries. 95% CIs come from a bootstrap over QUERY SIGNERS, the main\n  source of variation (episodes of one signer are not independent).",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "held_out_signs": [
+    "bank",
+    "bed",
+    "bedroom",
+    "bill",
+    "black",
+    "clock",
+    "colour",
+    "death",
+    "exmonsoon",
+    "goodmorning",
+    "hospital",
+    "job",
+    "king",
+    "kitchen",
+    "lock",
+    "mean",
+    "monday",
+    "office",
+    "paint",
+    "pen",
+    "player",
+    "pocket",
+    "restaurant",
+    "rich",
+    "saturday",
+    "school",
+    "second",
+    "secretary",
+    "skirt",
+    "soap",
+    "soft",
+    "soldier",
+    "technology",
+    "thursday",
+    "tomorrow",
+    "trainticket",
+    "university",
+    "weak",
+    "window",
+    "yesterday"
+  ],
+  "episodes_per_signer_setting": 20,
+  "rows": [
+    {
+      "setting": "matched",
+      "k": 1,
+      "enrol": "same-signer",
+      "episodes": 240,
+      "queries_per_arm": 8360,
+      "query_signers": 12,
+      "mean_way": 13.8,
+      "chance": 0.1104,
+      "scratch": {
+        "accuracy": 0.9671,
+        "ci95": [
+          0.9402,
+          0.9927
+        ]
+      },
+      "asl": {
+        "accuracy": 0.976,
+        "ci95": [
+          0.9436,
+          0.9961
+        ]
+      },
+      "gain": 0.0089,
+      "gain_ci95": [
+        -0.0005,
+        0.0153
+      ]
+    },
+    {
+      "setting": "matched",
+      "k": 1,
+      "enrol": "cross-signer",
+      "episodes": 240,
+      "queries_per_arm": 8360,
+      "query_signers": 12,
+      "mean_way": 13.8,
+      "chance": 0.1104,
+      "scratch": {
+        "accuracy": 0.7786,
+        "ci95": [
+          0.7486,
+          0.8386
+        ]
+      },
+      "asl": {
+        "accuracy": 0.7711,
+        "ci95": [
+          0.7301,
+          0.8398
+        ]
+      },
+      "gain": -0.0075,
+      "gain_ci95": [
+        -0.0445,
+        0.0217
+      ]
+    },
+    {
+      "setting": "matched",
+      "k": 3,
+      "enrol": "same-signer",
+      "episodes": 140,
+      "queries_per_arm": 1820,
+      "query_signers": 7,
+      "mean_way": 12.4,
+      "chance": 0.1155,
+      "scratch": {
+        "accuracy": 0.9951,
+        "ci95": [
+          0.9922,
+          1.0
+        ]
+      },
+      "asl": {
+        "accuracy": 0.9962,
+        "ci95": [
+          0.9928,
+          1.0
+        ]
+      },
+      "gain": 0.0011,
+      "gain_ci95": [
+        -0.001,
+        0.0063
+      ]
+    },
+    {
+      "setting": "matched",
+      "k": 3,
+      "enrol": "cross-signer",
+      "episodes": 140,
+      "queries_per_arm": 1820,
+      "query_signers": 7,
+      "mean_way": 12.4,
+      "chance": 0.1155,
+      "scratch": {
+        "accuracy": 0.8852,
+        "ci95": [
+          0.8396,
+          0.9746
+        ]
+      },
+      "asl": {
+        "accuracy": 0.8901,
+        "ci95": [
+          0.8548,
+          0.9608
+        ]
+      },
+      "gain": 0.0049,
+      "gain_ci95": [
+        -0.0262,
+        0.0223
+      ]
+    },
+    {
+      "setting": "cross",
+      "k": 1,
+      "enrol": "cross-signer",
+      "episodes": 240,
+      "queries_per_arm": 11780,
+      "query_signers": 12,
+      "mean_way": 14.2,
+      "chance": 0.1081,
+      "scratch": {
+        "accuracy": 0.7836,
+        "ci95": [
+          0.7486,
+          0.844
+        ]
+      },
+      "asl": {
+        "accuracy": 0.7758,
+        "ci95": [
+          0.7355,
+          0.8457
+        ]
+      },
+      "gain": -0.0078,
+      "gain_ci95": [
+        -0.0377,
+        0.018
+      ]
+    },
+    {
+      "setting": "cross",
+      "k": 3,
+      "enrol": "cross-signer",
+      "episodes": 240,
+      "queries_per_arm": 11780,
+      "query_signers": 12,
+      "mean_way": 14.2,
+      "chance": 0.1081,
+      "scratch": {
+        "accuracy": 0.8687,
+        "ci95": [
+          0.8375,
+          0.9249
+        ]
+      },
+      "asl": {
+        "accuracy": 0.875,
+        "ci95": [
+          0.8449,
+          0.924
+        ]
+      },
+      "gain": 0.0063,
+      "gain_ci95": [
+        -0.0223,
+        0.0289
+      ]
+    },
+    {
+      "setting": "cross",
+      "k": 5,
+      "enrol": "cross-signer",
+      "episodes": 240,
+      "queries_per_arm": 11140,
+      "query_signers": 12,
+      "mean_way": 13.6,
+      "chance": 0.1099,
+      "scratch": {
+        "accuracy": 0.8831,
+        "ci95": [
+          0.8494,
+          0.9463
+        ]
+      },
+      "asl": {
+        "accuracy": 0.8846,
+        "ci95": [
+          0.8561,
+          0.9329
+        ]
+      },
+      "gain": 0.0015,
+      "gain_ci95": [
+        -0.027,
+        0.0247
+      ]
+    }
+  ]
+}

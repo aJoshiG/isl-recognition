@@ -1,0 +1,306 @@
+{
+  "protocol": "Open-set evaluation (roadmap step 1): \"no sign\" class + rejection threshold, tuned on validation.\n\nUsage:  python experiments/open_set.py            # every finished openset_* and democv_* run\n\nInputs per fold k (runs from experiments/openset_runs.py):\n* known signs: the classes the model was trained on. Thresholds are set on the VALIDATION\n  fold's known-sign clips only (keep ``target_known_accept`` = 95% of them); the test fold's\n  known-sign clips measure what that threshold does to real use.\n* unknown signs (``openset_*`` runs only): the 40 frozen held-out signs, test-fold signers.\n  The model has never seen these signs. A good open-set model rejects them.\n* no sign: built from every test-fold clip exactly like the training samples\n  (configs/data.yaml open_set.no_sign): rest-only segments, and transitions (rest + the start or\n  end of a sign, or a fragment of one). The model should answer \"no sign\" (or reject).\n  These are clip-level checks; the realistic sliding-window test is experiments/stream_eval.py.\n\nDecision rule: predict the argmax class. If it is \"no sign\", answer \"no sign\". Otherwise answer\nthe sign if its rejection score is >= the threshold, else answer \"unknown\".",
+  "target_known_accept": 0.95,
+  "groups": {
+    "openset_scratch": {
+      "folds": 5,
+      "known": {
+        "n": 3651,
+        "closed_set_top1": 0.7853,
+        "predicted_no_sign": 0.0022
+      },
+      "max_softmax": {
+        "known_accept": 0.9463,
+        "known_open_accuracy": 0.7675,
+        "accuracy_of_accepted": 0.811,
+        "val_known_accept": 0.9496,
+        "unknown_reject": 0.2576,
+        "unknown_answered_no_sign": 0.0032,
+        "auroc_known_vs_unknown": 0.813,
+        "n_unknown": 625,
+        "rest_answered_no_sign": 1.0,
+        "rest_answered_as_sign": 0.0,
+        "n_rest": 4968,
+        "transition_answered_no_sign": 0.9857,
+        "transition_answered_as_sign": 0.009,
+        "n_transition": 11496,
+        "thresholds_per_fold": [
+          0.19,
+          0.1705,
+          0.199,
+          0.2404,
+          0.1991
+        ]
+      },
+      "centroid_cosine": {
+        "known_accept": 0.9455,
+        "known_open_accuracy": 0.7672,
+        "accuracy_of_accepted": 0.8114,
+        "val_known_accept": 0.951,
+        "unknown_reject": 0.256,
+        "unknown_answered_no_sign": 0.0032,
+        "auroc_known_vs_unknown": 0.8101,
+        "n_unknown": 625,
+        "rest_answered_no_sign": 1.0,
+        "rest_answered_as_sign": 0.0,
+        "n_rest": 4968,
+        "transition_answered_no_sign": 0.9857,
+        "transition_answered_as_sign": 0.0092,
+        "n_transition": 11496,
+        "thresholds_per_fold": [
+          0.4659,
+          0.4538,
+          0.4731,
+          0.5224,
+          0.4522
+        ]
+      },
+      "best_epochs": [
+        184,
+        152,
+        111,
+        69,
+        182
+      ]
+    },
+    "openset_asl": {
+      "folds": 5,
+      "known": {
+        "n": 3651,
+        "closed_set_top1": 0.7905,
+        "predicted_no_sign": 0.0005
+      },
+      "max_softmax": {
+        "known_accept": 0.9389,
+        "known_open_accuracy": 0.7727,
+        "accuracy_of_accepted": 0.8229,
+        "val_known_accept": 0.9499,
+        "unknown_reject": 0.3072,
+        "unknown_answered_no_sign": 0.0032,
+        "auroc_known_vs_unknown": 0.813,
+        "n_unknown": 625,
+        "rest_answered_no_sign": 0.9895,
+        "rest_answered_as_sign": 0.0093,
+        "n_rest": 4968,
+        "transition_answered_no_sign": 0.9816,
+        "transition_answered_as_sign": 0.0134,
+        "n_transition": 11496,
+        "thresholds_per_fold": [
+          0.1827,
+          0.1863,
+          0.2253,
+          0.1787,
+          0.281
+        ]
+      },
+      "centroid_cosine": {
+        "known_accept": 0.943,
+        "known_open_accuracy": 0.774,
+        "accuracy_of_accepted": 0.8208,
+        "val_known_accept": 0.951,
+        "unknown_reject": 0.3056,
+        "unknown_answered_no_sign": 0.0032,
+        "auroc_known_vs_unknown": 0.8237,
+        "n_unknown": 625,
+        "rest_answered_no_sign": 0.9895,
+        "rest_answered_as_sign": 0.005,
+        "n_rest": 4968,
+        "transition_answered_no_sign": 0.9816,
+        "transition_answered_as_sign": 0.0133,
+        "n_transition": 11496,
+        "thresholds_per_fold": [
+          0.4232,
+          0.4055,
+          0.4367,
+          0.4186,
+          0.4502
+        ]
+      },
+      "best_epochs": [
+        145,
+        105,
+        122,
+        121,
+        150
+      ]
+    },
+    "democv": {
+      "folds": 5,
+      "known": {
+        "n": 4276,
+        "closed_set_top1": 0.7951,
+        "predicted_no_sign": 0.0012
+      },
+      "max_softmax": {
+        "known_accept": 0.9448,
+        "known_open_accuracy": 0.7778,
+        "accuracy_of_accepted": 0.8233,
+        "val_known_accept": 0.949,
+        "rest_answered_no_sign": 0.9853,
+        "rest_answered_as_sign": 0.0133,
+        "n_rest": 4968,
+        "transition_answered_no_sign": 0.9884,
+        "transition_answered_as_sign": 0.0084,
+        "n_transition": 11496,
+        "thresholds_per_fold": [
+          0.1786,
+          0.1922,
+          0.1871,
+          0.1767,
+          0.2159
+        ]
+      },
+      "centroid_cosine": {
+        "known_accept": 0.9441,
+        "known_open_accuracy": 0.779,
+        "accuracy_of_accepted": 0.8251,
+        "val_known_accept": 0.95,
+        "rest_answered_no_sign": 0.9853,
+        "rest_answered_as_sign": 0.0076,
+        "n_rest": 4968,
+        "transition_answered_no_sign": 0.9884,
+        "transition_answered_as_sign": 0.0087,
+        "n_transition": 11496,
+        "thresholds_per_fold": [
+          0.4104,
+          0.4151,
+          0.4258,
+          0.4182,
+          0.4365
+        ]
+      },
+      "best_epochs": [
+        152,
+        161,
+        122,
+        88,
+        126
+      ]
+    },
+    "openset_idleonly_scratch": {
+      "folds": 1,
+      "known": {
+        "n": 695,
+        "closed_set_top1": 0.7842,
+        "predicted_no_sign": 0.0029
+      },
+      "max_softmax": {
+        "known_accept": 0.9496,
+        "known_open_accuracy": 0.7698,
+        "accuracy_of_accepted": 0.8106,
+        "val_known_accept": 0.951,
+        "unknown_reject": 0.227,
+        "unknown_answered_no_sign": 0.0,
+        "auroc_known_vs_unknown": 0.7897,
+        "n_unknown": 141,
+        "rest_answered_no_sign": 0.9951,
+        "rest_answered_as_sign": 0.0049,
+        "n_rest": 819,
+        "transition_answered_no_sign": 0.227,
+        "transition_answered_as_sign": 0.5398,
+        "n_transition": 2264,
+        "thresholds_per_fold": [
+          0.1789
+        ]
+      },
+      "centroid_cosine": {
+        "known_accept": 0.9439,
+        "known_open_accuracy": 0.7712,
+        "accuracy_of_accepted": 0.8171,
+        "val_known_accept": 0.951,
+        "unknown_reject": 0.2199,
+        "unknown_answered_no_sign": 0.0,
+        "auroc_known_vs_unknown": 0.7801,
+        "n_unknown": 141,
+        "rest_answered_no_sign": 0.9951,
+        "rest_answered_as_sign": 0.0049,
+        "n_rest": 819,
+        "transition_answered_no_sign": 0.227,
+        "transition_answered_as_sign": 0.4863,
+        "n_transition": 2264,
+        "thresholds_per_fold": [
+          0.4643
+        ]
+      },
+      "best_epochs": [
+        118
+      ]
+    },
+    "openset_idleonly_asl": {
+      "folds": 1,
+      "known": {
+        "n": 695,
+        "closed_set_top1": 0.8345,
+        "predicted_no_sign": 0.0029
+      },
+      "max_softmax": {
+        "known_accept": 0.9496,
+        "known_open_accuracy": 0.8245,
+        "accuracy_of_accepted": 0.8682,
+        "val_known_accept": 0.951,
+        "unknown_reject": 0.2695,
+        "unknown_answered_no_sign": 0.0,
+        "auroc_known_vs_unknown": 0.8112,
+        "n_unknown": 141,
+        "rest_answered_no_sign": 1.0,
+        "rest_answered_as_sign": 0.0,
+        "n_rest": 819,
+        "transition_answered_no_sign": 0.3432,
+        "transition_answered_as_sign": 0.4814,
+        "n_transition": 2264,
+        "thresholds_per_fold": [
+          0.1725
+        ]
+      },
+      "centroid_cosine": {
+        "known_accept": 0.9396,
+        "known_open_accuracy": 0.8173,
+        "accuracy_of_accepted": 0.8698,
+        "val_known_accept": 0.951,
+        "unknown_reject": 0.305,
+        "unknown_answered_no_sign": 0.0,
+        "auroc_known_vs_unknown": 0.8176,
+        "n_unknown": 141,
+        "rest_answered_no_sign": 1.0,
+        "rest_answered_as_sign": 0.0,
+        "n_rest": 819,
+        "transition_answered_no_sign": 0.3432,
+        "transition_answered_as_sign": 0.4108,
+        "n_transition": 2264,
+        "thresholds_per_fold": [
+          0.414
+        ]
+      },
+      "best_epochs": [
+        151
+      ]
+    }
+  },
+  "unknown_reject_scratch_vs_asl": {
+    "max_softmax": {
+      "only_scratch_rejects": 104,
+      "only_asl_rejects": 135,
+      "mcnemar_p": 0.0521
+    },
+    "centroid_cosine": {
+      "only_scratch_rejects": 89,
+      "only_asl_rejects": 120,
+      "mcnemar_p": 0.0377
+    }
+  },
+  "demo_calibration": {
+    "thresholds_median_over_folds": {
+      "max_softmax": 0.1871,
+      "centroid_cosine": 0.4182
+    },
+    "best_epochs": [
+      152,
+      161,
+      122,
+      88,
+      126
+    ],
+    "median_best_epoch": 126,
+    "folds": 5
+  }
+}

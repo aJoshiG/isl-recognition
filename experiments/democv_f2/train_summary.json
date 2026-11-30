@@ -1,0 +1,37 @@
+{
+  "run": "democv_f2",
+  "model": "transformer",
+  "dataset": "include",
+  "subset": "include",
+  "fold": 2,
+  "num_classes": 262,
+  "excluded_signs": [
+    "nice",
+    "thin"
+  ],
+  "train_clips": 3161,
+  "val_clips": 818,
+  "parameters": 1346758,
+  "epochs_run": 162,
+  "best_epoch": 122,
+  "best_val": {
+    "top1": 0.7812,
+    "top5": 0.9315,
+    "loss": 1.7709
+  },
+  "train_minutes": 5.86,
+  "seed": 42,
+  "resumed": false,
+  "train_config_override": "transfer",
+  "shots": null,
+  "init_from": "transformer_asl_pretrain",
+  "max_epochs": 200,
+  "patience": 40,
+  "head_only_epochs": 20,
+  "no_sign": true,
+  "all_data": false,
+  "fixed_epochs": null,
+  "no_sign_train_clips": 527,
+  "device": "cuda",
+  "torch": "2.14.1+cu126"
+}

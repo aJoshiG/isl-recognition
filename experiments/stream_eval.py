@@ -2,6 +2,7 @@
 
 Usage:  python experiments/stream_eval.py                 # every finished run with a no-sign class
         python experiments/stream_eval.py --groups openset_asl openset_idleonly_asl
+        python experiments/stream_eval.py --folds 0 --out stream_eval_fold0.json   # same folds for every group
 
 For the fold-k model, each test-fold signer's clips (all of them: known signs, the 40 held-out
 signs, everything) are joined in file order into one recording. That is the signer standing at
@@ -19,7 +20,7 @@ Main numbers:
   * known-sign detection: share of known-sign occurrences named correctly while fully in view;
   * false fires per minute: runs of output that never match a fully visible sign of that name.
 
-Writes experiments/stream_eval_results.json.
+Writes experiments/stream_eval_results.json (or --out).
 """
 
 from __future__ import annotations
@@ -119,6 +120,8 @@ def rates(c: dict, minutes: float) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--groups", nargs="+", default=GROUPS)
+    parser.add_argument("--folds", nargs="+", type=int, default=list(range(5)))
+    parser.add_argument("--out", default="stream_eval_results.json", help="file name inside experiments/")
     args = parser.parse_args()
     cfg = load_config("data")
     sc = cfg["open_set"]["stream"]
@@ -127,7 +130,7 @@ def main() -> None:
     for group in args.groups:
         totals: dict = {}
         seconds, folds_done, gated_n, windows_n, events_total = 0.0, [], 0, 0, 0
-        for f in range(5):
+        for f in args.folds:
             run = f"{group}_f{f}"
             if not (ROOT / "checkpoints" / run / "best.pt").exists():
                 continue
@@ -167,7 +170,7 @@ def main() -> None:
                   f"known detected {fmt(r['known_sign_detection'])} | full-window correct {fmt(r['known_full_window_correct'])} | "
                   f"unknown fired {fmt(r['unknown_sign_fired'])} | false fires/min {r['false_fires_per_minute']} "
                   f"(between signs {r['false_fires_between_signs_per_minute']})")
-    out = ROOT / "experiments" / "stream_eval_results.json"
+    out = ROOT / "experiments" / args.out
     out.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"-> {out}")
 

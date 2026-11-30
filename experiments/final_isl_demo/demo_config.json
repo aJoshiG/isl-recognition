@@ -1,0 +1,16 @@
+{
+  "run": "final_isl_demo",
+  "fixed_epochs": 126,
+  "cv_best_epochs": [
+    152,
+    161,
+    122,
+    88,
+    126
+  ],
+  "rejection_thresholds": {
+    "max_softmax": 0.1871,
+    "centroid_cosine": 0.4182
+  },
+  "note": "thresholds = median over the 5 democv folds of each fold's validation threshold (95% of known-sign val clips kept); see experiments/open_set_results.json"
+}
