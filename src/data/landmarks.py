@@ -109,6 +109,11 @@ def extract_video(path: str | Path, mp_cfg: dict[str, Any]) -> tuple[np.ndarray,
     if not frames:
         raise ValueError(f"no frames decoded: {path}")
 
+    return _finish(frames, fps, width, height, pw, ph)
+
+
+def _finish(frames: list[np.ndarray], fps: float, width: int, height: int, pw: int, ph: int
+            ) -> tuple[np.ndarray, VideoInfo]:
     arr = np.stack(frames)  # [T, 543, 3]
     detected, start = {}, 0
     for name, n, _ in PARTS:
@@ -116,3 +121,102 @@ def extract_video(path: str | Path, mp_cfg: dict[str, Any]) -> tuple[np.ndarray,
         start += n
     info = VideoInfo(fps, len(frames), width, height, pw, ph, detected)
     return arr, info
+
+
+# ---------------------------------------------------------------------------------------------
+# The MediaPipe *Tasks* HolisticLandmarker: the API the browser demo uses (@mediapipe/tasks-vision,
+# same 0.10.21 release). Training data came from the legacy ``mp.solutions.holistic`` graph above;
+# scripts/compare_mediapipe_backends.py measures how far apart the two are on the same videos.
+# ---------------------------------------------------------------------------------------------
+
+TASKS_MODEL = Path(__file__).resolve().parents[2] / "data" / "mediapipe" / "holistic_landmarker.task"
+# Tasks result attribute per part. Its face mesh has 478 points (468 + 10 iris); the first 468
+# are the same mesh as the legacy graph, so we keep those (Kaggle layout).
+TASKS_ATTRS = {"face": "face_landmarks", "left_hand": "left_hand_landmarks", "pose": "pose_landmarks",
+               "right_hand": "right_hand_landmarks"}
+
+
+def tasks_result_to_array(result: Any) -> np.ndarray:
+    """One frame's Tasks ``HolisticLandmarkerResult`` -> ``[543, 3]`` (NaN = missing)."""
+    out = np.full((NUM_LANDMARKS, 3), np.nan, dtype=np.float32)
+    start = 0
+    for name, n, _ in PARTS:
+        lms = getattr(result, TASKS_ATTRS[name])
+        if lms:  # a list of NormalizedLandmark (empty when not detected)
+            pts = np.array([(p.x, p.y, p.z) for p in lms[:n]], dtype=np.float32)
+            if pts.shape[0] != n:
+                raise ValueError(f"{name}: expected >= {n} points, got {len(lms)}")
+            out[start : start + n] = pts
+        start += n
+    return out
+
+
+def _patch_tasks_result_builder() -> None:
+    """Work around a bug in the PYTHON wrapper of HolisticLandmarker (mediapipe 0.10.21).
+
+    When a hand (or another part) is not detected, its output packet is empty, and the wrapper
+    reads it anyway: a C++ CHECK aborts the whole process ("Check failed: holder_ != nullptr
+    The packet is empty"). The graph itself is fine, and the JS wrapper the browser uses checks
+    for empty packets. This replacement builds the result from the four landmark lists we use
+    and leaves a missing part empty, exactly as the JS API reports it.
+    """
+    from mediapipe.framework.formats import landmark_pb2
+    from mediapipe.python import packet_getter
+    from mediapipe.tasks.python.components.containers import landmark as landmark_module
+    from mediapipe.tasks.python.vision import holistic_landmarker as hl
+
+    if getattr(hl, "_isl_patched", False):
+        return
+
+    def build(output_packets: Any) -> Any:
+        result = hl.HolisticLandmarkerResult([], [], [], [], [], [], [])
+        for attr in TASKS_ATTRS.values():
+            packet = output_packets[attr]  # stream names equal the result attribute names
+            if packet.is_empty():
+                continue
+            lms = landmark_pb2.NormalizedLandmarkList()
+            lms.MergeFrom(packet_getter.get_proto(packet))
+            getattr(result, attr).extend(landmark_module.NormalizedLandmark.create_from_pb2(p)
+                                         for p in lms.landmark)
+        return result
+
+    hl._build_landmarker_result = build
+    hl._isl_patched = True
+
+
+def extract_video_tasks(path: str | Path, mp_cfg: dict[str, Any],
+                        model_path: str | Path = TASKS_MODEL) -> tuple[np.ndarray, VideoInfo]:
+    """Same as :func:`extract_video`, but with the Tasks HolisticLandmarker in VIDEO mode
+    (tracking between frames, as in the browser)."""
+    from mediapipe.tasks.python import BaseOptions
+    from mediapipe.tasks.python.vision import HolisticLandmarker, HolisticLandmarkerOptions, RunningMode
+
+    _patch_tasks_result_builder()
+    # Every threshold left at the library default (0.5), exactly as the browser demo uses it.
+    options = HolisticLandmarkerOptions(base_options=BaseOptions(model_asset_path=str(model_path)),
+                                        running_mode=RunningMode.VIDEO)
+    cap = cv2.VideoCapture(str(path))
+    if not cap.isOpened():
+        raise OSError(f"cannot open video: {path}")
+    fps = float(cap.get(cv2.CAP_PROP_FPS)) or 25.0
+    frames: list[np.ndarray] = []
+    width = height = pw = ph = 0
+    try:
+        with HolisticLandmarker.create_from_options(options) as lm:
+            i = 0
+            while True:
+                ok, bgr = cap.read()
+                if not ok:
+                    break
+                height, width = bgr.shape[:2]
+                bgr = _resize(bgr, mp_cfg.get("resize_long_side"))
+                ph, pw = bgr.shape[:2]
+                rgb = np.ascontiguousarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
+                image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
+                frames.append(tasks_result_to_array(lm.detect_for_video(image, round(i * 1000 / fps))))
+                i += 1
+    finally:
+        cap.release()
+    if not frames:
+        raise ValueError(f"no frames decoded: {path}")
+    return _finish(frames, fps, width, height, pw, ph)

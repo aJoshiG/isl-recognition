@@ -1,0 +1,38 @@
+{
+  "protocol": "Do the browser's landmarks match the training landmarks? Measured on the same INCLUDE videos.\n\nTraining landmarks come from MediaPipe's legacy ``mp.solutions.holistic`` graph (Python 0.10.21).\nThe browser demo uses the Tasks ``HolisticLandmarker`` of the same release\n(@mediapipe/tasks-vision 0.10.21), whose Python twin is in the same pip package. This script\nre-extracts a random sample of test-fold videos with the Tasks API and reports:\n\n1. detection rate per part, for both backends;\n2. landmark distance between the backends per part, in SHOULDER WIDTHS (after the same\n   normalisation as preprocessing), on frames where both found the part;\n3. a left/right check: each Tasks hand must be far closer to the legacy hand of the SAME\n   side than to the other one (a swap would put every one-handed sign on the wrong hand);\n4. the model's top-1 accuracy on the clips with each backend's landmarks (the ``democv_f0``\n   model, whose fold-0 test signers it never trained on), with the paired disagreement counts.",
+  "run": "democv_f0",
+  "videos": 300,
+  "frames": 18118,
+  "mediapipe": "0.10.21 (legacy solutions.holistic vs tasks HolisticLandmarker, holistic_landmarker.task float16/1)",
+  "parts": {
+    "face": {
+      "legacy_detection_rate": 0.9992,
+      "tasks_detection_rate": 0.9983,
+      "mean_distance_shoulder_widths": 0.0047
+    },
+    "left_hand": {
+      "legacy_detection_rate": 0.7772,
+      "tasks_detection_rate": 0.7604,
+      "mean_distance_shoulder_widths": 0.0071,
+      "closer_to_other_hand_frames": "91 / 10499"
+    },
+    "pose": {
+      "legacy_detection_rate": 0.9999,
+      "tasks_detection_rate": 0.9983,
+      "mean_distance_shoulder_widths": 0.0792
+    },
+    "right_hand": {
+      "legacy_detection_rate": 0.7138,
+      "tasks_detection_rate": 0.7011,
+      "mean_distance_shoulder_widths": 0.0094,
+      "closer_to_other_hand_frames": "47 / 10628"
+    }
+  },
+  "accuracy": {
+    "legacy_top1": 0.8367,
+    "tasks_top1": 0.8233,
+    "same_prediction": 0.8867,
+    "only_legacy_correct": 14,
+    "only_tasks_correct": 10
+  }
+}

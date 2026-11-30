@@ -24,8 +24,9 @@ runs/
 *.pth
 *.ckpt
 *.onnx
-# The exported browser model is the one exception (added explicitly in Phase 6)
-!web/model/*.onnx
+# The exported browser model (web/model/*.onnx, centroids.bin) stays out of git until the
+# INCLUDE and Google ISLR licences have been checked for publishing derived weights.
+web/model/centroids.bin
 # Transfer experiment: 115 runs x 261-class confusion PNGs (~20 MB) stay local; their JSON is committed
 experiments/transfer_*/confusion_test.png
 
