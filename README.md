@@ -1,6 +1,8 @@
 # Real-time Indian Sign Language Recognition in the Browser
 
-> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, both models on full INCLUDE (262 usable signs) with the official split and with signer-independent cross-validation, idle-frame trimming, ASL pretraining on Google ISLR, the [transfer experiment](#transfer-experiment-does-asl-pretraining-help-isl-when-data-is-scarce), [open-set handling](#open-set-staying-silent-between-signs-and-on-signs-it-does-not-know), [few-shot enrolment](#few-shot-enrolling-new-signs-from-a-few-clips) the [final demo model](#final-demo-model), the [browser demo](#browser-demo) (runs locally; not deployed yet) and an [offline robustness report](#robustness-offline-include). ASL pretraining lifts unseen-signer accuracy from 32.4% to 52.0% with 1 clip per sign, and from 76.8% to 78.8% with all the data. Next: deploy the demo and add a demo GIF. Every number below comes from a run saved in `experiments/`.
+**[▶ Live demo](https://ajoshig.github.io/isl-recognition/)**: runs entirely in your browser; the camera image never leaves your device. Recognises 262 isolated INCLUDE word signs, and you can teach it new signs from 3 examples.
+
+> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, both models on full INCLUDE (262 usable signs) with the official split and with signer-independent cross-validation, idle-frame trimming, ASL pretraining on Google ISLR, the [transfer experiment](#transfer-experiment-does-asl-pretraining-help-isl-when-data-is-scarce), [open-set handling](#open-set-staying-silent-between-signs-and-on-signs-it-does-not-know), [few-shot enrolment](#few-shot-enrolling-new-signs-from-a-few-clips) the [final demo model](#final-demo-model), the [browser demo](#browser-demo) ([live](https://ajoshig.github.io/isl-recognition/)) and an [offline robustness report](#robustness-offline-include). ASL pretraining lifts unseen-signer accuracy from 32.4% to 52.0% with 1 clip per sign, and from 76.8% to 78.8% with all the data. Next: a demo GIF. Every number below comes from a run saved in `experiments/`.
 
 A web app that recognises isolated **Indian Sign Language (ISL)** word signs live from a webcam, running entirely in the browser. The model reads **MediaPipe Holistic body and hand landmarks**, not raw pixels, so it stays small, fast and trainable on a single laptop GPU.
 
@@ -371,7 +373,7 @@ cd web && python -m http.server 8765 --bind 127.0.0.1
 # open http://127.0.0.1:8765 (camera access needs localhost or https)
 ```
 
-The model files in `web/model/` are committed, so the page runs straight from a clone (the demo is not deployed yet). Their attributions are in [Licences](#licences).
+The model files in `web/model/` are committed, so the page runs straight from a clone. The live demo is deployed to GitHub Pages from `web/` by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push that changes it. Their attributions are in [Licences](#licences).
 
 ### Robustness (offline, INCLUDE)
 
