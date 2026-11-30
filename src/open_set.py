@@ -94,3 +94,43 @@ def auroc(pos: np.ndarray, neg: np.ndarray) -> float:
         return float("nan")
     y = np.r_[np.ones(len(pos)), np.zeros(len(neg))]
     return float(roc_auc_score(y, np.r_[pos, neg]))
+
+
+@dataclass
+class Calibration:
+    """Everything the decision rule needs, fitted on training (centroids) and validation (thresholds)."""
+
+    no_sign: int                # index of the "no sign" class
+    sign_classes: np.ndarray    # every other class index
+    centroids: np.ndarray       # [C, D]
+    thresholds: dict[str, float]
+
+
+def calibrate(model: SignModel, pre: Preprocessor, ckpt: dict, device: torch.device, cfg: dict) -> Calibration:
+    """Centroids from the run's training clips; thresholds from its VALIDATION known-sign clips.
+
+    Imported here (not at module top) to keep this module free of INCLUDE specifics otherwise.
+    """
+    from src.data.datasets.include import load_include
+
+    labels, fold = ckpt["labels"], ckpt["fold"]
+    ns = labels.index(cfg["open_set"]["no_sign"]["label"])
+    sign_classes = np.array([i for i in range(len(labels)) if i != ns])
+    cent = class_centroids(run_model(model, pre, load_include("include", "train", labels, fold), device), len(labels))
+    val = run_model(model, pre, load_include("include", "val", labels, fold), device)
+    target = cfg["open_set"]["rejection"]["target_known_accept"]
+    thr = {s: threshold_for_accept(v, target) for s, v in scores(val, cent, sign_classes).items()}
+    return Calibration(ns, sign_classes, cent, thr)
+
+
+def decide(out: Outputs, cal: Calibration, score: str | None) -> np.ndarray:
+    """The demo's decision rule per input: class index, or -1 for "nothing".
+
+    Argmax "no sign" -> nothing. Otherwise the sign, unless ``score`` is given and the input's
+    score is below that score's validation threshold (-> nothing, i.e. rejected).
+    """
+    pred = out.logits.argmax(1)
+    keep = pred != cal.no_sign
+    if score is not None:
+        keep &= scores(out, cal.centroids, cal.sign_classes)[score] >= cal.thresholds[score]
+    return np.where(keep, pred, -1)

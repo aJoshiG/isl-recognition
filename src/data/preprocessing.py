@@ -210,22 +210,13 @@ class Preprocessor:
         """Step 1: ``[T, 543, 3]`` -> ``[T, L, 3]``."""
         return raw[:, self.layout.indices]
 
-    def prepare(self, raw: np.ndarray, width: int, height: int, segment: str = "full") -> np.ndarray:
+    def prepare(self, raw: np.ndarray, width: int, height: int) -> np.ndarray:
         """Steps 1-3b: the normalised (optionally trimmed) landmarks that augmentation operates on."""
-        return self.prepare_selected(self.select(raw), width, height, segment)
+        return self.prepare_selected(self.select(raw), width, height)
 
-    def prepare_selected(self, selected: np.ndarray, width: int, height: int, segment: str = "full") -> np.ndarray:
-        """Steps 2-3b on points already selected (e.g. read from a :mod:`landmark_cache`).
-
-        ``segment="idle_before"`` / ``"idle_after"`` returns instead the rest frames that
-        trimming removes (open-set "no sign" samples). They are normalised over the whole clip,
-        exactly like the sign itself, and contain no active frame, so trimming them again is a no-op.
-        """
+    def prepare_selected(self, selected: np.ndarray, width: int, height: int) -> np.ndarray:
+        """Steps 2-3b on points already selected (e.g. read from a :mod:`landmark_cache`)."""
         pts = normalize(selected, self.layout, width, height)
-        if segment != "full":
-            start, end = idle_segments(pts, self.layout, float(self.trim["threshold"]),
-                                       int(self.trim["margin_frames"]))[segment]
-            return pts[start:end]
         if self.trim["enabled"]:
             pts = trim_idle(pts, self.layout, float(self.trim["threshold"]), int(self.trim["margin_frames"]))
         return pts

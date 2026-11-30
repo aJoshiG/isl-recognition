@@ -49,17 +49,17 @@
     "window",
     "yesterday"
   ],
-  "train_clips": 2246,
+  "train_clips": 2567,
   "val_clips": 817,
   "parameters": 1339038,
-  "epochs_run": 191,
-  "best_epoch": 151,
+  "epochs_run": 185,
+  "best_epoch": 145,
   "best_val": {
-    "top1": 0.8372,
-    "top5": 0.9559,
-    "loss": 1.5606
+    "top1": 0.8433,
+    "top5": 0.967,
+    "loss": 1.5306
   },
-  "train_minutes": 5.0,
+  "train_minutes": 5.46,
   "seed": 42,
   "resumed": false,
   "train_config_override": "transfer",
@@ -71,7 +71,7 @@
   "no_sign": true,
   "all_data": false,
   "fixed_epochs": null,
-  "no_sign_train_clips": 107,
+  "no_sign_train_clips": 428,
   "device": "cuda",
   "torch": "2.14.1+cu126"
 }

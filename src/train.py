@@ -42,6 +42,7 @@ Concepts:
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 import math
 import time
@@ -152,7 +153,8 @@ def main() -> None:
     parser.add_argument("--init-from", default=None,
                         help="run name whose best.pt encoder initialises this model (new head, two-stage fine-tuning)")
     parser.add_argument("--no-sign", action="store_true",
-                        help="INCLUDE only: add the open-set 'no sign' class (idle segments; configs/data.yaml open_set)")
+                        help="INCLUDE only: add the open-set 'no sign' class (rest frames and sign transitions; "
+                             "configs/data.yaml open_set)")
     parser.add_argument("--all-data", action="store_true",
                         help="INCLUDE only: train on every clip of every signer, no validation (final demo model); "
                              "needs --fixed-epochs")
@@ -213,15 +215,15 @@ def main() -> None:
         if args.shots is not None:
             train_records = few_shot_subset(train_records, args.shots, train_cfg["seed"])
         if args.no_sign:
-            # Open-set "no sign" class (last index): a fixed random subset of the training clips'
-            # idle segments, sized as a fraction of the sign clips. Validation stays sign-only, so
-            # early stopping is judged exactly as in the earlier runs.
+            # Open-set "no sign" class (last index): rest frames and sign transitions cut from the
+            # TRAINING clips (src/data/datasets/include.py no_sign_records). Validation stays
+            # sign-only, so early stopping is judged exactly as in the earlier runs.
             ns_cfg = data_cfg["open_set"]["no_sign"]
-            pool = no_sign_records(train_records, len(labels), ns_cfg["min_frames"], data_cfg["preprocessing"])
-            n = min(len(pool), round(ns_cfg["train_fraction"] * len(train_records)))
-            pick = np.random.default_rng(train_cfg["seed"]).choice(len(pool), size=n, replace=False)
-            print(f"no-sign class: {n} idle segments (of {len(pool)} >= {ns_cfg['min_frames']} frames)")
-            train_records = train_records + [pool[i] for i in sorted(pick)]
+            n = round(ns_cfg["train_fraction"] * len(train_records))
+            ns_records, kinds = no_sign_records(train_records, len(labels), ns_cfg, data_cfg["preprocessing"],
+                                                n=n, seed=train_cfg["seed"])
+            print(f"no-sign class: {len(ns_records)} samples {dict(Counter(kinds))}")
+            train_records = train_records + ns_records
             labels = labels + [ns_cfg["label"]]
         train_ds = LandmarkDataset(train_records, pre, augmenter, seed=train_cfg["seed"])
         val_ds = None if args.all_data else LandmarkDataset(load_include(args.subset, "val", labels, args.fold), pre)
@@ -407,7 +409,7 @@ def main() -> None:
         "shots": args.shots, "init_from": args.init_from, "max_epochs": epochs, "patience": patience,
         "head_only_epochs": head_epochs, "no_sign": args.no_sign, "all_data": args.all_data,
         "fixed_epochs": args.fixed_epochs,
-        "no_sign_train_clips": sum(r.segment != "full" for r in train_ds.records) if args.dataset == "include" else 0,
+        "no_sign_train_clips": sum(r.frames is not None for r in train_ds.records) if args.dataset == "include" else 0,
         "device": str(device), "torch": torch.__version__,
     }
     (exp_dir / "train_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

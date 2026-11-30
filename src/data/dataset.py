@@ -31,9 +31,10 @@ class ClipRecord:
     # Mirror the clip (negate x, swap left/right) before anything else. Used to turn a
     # left-handed signer into a right-handed one so all data shares one dominant hand.
     mirror: bool = False
-    # "full" = the sign (trimmed if enabled). "idle_before" / "idle_after" = the rest frames that
-    # trimming removes, used as samples of the open-set "no sign" class.
-    segment: str = "full"
+    # Optional [start, end) frame range of the raw clip. The slice is cut BEFORE normalisation
+    # and trimming, so it is processed exactly like a live webcam window. Used for the open-set
+    # "no sign" samples (rest frames, and the start / end / a fragment of a sign).
+    frames: tuple[int, int] | None = None
 
 
 def few_shot_subset(records: list[ClipRecord], shots: int, seed: int) -> list[ClipRecord]:
@@ -80,12 +81,12 @@ class LandmarkDataset(Dataset):
             cache.check_indices(pre.layout.indices)
         self.points = []
         for r in records:
-            if cache is not None:
-                pts = pre.prepare_selected(cache.get(r.video_path), r.width, r.height, r.segment)
-            else:
-                pts = pre.prepare(load_landmarks(r.path), r.width, r.height, r.segment)
-            if len(pts) == 0:
-                raise ValueError(f"empty {r.segment} segment: {r.video_path}")
+            sel = cache.get(r.video_path) if cache is not None else pre.select(load_landmarks(r.path))
+            if r.frames is not None:
+                sel = sel[r.frames[0]:r.frames[1]]
+                if len(sel) == 0:
+                    raise ValueError(f"empty frame range {r.frames}: {r.video_path}")
+            pts = pre.prepare_selected(sel, r.width, r.height)
             self.points.append((flip(pts, perm) if r.mirror else pts).astype(store_dtype))
 
     def __len__(self) -> int:

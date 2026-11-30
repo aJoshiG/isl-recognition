@@ -8,8 +8,10 @@ Inputs per fold k (runs from experiments/openset_runs.py):
   known-sign clips measure what that threshold does to real use.
 * unknown signs (``openset_*`` runs only): the 40 frozen held-out signs, test-fold signers.
   The model has never seen these signs. A good open-set model rejects them.
-* no sign: the idle segments (>= 8 frames) of every test-fold clip. The model should answer
-  "no sign" (or reject).
+* no sign: built from every test-fold clip exactly like the training samples
+  (configs/data.yaml open_set.no_sign): rest-only segments, and transitions (rest + the start or
+  end of a sign, or a fragment of one). The model should answer "no sign" (or reject).
+  These are clip-level checks; the realistic sliding-window test is experiments/stream_eval.py.
 
 Decision rule: predict the argmax class. If it is "no sign", answer "no sign". Otherwise answer
 the sign if its rejection score is >= the threshold, else answer "unknown".
@@ -20,8 +22,8 @@ Writes experiments/open_set_results.json and assets/open_set_tradeoff.png (poole
 from __future__ import annotations
 
 import json
-from dataclasses import replace
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import matplotlib
@@ -35,11 +37,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.data.datasets.include import load_include, no_sign_records  # noqa: E402
 from src.evaluate import load_checkpoint  # noqa: E402
-from src.open_set import SCORES, auroc, class_centroids, run_model, scores, threshold_for_accept  # noqa: E402
+from src.open_set import SCORES, auroc, calibrate, run_model, scores  # noqa: E402
 from src.utils import get_device, load_config  # noqa: E402
 
 FOLDS = range(5)
-GROUPS = {"openset_scratch": "From scratch", "openset_asl": "ASL-pretrained", "democv": "Demo recipe (ASL, all signs)"}
+GROUPS = {"openset_scratch": "From scratch", "openset_asl": "ASL-pretrained", "democv": "Demo recipe (ASL, all signs)",
+          "openset_idleonly_scratch": "From scratch, rest-only no-sign (fold 0)",
+          "openset_idleonly_asl": "ASL-pretrained, rest-only no-sign (fold 0)"}
+NO_SIGN_PARTS = {"test_rest": ("idle_before", "idle_after"), "test_transition": ("onset", "offset", "fragment")}
 COLORS = {"openset_scratch": "#f47230", "openset_asl": "#257de0"}  # validated pair (dataviz validator)
 
 
@@ -47,14 +52,10 @@ def evaluate_run(run: str, device, cfg: dict) -> dict:
     """Per-clip arrays for one fold's model (val known, test known, test unknown, test no-sign)."""
     model, pre, ckpt = load_checkpoint(run, device)
     labels, fold = ckpt["labels"], ckpt["fold"]
-    ns_label = cfg["open_set"]["no_sign"]["label"]
-    if ns_label not in labels:
-        raise ValueError(f"{run} has no '{ns_label}' class")
-    ns = labels.index(ns_label)
-    sign_classes = np.array([i for i in range(len(labels)) if i != ns])
-
-    train = run_model(model, pre, load_include("include", "train", labels, fold), device)
-    cent = class_centroids(train, len(labels))
+    if cfg["open_set"]["no_sign"]["label"] not in labels:
+        raise ValueError(f"{run} has no no-sign class")
+    cal = calibrate(model, pre, ckpt, device, cfg)
+    ns, sign_classes, cent = cal.no_sign, cal.sign_classes, cal.centroids
     parts = {"val_known": load_include("include", "val", labels, fold),
              "test_known": load_include("include", "test", labels, fold)}
     holdout = cfg["splits"]["fewshot_holdout"]["include"]["signs"]
@@ -63,14 +64,15 @@ def evaluate_run(run: str, device, cfg: dict) -> dict:
         parts["test_unknown"] = [replace(r, label=-1) for r in unknown]
     else:
         unknown = []
-    parts["test_no_sign"] = no_sign_records(parts["test_known"] + unknown, ns, cfg["open_set"]["no_sign"]["min_frames"],
-                                            ckpt["preprocessing"])
+    ns_recs, ns_kinds = no_sign_records(parts["test_known"] + unknown, ns, cfg["open_set"]["no_sign"],
+                                        ckpt["preprocessing"], n=None, seed=0)
+    for part, kinds in NO_SIGN_PARTS.items():
+        parts[part] = [r for r, k in zip(ns_recs, ns_kinds) if k in kinds]
     out = {}
     for name, recs in parts.items():
         o = run_model(model, pre, recs, device)
         out[name] = {"label": o.labels, "pred": o.logits.argmax(1), **scores(o, cent, sign_classes)}
-    target = cfg["open_set"]["rejection"]["target_known_accept"]
-    out["thresholds"] = {s: threshold_for_accept(out["val_known"][s], target) for s in SCORES}
+    out["thresholds"] = cal.thresholds
     out["ns"], out["best_epoch"] = ns, ckpt["epoch"]
     return out
 
@@ -100,11 +102,12 @@ def pooled_metrics(runs: list[dict]) -> dict:
             m["unknown_answered_no_sign"] = float((u_pred == u_ns).mean())
             m["auroc_known_vs_unknown"] = auroc(cat("test_known", s), cat("test_unknown", s))
             m["n_unknown"] = int(len(u_pred))
-        n_pred, n_ns = cat("test_no_sign", "pred"), ns_of("test_no_sign")
-        thr_n = np.concatenate([np.full(len(r["test_no_sign"]["pred"]), r["thresholds"][s]) for r in runs])
-        m["no_sign_detected"] = float((n_pred == n_ns).mean())
-        m["no_sign_answered_as_sign"] = float(((n_pred != n_ns) & (cat("test_no_sign", s) >= thr_n)).mean())
-        m["n_no_sign"] = int(len(n_pred))
+        for part, short in (("test_rest", "rest"), ("test_transition", "transition")):
+            n_pred, n_ns = cat(part, "pred"), ns_of(part)
+            thr_n = np.concatenate([np.full(len(r[part]["pred"]), r["thresholds"][s]) for r in runs])
+            m[f"{short}_answered_no_sign"] = float((n_pred == n_ns).mean())
+            m[f"{short}_answered_as_sign"] = float(((n_pred != n_ns) & (cat(part, s) >= thr_n)).mean())
+            m[f"n_{short}"] = int(len(n_pred))
         m["thresholds_per_fold"] = [round(r["thresholds"][s], 4) for r in runs]
         res[s] = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in m.items()}
     res["best_epochs"] = [int(r["best_epoch"]) for r in runs]
@@ -144,7 +147,7 @@ def main() -> None:
                   f"accepted acc {m['accuracy_of_accepted']:.3f} | "
                   + (f"unknown reject {m['unknown_reject']:.3f}, AUROC {m['auroc_known_vs_unknown']:.3f} | "
                      if "unknown_reject" in m else "")
-                  + f"no-sign detected {m['no_sign_detected']:.3f}, as sign {m['no_sign_answered_as_sign']:.3f}")
+                  + f"as sign: rest {m['rest_answered_as_sign']:.3f}, transitions {m['transition_answered_as_sign']:.3f}")
 
     # Paired comparison of the two encoders on the same unknown clips (same folds only).
     if "openset_scratch" in per_group and "openset_asl" in per_group and \

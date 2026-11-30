@@ -118,21 +118,61 @@ def load_include(subset: str, split: str, labels: list[str], fold: int | None = 
 IDLE_SEGMENTS_CSV = _ROOT / "experiments" / "idle_segments_include.csv"
 
 
-def no_sign_records(records: list[ClipRecord], label: int, min_frames: int, preprocessing: dict) -> list[ClipRecord]:
-    """Open-set "no sign" samples: the idle segments (before / after the sign) of ``records``.
+NO_SIGN_KINDS = ("idle_before", "idle_after", "onset", "offset", "fragment")
 
-    Each record contributes up to two samples, one per idle segment at least ``min_frames`` long.
-    Segment boundaries come from experiments/idle_segments_include.csv
-    (scripts/find_idle_segments.py); the file must have been made with the same trimming rule.
+
+def no_sign_records(records: list[ClipRecord], label: int, cfg: dict, preprocessing: dict, n: int | None = None,
+                    seed: int = 0) -> tuple[list[ClipRecord], list[str]]:
+    """Open-set "no sign" samples cut from ``records``: rest and sign transitions.
+
+    With ``[s, e)`` the clip's active segment (trimming's kept range, from
+    experiments/idle_segments_include.csv), ``L = e - s`` and a random fraction
+    ``f`` in ``cfg["transition_fraction"]`` (default 10-40%) per sample:
+
+    * ``idle_before`` = frames [0, s), ``idle_after`` = [e, T): rest only.
+    * ``onset``    = [0, s + fL): rest, then only the START of the sign (arms rising, sign begins).
+    * ``offset``   = [e - fL, T): only the END of the sign, then rest.
+    * ``fragment`` = a random stretch of fL frames from inside the sign.
+
+    These are what a live sliding window sees between signs. After trimming, the last three are
+    partial signs, so the model learns to answer only once a window holds (nearly) a whole sign.
+    Fractions stay below the stream evaluation's 50% "transition" bound (experiments/stream_eval.py).
+
+    Samples shorter than ``cfg["min_frames"]`` are skipped. ``n`` = how many to keep, drawn with
+    ``cfg["idle_share"]`` of them from the rest-only kinds and the rest from the transitions
+    (``n=None`` keeps every candidate). Returns (records, the kind of each record).
     """
     idle = pd.read_csv(IDLE_SEGMENTS_CSV).set_index("video_path")
     trim = preprocessing["trim_idle"]
     if not (np.isclose(idle.threshold.iloc[0], trim["threshold"]) and idle.margin_frames.iloc[0] == trim["margin_frames"]):
         raise ValueError("idle_segments_include.csv was made with another trim_idle rule; rerun scripts/find_idle_segments.py")
-    out = []
-    for r in records:
-        for seg in ("idle_before", "idle_after"):
-            if idle.at[r.video_path, seg] >= min_frames:
-                out.append(ClipRecord(path=r.path, label=label, width=r.width, height=r.height, fps=r.fps,
-                                      video_path=r.video_path, mirror=r.mirror, segment=seg))
-    return out
+    rng = np.random.default_rng(seed)
+    lo, hi = cfg["transition_fraction"]
+    pools: dict[str, list[ClipRecord]] = {k: [] for k in NO_SIGN_KINDS}
+    for r in sorted(records, key=lambda r: r.video_path):
+        row = idle.loc[r.video_path]
+        t, s, e = int(row.frames), int(row.active_start), int(row.active_end)
+        length = e - s
+        f = rng.uniform(lo, hi, size=3)
+        w = np.maximum(1, np.round(f * length)).astype(int)
+        start = s + int(rng.integers(0, max(1, length - w[2] + 1)))
+        ranges = {"idle_before": (0, s), "idle_after": (e, t), "onset": (0, s + w[0]),
+                  "offset": (e - w[1], t), "fragment": (start, start + w[2])}
+        for kind, (a, b) in ranges.items():
+            if b - a >= cfg["min_frames"] and length > 0:
+                pools[kind].append(ClipRecord(path=r.path, label=label, width=r.width, height=r.height, fps=r.fps,
+                                              video_path=r.video_path, mirror=r.mirror, frames=(a, b)))
+    if n is None:
+        chosen = {k: v for k, v in pools.items()}
+    else:
+        n_idle = round(n * cfg["idle_share"])
+        quota = {"idle_before": n_idle // 2, "idle_after": n_idle - n_idle // 2}
+        n_tr = n - n_idle
+        for j, k in enumerate(("onset", "offset", "fragment")):
+            quota[k] = n_tr // 3 + (1 if j < n_tr % 3 else 0)
+        chosen = {}
+        for k, pool in pools.items():
+            take = min(quota[k], len(pool))
+            chosen[k] = [pool[i] for i in sorted(rng.choice(len(pool), size=take, replace=False))]
+    out = [(r, k) for k in NO_SIGN_KINDS for r in chosen[k]]
+    return [r for r, _ in out], [k for _, k in out]

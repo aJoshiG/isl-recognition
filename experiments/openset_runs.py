@@ -6,7 +6,11 @@ Usage:
   python experiments/openset_runs.py --groups holdout --folds 0
 
 Two groups of signer-independent CV runs (full INCLUDE, the frozen 5 signer folds, trimming on,
-configs/transfer.yaml, seed 42), each with the open-set "no sign" class:
+configs/transfer.yaml, seed 42), each with the open-set "no sign" class (rest frames AND sign
+transitions, configs/data.yaml open_set.no_sign). Evaluated afterwards by experiments/open_set.py
+(clip level), experiments/stream_eval.py (sliding window over continuous recordings) and
+experiments/few_shot.py. The fold-0 runs of the earlier rest-only design are kept as
+openset_idleonly_<arm>_f0 for comparison.
 
 * ``holdout``: ``openset_<arm>_f<k>``, arm = scratch | asl. Trained WITHOUT the 40 frozen
   held-out signs (configs/data.yaml fewshot_holdout.include). Those signs are the "unknown
@@ -34,9 +38,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PRETRAINED = "transformer_asl_pretrain"
 FOLDS = [0, 1, 2, 3, 4]
-# Measured on the RTX 4060 laptop GPU (2026-11-30): openset_scratch_f0 4.2 min (158 epochs),
-# openset_asl_f0 5.0 min (191 epochs). The estimate allows for the full 200 epochs.
-EST_MINUTES = 5.5
+# Measured on the RTX 4060 laptop GPU (2026-11-30, transition no-sign design, ~2,570 training
+# samples): openset_scratch_f0 5.9 min (200 epochs), openset_asl_f0 5.5 min (185 epochs).
+EST_MINUTES = 6.5
 
 
 def plan(groups: list[str], folds: list[int]) -> list[tuple[str, list[str]]]:

@@ -131,18 +131,34 @@ splits:
 
 # Open-set recognition (roadmap step 1): src/train.py --no-sign, experiments/open_set.py.
 open_set:
-  # A "no sign" class made of the rest frames that trim_idle removes (before and after each
-  # sign; scripts/find_idle_segments.py -> experiments/idle_segments_include.csv). Only
-  # segments from TRAINING-fold clips are used for training; test-fold segments are evaluated.
+  # A "no sign" class: what a live window sees BETWEEN signs. Cut from TRAINING-fold clips only
+  # (src/data/datasets/include.py no_sign_records), as raw frame ranges processed exactly like a
+  # live window (normalise, trim, features):
+  #   rest only:    the frames trim_idle removes before / after the sign
+  #   transitions:  rest + the START of the sign (onset), the END of the sign + rest (offset),
+  #                 and a FRAGMENT from inside the sign; each covers 10-40% of the sign
+  # Changed on 2026-11-30 from rest-only: rest frames never have a raised wrist while every
+  # trimmed sign does, so a rest-only class just re-learns the trimming rule and does not cover
+  # partial signs, the real false-trigger risk of a sliding window (experiments/stream_eval.py).
   no_sign:
     label: no_sign
-    min_frames: 8           # 0.32 s at 25 fps; shorter segments say little (4,976 of ~8,500 qualify)
-    train_fraction: 0.05    # no-sign training samples = 5% of the sign clips (fixed random subset per run)
+    min_frames: 8                    # 0.32 s at 25 fps; shorter samples are skipped
+    transition_fraction: [0.1, 0.4]  # share of the sign in onset / offset / fragment samples
+    idle_share: 0.25                 # 25% rest-only samples, 75% transitions (equal thirds)
+    train_fraction: 0.2              # no-sign samples = 20% of the sign clips (fixed random subset per run)
   # Rejection of inputs that are not one of the known signs. The threshold is chosen on the
   # VALIDATION fold's known-sign clips only (no unknown signs are used to tune it).
   rejection:
     scores: [max_softmax, centroid_cosine]  # confidence, and similarity to the nearest class centroid
     target_known_accept: 0.95               # keep 95% of known-sign val clips
+  # Realistic test (experiments/stream_eval.py): each test signer's clips are joined into one
+  # continuous recording, and a demo-sized window slides over it, as in the browser.
+  stream:
+    window_frames: 64        # = the model's input length (2.56 s at 25 fps)
+    stride_frames: 4         # a prediction every 0.16 s
+    full_coverage: 0.9       # a window "holds the sign" if it covers >= 90% of the sign's active frames
+    transition_max_coverage: 0.5  # ... and is a "transition" if it covers less than 50% (in between: ambiguous, not scored)
+    smoothing_windows: 3     # smoothed output: the same sign in 3 consecutive windows (0.48 s)
 
 # One- vs two-handed label: decided PER SIGN by majority vote over all of that sign's
 # videos (each video votes from landmark evidence). It is derived, not official ground truth.
