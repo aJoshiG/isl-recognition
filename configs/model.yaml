@@ -1,4 +1,4 @@
-# Model hyperparameters. Starting points only; tuned in Phases 3-4.
+# Model hyperparameters used by every run. Each checkpoint also stores the exact settings it was trained with.
 
 gru:
   hidden_size: 256

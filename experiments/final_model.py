@@ -10,7 +10,8 @@ model sits at the same point of the same schedule as the CV models did at their 
 
 The rejection threshold for the demo is the median over the 5 CV folds of each fold's validation
 threshold (experiments/open_set.py -> open_set_results.json, ``demo_calibration``). It is written
-next to the model in experiments/final_isl_demo/demo_config.json for the Phase 6 export.
+next to the model in experiments/final_isl_demo/demo_config.json, where the browser export
+(src/export_onnx.py) reads it.
 
 Run name: final_isl_demo (checkpoints/final_isl_demo/best.pt). Resumable: rerun the same command.
 """

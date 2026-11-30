@@ -1,4 +1,4 @@
-"""Transfer experiment (Phase 5, step 4): from scratch vs ASL-pretrained, at k clips per sign.
+"""Transfer experiment: from scratch vs ASL-pretrained, at k clips per sign.
 
 Usage:
   python experiments/transfer.py --dry-run          # list the runs and the time estimate
@@ -70,7 +70,7 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="list the runs still to do and the estimated time")
     args = parser.parse_args()
     if not (ROOT / "checkpoints" / PRETRAINED / "best.pt").exists():
-        sys.exit(f"missing checkpoints/{PRETRAINED}/best.pt (Phase 5 step 3)")
+        sys.exit(f"missing checkpoints/{PRETRAINED}/best.pt: run the ASL pretraining first (see README)")
 
     # Seed-major order: after the first seed finishes, a complete (one-seed) result already exists.
     plan = [(arm, k, seed, fold) for seed in args.seeds for k in args.shots for fold in args.folds for arm in args.arms]

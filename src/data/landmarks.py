@@ -10,8 +10,8 @@ roughly the same scale as x. On a 16:9 video one unit of x is not the same dista
 unit of y. We keep that raw form (as Kaggle does) and store width/height so that
 preprocessing can correct for aspect ratio.
 
-The extractor is shared by INCLUDE and by the self-recorded webcam test set, so both go
-through identical code.
+The extractor works on any video (INCLUDE or new recordings), so every source goes through
+identical code.
 """
 
 from __future__ import annotations

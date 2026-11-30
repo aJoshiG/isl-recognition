@@ -2,7 +2,7 @@
 
 Why a GRU baseline: it is the classic sequence model. A recurrent network reads frames in
 order and carries a hidden state, so it captures motion over time with few parameters.
-The Transformer in Phase 4 has to beat it to justify its extra complexity.
+The Transformer (src/models/transformer.py) is compared against it; see the README results.
 """
 
 from __future__ import annotations

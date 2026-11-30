@@ -22,8 +22,8 @@ Pipeline (training augmentation, when used, goes between steps 3 and 4):
 6. **missing values**: NaN becomes 0. The presence flags and the frame mask tell the model which
    zeros are "missing" and which are real.
 
-Everything is NumPy array arithmetic so that it can be ported to JavaScript for the browser
-demo and checked against this file with a parity test.
+Everything is NumPy array arithmetic, so the browser demo runs a direct JavaScript port
+(web/js/preprocessing.js), checked against this file by tests/test_js_parity.py.
 """
 
 from __future__ import annotations

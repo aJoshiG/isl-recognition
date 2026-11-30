@@ -1,6 +1,6 @@
 """Dataset-agnostic PyTorch dataset: landmark clips -> ``(x [N, F], mask [N], label)``.
 
-Each dataset (INCLUDE, Google ASL, a future FDMSE-ISL, a self-recorded webcam set) only has
+Each dataset (INCLUDE, Google ASL, or another source such as FDMSE-ISL) only has
 to produce a list of :class:`ClipRecord`. Everything after that (subset selection,
 normalisation, augmentation, features) is shared, which keeps the pipeline dataset-agnostic.
 """

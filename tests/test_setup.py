@@ -1,4 +1,4 @@
-"""Smoke tests for the Phase 1 setup: configs, seeding, and the GPU."""
+"""Smoke tests for the setup: configs, seeding, and the GPU."""
 
 import pytest
 import torch

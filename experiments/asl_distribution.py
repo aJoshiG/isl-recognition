@@ -1,4 +1,4 @@
-"""Distribution check between INCLUDE (ISL) and Google ASL before pretraining (Phase 5, step 2).
+"""Distribution check between INCLUDE (ISL) and Google ASL, done before pretraining.
 
 Answers four questions, in order, because each correction changes the later statistics:
 

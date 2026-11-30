@@ -16,7 +16,7 @@ mediapipe:
                            # and closer to what the browser demo sees. null keeps the original size.
 
 # MediaPipe Holistic layout, in the row order used by the Kaggle `asl-signs` parquet
-# files. Our extractor writes the same order. Phase 2 checks this against real files.
+# files. Our extractor writes the same order (checked against a real Kaggle file in tests/test_google_asl.py).
 layout:
   num_landmarks: 543
   parts:                   # name: [start, end)  (end exclusive)
@@ -70,7 +70,7 @@ datasets:
     # the ID mapping lives only in data/landmarks/asl_signs/participant_labels.csv (gitignored).
     val_participants: [P02, P17]
 
-# Split definitions. Filled in during Phase 2 once the data has been inspected, then frozen.
+# Split definitions. Defined after the data was inspected, then frozen.
 # A validation split is carved from TRAIN only. Anything that gets tuned (early stopping,
 # hyperparameters, the open-set rejection threshold) uses validation. The test set is only
 # ever used for the final evaluation.
@@ -167,8 +167,8 @@ open_set:
 handedness:
   method: per_sign_majority_vote
 
-# Preprocessing (src/data/preprocessing.py). It must be reproduced exactly in the browser (Phase 6),
-# so every step is plain array arithmetic.
+# Preprocessing (src/data/preprocessing.py). Every step is plain array arithmetic, so the browser
+# reproduces it exactly (web/js/preprocessing.js, checked against Python by tests/test_js_parity.py).
 preprocessing:
   # Landmark subset, as indices WITHIN each part (offsets come from `layout`).
   subset:

@@ -1,4 +1,4 @@
-# ASL pretraining (Phase 5, step 3): overrides on top of configs/train.yaml.
+# ASL pretraining: overrides on top of configs/train.yaml.
 # Only the settings that must differ for a dataset 28x larger than INCLUDE are changed;
 # the model, augmentation, optimiser and loss stay the same as on INCLUDE.
 #   python -m src.train --dataset google_asl --model transformer --train-config pretrain --run-name transformer_asl_pretrain

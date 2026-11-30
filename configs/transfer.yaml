@@ -1,4 +1,4 @@
-# Transfer experiment (Phase 5, step 4): overrides on top of configs/train.yaml, used by BOTH
+# Transfer experiment: overrides on top of configs/train.yaml, used by BOTH
 # arms (from scratch and ASL-pretrained) so the only difference between them is the init.
 # Launched by experiments/transfer.py. Fixed BEFORE any transfer run; not tuned on test.
 

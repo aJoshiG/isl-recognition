@@ -2,7 +2,7 @@
 
 Two on-disk formats exist:
 
-* ``.npy``: written by our extractor (INCLUDE, self-recorded webcam clips). Already ``[T, 543, 3]``.
+* ``.npy``: written by our extractor (INCLUDE, or any other video run through it). Already ``[T, 543, 3]``.
 * ``.parquet``: the Kaggle ``asl-signs`` files. Long format, one row per (frame, landmark), with
   columns ``frame, type, landmark_index, x, y, z``. A part MediaPipe missed is present as
   rows with NaN coordinates.

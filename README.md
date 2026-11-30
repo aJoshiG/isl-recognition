@@ -433,7 +433,7 @@ python scripts/check_env.py       # verifies PyTorch/CUDA and MediaPipe Holistic
 pytest
 ```
 
-**Version pinning:** `mediapipe==0.10.21` is pinned on purpose: INCLUDE and the self-recorded test set are extracted with it, and the browser demo uses the same release (`@mediapipe/tasks-vision@0.10.21`; the landmark agreement is measured in [Browser demo](#browser-demo)). All sources share the same Holistic landmark layout (543 points: face 468, left hand 21, pose 33, right hand 21). The Kaggle ASL landmarks were made with an older release, 0.9.0.1 (see [Limitations](#limitations)). The pin requires `numpy<2`, which in turn caps `pandas` and `pyarrow` (see comments in `requirements.txt`).
+**Version pinning:** `mediapipe==0.10.21` is pinned on purpose: INCLUDE is extracted with it, and the browser demo uses the same release (`@mediapipe/tasks-vision@0.10.21`; the landmark agreement is measured in [Browser demo](#browser-demo)). All sources share the same Holistic landmark layout (543 points: face 468, left hand 21, pose 33, right hand 21). The Kaggle ASL landmarks were made with an older release, 0.9.0.1 (see [Limitations](#limitations)). The pin requires `numpy<2`, which in turn caps `pandas` and `pyarrow` (see comments in `requirements.txt`).
 
 ## Repository layout
 
@@ -561,8 +561,11 @@ The ASL files are landmarks only, so the facts below were measured from the land
 
 ## Related work
 
-- **INCLUDE**, the ISL dataset used here (AI4Bharat / IIT Madras).
-- **CISLR** (Joshi et al., EMNLP 2022), a corpus for Indian Sign Language recognition.
-- **FDMSE-ISL** (Patra et al., 2024, arXiv:2407.14224), a larger ISL dataset available to researchers on request. This pipeline is dataset-agnostic, so it could be plugged in to scale up.
+- **INCLUDE**, the ISL dataset used here (AI4Bharat / IIT Madras): Advaith Sridhar, Rohith Gandhi Ganesan, Pratyush Kumar, Mitesh Khapra. *INCLUDE: A Large Scale Dataset for Indian Sign Language Recognition.* ACM Multimedia 2020. [doi:10.1145/3394171.3413528](https://doi.org/10.1145/3394171.3413528).
+- **CISLR**, a corpus for Indian Sign Language recognition: Abhinav Joshi, Ashwani Bhat, Pradeep S, Priya Gole, Shashwat Gupta, Shreyansh Agarwal, Ashutosh Modi. *CISLR: Corpus for Indian Sign Language Recognition.* In *Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing* (EMNLP 2022), pages 10357–10366. [doi:10.18653/v1/2022.emnlp-main.707](https://doi.org/10.18653/v1/2022.emnlp-main.707).
+- **FDMSE-ISL**, a larger ISL dataset available to researchers on request: Suvajit Patra, Arkadip Maitra, Megha Tiwari, K. Kumaran, Swathy Prabhu, Swami Punyeshwarananda, Soumitra Samanta. *Hierarchical Windowed Graph Attention Network and a Large Scale Dataset for Isolated Indian Sign Language Recognition.* arXiv:2407.14224, 2024. [arxiv.org/abs/2407.14224](https://arxiv.org/abs/2407.14224). This pipeline is dataset-agnostic, so it could be plugged in to scale up.
 
-Full citations will be added as the project progresses.
+Data and tools:
+
+- **Google Isolated Sign Language Recognition** (ASL pretraining data): Google, Kaggle, 2023, <https://www.kaggle.com/competitions/asl-signs>, CC BY 4.0 (see [Licences](#licences)).
+- **MediaPipe** (landmark extraction, in Python and in the browser): Camillo Lugaresi, Jiuqiang Tang, Hadon Nash, Chris McClanahan, Esha Uboweja, Michael Hays, Fan Zhang, Chuo-Ling Chang, Ming Guang Yong, Juhyun Lee, Wan-Teh Chang, Wei Hua, Manfred Georg, Matthias Grundmann. *MediaPipe: A Framework for Building Perception Pipelines.* arXiv:1906.08172, 2019. [arxiv.org/abs/1906.08172](https://arxiv.org/abs/1906.08172).
