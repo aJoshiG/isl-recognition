@@ -91,7 +91,7 @@ def main() -> None:
                 m = meta.setdefault((setting, k), {"episodes": 0, "queries": 0, "ways": [], "signers": 0})
                 m["episodes"] += len(eps)
                 m["queries"] += sum(len(e.queries) for e in eps)
-                m["ways"] += [len(e.classes)] * len(eps)
+                m["ways"] += [len(ep.classes) for ep in eps]
                 m["signers"] += 1
                 for arm in ARMS:
                     for enrol in (["same", "cross"] if setting == "matched" else ["cross"]):
@@ -153,7 +153,7 @@ def main() -> None:
     ax.set_title(f"Few-shot prototypes for {len(holdout)} signs never seen in training (~{way:.0f}-way; "
                  f"{len(folds)} fold{'s' if len(folds) > 1 else ''})\nbands: 95% CI, bootstrap over query signers",
                  fontsize=9, loc="left")
-    ax.legend(frameon=False, fontsize=8, loc="lower right")
+    ax.legend(frameon=False, fontsize=8, loc="lower right", handlelength=3.5)
     fig.tight_layout()
     fig.savefig(ROOT / "assets" / "few_shot.png", dpi=150)
     print("-> assets/few_shot.png")

@@ -194,7 +194,7 @@ def main() -> None:
         n = len(next(iter(curves.values())))
         ax.set_title(f"Open-set trade-off: 40 unseen signs, unseen signers ({n} fold{'s' if n > 1 else ''})\n"
                      "markers = threshold chosen on validation (95% of known val clips kept)", fontsize=9, loc="left")
-        ax.legend(frameon=False, fontsize=8, loc="lower left")
+        ax.legend(frameon=False, fontsize=8, loc="lower left", handlelength=3.5)
         fig.tight_layout()
         fig.savefig(ROOT / "assets" / "open_set_tradeoff.png", dpi=150)
         print("-> assets/open_set_tradeoff.png")

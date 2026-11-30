@@ -41,3 +41,5 @@ Thumbs.db
 
 # --- Logs ---
 logs/
+experiments/openset_*/confusion_test.png
+experiments/democv_*/confusion_test.png

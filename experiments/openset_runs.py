@@ -34,9 +34,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PRETRAINED = "transformer_asl_pretrain"
 FOLDS = [0, 1, 2, 3, 4]
-# Measured on the RTX 4060 laptop GPU (2026-11-30): ~2 s per epoch with ~2,300 training clips;
-# runs stop early at ~130-200 epochs. The upper bound assumes the full 200 epochs.
-EST_MINUTES = 7.5
+# Measured on the RTX 4060 laptop GPU (2026-11-30): openset_scratch_f0 4.2 min (158 epochs),
+# openset_asl_f0 5.0 min (191 epochs). The estimate allows for the full 200 epochs.
+EST_MINUTES = 5.5
 
 
 def plan(groups: list[str], folds: list[int]) -> list[tuple[str, list[str]]]:
