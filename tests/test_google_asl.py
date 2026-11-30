@@ -8,13 +8,15 @@ import pytest
 
 from src.data.augmentation import flip, flip_permutation
 from src.data.dataset import ClipRecord, LandmarkDataset
-from src.data.datasets.google_asl import load_google_asl, mirror_decisions, participant_split
+from src.data.datasets.google_asl import load_google_asl, mirror_decisions, participant_labels, participant_split
 from src.data.landmark_io import PART_OFFSETS, PART_SIZES, load_landmarks, read_parquet_landmarks
 from src.data.preprocessing import Preprocessor
 from src.utils import load_config
 
 ROOT = Path(__file__).resolve().parents[1]
-SAMPLE = ROOT / "data/raw/asl_signs/sample/train_landmark_files/16069/1002113535.parquet"
+# Any one file of the Kaggle sample download (path not hard-coded: it would name a participant).
+SAMPLE = next(iter(sorted((ROOT / "data/raw/asl_signs/sample/train_landmark_files").glob("*/*.parquet"))),
+              ROOT / "missing.parquet")
 
 
 def _long_df(frames: list[int], seed: int = 0) -> tuple[pd.DataFrame, dict]:
@@ -79,11 +81,16 @@ def test_mirror_flag_flips_the_clip(tmp_path: Path) -> None:
 
 
 def test_split_is_by_whole_participant() -> None:
-    index = pd.DataFrame({"participant_id": [1, 1, 2, 3, 3]})
-    split = participant_split(index, [3])
+    index = pd.DataFrame({"participant_id": [30, 30, 7, 512, 512]})
+    split = participant_split(index, ["P03"])  # labels follow ascending ID: 7 -> P01, 30 -> P02, 512 -> P03
     assert split.tolist() == ["train", "train", "train", "val", "val"]
     with pytest.raises(ValueError):
-        participant_split(index, [99])
+        participant_split(index, ["P99"])
+
+
+def test_participant_labels_are_ordered_and_neutral() -> None:
+    labels = participant_labels([900, 15, 120, 15])
+    assert labels == {15: "P01", 120: "P02", 900: "P03"}
 
 
 def test_loader_refuses_unmeasured_frame_size() -> None:

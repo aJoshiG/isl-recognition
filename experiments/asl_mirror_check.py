@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.data.dataset import ClipRecord, LandmarkDataset  # noqa: E402
-from src.data.datasets.google_asl import asl_index, load_google_asl  # noqa: E402
+from src.data.datasets.google_asl import asl_index, load_google_asl, participant_labels  # noqa: E402
 from src.data.datasets.include import include_labels, load_include  # noqa: E402
 from src.data.landmark_cache import LandmarkCache  # noqa: E402
 from src.data.landmark_io import load_landmarks  # noqa: E402
@@ -150,11 +150,12 @@ def main() -> None:
                            round(float(np.median([other_wrist_in_frame(r) for _, r in sample.iterrows()])), 2)
                            if len(sample) else None})
     out["q4_training_breakdown"] = groups
-    p37 = full[full.participant_id == 37055]
-    out["q4_participant_37055"] = {v: {"clips": int((p37.vote == v).sum()),
-                                       "median_frames": float(p37[p37.vote == v].num_frames.median()),
-                                       "median_max_detection": round(float(p37[p37.vote == v].max_detected.median()), 2)}
-                                   for v in ("L", "R", "-")}
+    # The participant who switches hands clip to clip (neutral label; see google_asl.participant_labels).
+    p15 = full[full.participant_id.map(participant_labels(full.participant_id)) == "P15"]
+    out["q4_participant_P15"] = {v: {"clips": int((p15.vote == v).sum()),
+                                     "median_frames": float(p15[p15.vote == v].num_frames.median()),
+                                     "median_max_detection": round(float(p15[p15.vote == v].max_detected.median()), 2)}
+                                 for v in ("L", "R", "-")}
 
     (ROOT / "experiments" / "asl_mirror_check.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(json.dumps(out, indent=2))

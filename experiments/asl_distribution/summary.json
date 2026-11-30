@@ -67,19 +67,19 @@
   "asl_handedness": {
     "dominance_margin": 0.2,
     "left_dominant_participants": [
-      16069,
-      22343,
-      27610,
-      32319,
-      34503,
-      36257,
-      37055,
-      55372,
-      61333
+      "P03",
+      "P05",
+      "P08",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P19",
+      "P20"
     ],
     "left_dominant_clips": 42368,
     "least_decisive_participant": {
-      "participant_id": 37055,
+      "participant": "P15",
       "left_share_of_votes": 0.5498460809850817,
       "left_votes": 2322,
       "right_votes": 1901

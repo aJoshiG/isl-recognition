@@ -46,6 +46,7 @@ from tqdm import tqdm
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.data.datasets.google_asl import participant_labels  # noqa: E402
 from src.data.landmark_io import load_landmarks  # noqa: E402
 
 OUT = ROOT / "experiments" / "asl_distribution"
@@ -75,7 +76,7 @@ ACTIVE_MARGIN_FRAMES = 0     # frames kept around the active segment (measuremen
 # --------------------------------------------------------------------------------------------
 
 def sample_asl(meta: pd.DataFrame, n: int) -> pd.DataFrame:
-    return meta.groupby("participant_id", group_keys=False).sample(n=n, random_state=SEED)
+    return meta.groupby("participant", group_keys=False).sample(n=n, random_state=SEED)
 
 
 def shoulder_frame(arr: np.ndarray, aspect: float) -> tuple[np.ndarray, np.ndarray, float]:
@@ -159,7 +160,7 @@ def estimate_aspect(inc_arrs: list[np.ndarray], asl_arrs: dict[int, list[np.ndar
         rot = rotation_estimate([h for a in arrs for h in hands_of(a)])
         corr = [rot[k] / bias[k] for k in BONES]
         prop = pd.DataFrame([proportions(a) for a in arrs]).median()
-        row = {"participant_id": pid, "rotation_corrected": float(np.median(corr))}
+        row = {"participant": pid, "rotation_corrected": float(np.median(corr))}
         row.update({f"proportion[{k}]": float(inc_prop[k] / prop[k]) for k in inc_prop.index})
         per_participant.append(row)
     pp = pd.DataFrame(per_participant)
@@ -205,7 +206,7 @@ def asl_handedness(meta: pd.DataFrame) -> pd.DataFrame:
     """Per participant, from the detection rates of ALL their clips (from the index)."""
     diff = meta.detected_left_hand - meta.detected_right_hand
     m = meta.assign(left_vote=diff >= DOMINANCE_MARGIN, right_vote=diff <= -DOMINANCE_MARGIN)
-    g = m.groupby("participant_id").agg(clips=("path", "size"), left_votes=("left_vote", "sum"),
+    g = m.groupby("participant").agg(clips=("path", "size"), left_votes=("left_vote", "sum"),
                                         right_votes=("right_vote", "sum"),
                                         detected_left=("detected_left_hand", "mean"),
                                         detected_right=("detected_right_hand", "mean"))
@@ -297,15 +298,17 @@ def main() -> None:
 
     inc_meta = pd.read_csv(INC_LM / "metadata.csv")
     asl_meta = pd.read_csv(ROOT / "data/landmarks/asl_signs/metadata.csv")
+    # Neutral labels (P01..) instead of Kaggle participant IDs in everything written below.
+    asl_meta["participant"] = asl_meta.participant_id.map(participant_labels(asl_meta.participant_id))
 
     print("loading INCLUDE (all clips) ...")
     inc_arrs = [load_landmarks(INC_LM / p) for p in tqdm(inc_meta.landmarks_path, file=sys.stdout)]
     asl_s = sample_asl(asl_meta, N_ASL_PER_PARTICIPANT)
     print("loading ASL sample ...")
     asl_arrs_list = [load_landmarks(ASL_ROOT / p) for p in tqdm(asl_s.path, file=sys.stdout)]
-    asl_by_pid: dict[int, list[np.ndarray]] = {}
-    for pid, arr in zip(asl_s.participant_id, asl_arrs_list):
-        asl_by_pid.setdefault(int(pid), []).append(arr)
+    asl_by_pid: dict[str, list[np.ndarray]] = {}
+    for pid, arr in zip(asl_s.participant, asl_arrs_list):
+        asl_by_pid.setdefault(pid, []).append(arr)
 
     # 2. Aspect ratio.
     rng = np.random.default_rng(SEED)
@@ -319,12 +322,12 @@ def main() -> None:
     hand = asl_handedness(asl_meta)
     summary["asl_handedness"] = {
         "dominance_margin": DOMINANCE_MARGIN,
-        "left_dominant_participants": hand.loc[hand.dominant == "left_hand", "participant_id"].astype(int).tolist(),
+        "left_dominant_participants": hand.loc[hand.dominant == "left_hand", "participant"].tolist(),
         "left_dominant_clips": int(hand.loc[hand.dominant == "left_hand", "clips"].sum()),
         "least_decisive_participant": hand.assign(d=(hand.left_share_of_votes - 0.5).abs())
-            .sort_values("d").iloc[0][["participant_id", "left_share_of_votes", "left_votes", "right_votes"]]
+            .sort_values("d").iloc[0][["participant", "left_share_of_votes", "left_votes", "right_votes"]]
             .to_dict()}
-    pp = pp.merge(hand, on="participant_id")
+    pp = pp.merge(hand, on="participant")
 
     # 4. Activity and length.
     inc_act, calib = include_activity(inc_arrs)
@@ -349,10 +352,10 @@ def main() -> None:
 
     # fps estimates (rough: ASL and ISL signs differ, so equal duration/speed is an assumption).
     inc_speed = np.concatenate([dominant_speed(a, INCLUDE_ASPECT, RH, thr) for a in inc_arrs]) * INCLUDE_FPS
-    dom = dict(zip(hand.participant_id, hand.dominant))
+    dom = dict(zip(hand.participant, hand.dominant))
     asl_speed = np.concatenate([
-        dominant_speed(a, asl_aspect, LH if dom[int(pid)] == "left_hand" else RH, thr)
-        for pid, a in zip(asl_s.participant_id, asl_arrs_list)])
+        dominant_speed(a, asl_aspect, LH if dom[pid] == "left_hand" else RH, thr)
+        for pid, a in zip(asl_s.participant, asl_arrs_list)])
     asl_active = asl_act.active_frames[asl_act.active_frames > 0]
     summary["fps_estimates"] = {
         "from_active_duration (median ASL active frames / median INCLUDE active seconds)":

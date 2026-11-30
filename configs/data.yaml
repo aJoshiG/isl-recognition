@@ -65,8 +65,10 @@ datasets:
     mirror:
       margin: 0.2
     # Whole participants held out for early stopping during pretraining. FROZEN 2026-11-27:
-    # np.random.default_rng(42).choice(sorted(participant ids), 2, replace=False); 8,467 clips (9.0%).
-    val_participants: [4718, 49445]
+    # np.random.default_rng(42).choice(sorted(participants), 2, replace=False); 8,467 clips (9.0%).
+    # Neutral labels P01..P21 = participants in ascending Kaggle-ID order (google_asl.participant_labels);
+    # the ID mapping lives only in data/landmarks/asl_signs/participant_labels.csv (gitignored).
+    val_participants: [P02, P17]
 
 # Split definitions. Filled in during Phase 2 once the data has been inspected, then frozen.
 # A validation split is carved from TRAIN only. Anything that gets tuned (early stopping,

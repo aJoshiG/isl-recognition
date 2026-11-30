@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.data.dataset import LandmarkDataset  # noqa: E402
-from src.data.datasets.google_asl import asl_index, load_google_asl  # noqa: E402
+from src.data.datasets.google_asl import asl_index, load_google_asl, participant_labels  # noqa: E402
 from src.data.landmark_cache import LandmarkCache  # noqa: E402
 from src.data.preprocessing import Preprocessor  # noqa: E402
 from src.train import build_model  # noqa: E402
@@ -54,7 +54,9 @@ def main() -> None:
     y = np.array([r.label for r in val])
     hit1, hit5 = top5[:, 0] == y, (top5 == y[:, None]).any(1)
 
-    pid = asl_index(cfg).set_index("path").loc[[r.video_path for r in val]].participant_id.to_numpy()
+    index = asl_index(cfg)
+    label = index.participant_id.map(participant_labels(index.participant_id))  # P01.., not Kaggle IDs
+    pid = label.set_axis(index.path).loc[[r.video_path for r in val]].to_numpy()
 
     def acc(sel: np.ndarray) -> dict:
         return {"clips": int(sel.sum()), "top1": round(float(hit1[sel].mean()), 4),

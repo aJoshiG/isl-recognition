@@ -27,6 +27,7 @@ from tqdm import tqdm
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.data.datasets.google_asl import save_participant_labels  # noqa: E402
 from src.data.landmark_io import PART_OFFSETS, PART_SIZES, read_parquet_landmarks  # noqa: E402
 
 
@@ -68,6 +69,8 @@ def main() -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     meta.to_csv(out, index=False)
     failed[["path", "error"]].to_csv(out.parent / "failed.csv", index=False)
+    # Kaggle participant ID -> neutral label (P01..). Kept here in data/ only; the repo uses the labels.
+    save_participant_labels(meta, out)
 
     assert sum(PART_SIZES.values()) == 543
     print(f"indexed {len(meta)}/{len(train)} clips -> {out.relative_to(ROOT)}; failed: {len(failed)}")

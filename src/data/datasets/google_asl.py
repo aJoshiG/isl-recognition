@@ -20,6 +20,11 @@ frame count, detection rates). The loader reads that index rather than scanning 
 Split: the competition's test set is private, so we split ``train.csv`` ourselves BY
 PARTICIPANT. The validation participants (used only for early stopping during pretraining)
 are frozen in config, so validation accuracy measures transfer to unseen signers, as on INCLUDE.
+
+Participant labels: the repository never names Kaggle participant IDs. Config, results and
+docs use neutral labels P01..P21, assigned in ascending order of the Kaggle ID
+(:func:`participant_labels`). The mapping itself is written only next to the index, in the
+gitignored data folder (``participant_labels.csv``).
 """
 
 from __future__ import annotations
@@ -54,12 +59,35 @@ def asl_index(cfg: dict[str, Any]) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
-def participant_split(index: pd.DataFrame, val_participants: list[int]) -> pd.Series:
-    """'train' or 'val' per clip; whole participants go to validation."""
-    unknown = set(val_participants) - set(index.participant_id)
+PARTICIPANT_LABELS_FILE = "participant_labels.csv"  # written beside the index (gitignored data/)
+
+
+def participant_labels(participant_ids: Any) -> dict[int, str]:
+    """Neutral labels for Kaggle participant IDs: P01, P02, ... in ascending ID order.
+
+    Deterministic, so it needs no stored state, and the label order equals the old sorted-ID
+    order (the frozen validation choice, made on sorted IDs, picks the same participants).
+    """
+    ids = sorted({int(p) for p in participant_ids})
+    width = max(2, len(str(len(ids))))
+    return {pid: f"P{i:0{width}d}" for i, pid in enumerate(ids, 1)}
+
+
+def save_participant_labels(index: pd.DataFrame, index_path: Path) -> Path:
+    """Write the ID -> label mapping beside the index (data/, never committed)."""
+    labels = participant_labels(index.participant_id)
+    out = Path(index_path).parent / PARTICIPANT_LABELS_FILE
+    pd.DataFrame({"participant": list(labels.values()), "participant_id": list(labels)}).to_csv(out, index=False)
+    return out
+
+
+def participant_split(index: pd.DataFrame, val_participants: list[str]) -> pd.Series:
+    """'train' or 'val' per clip; whole participants go to validation (given as P-labels)."""
+    label = index.participant_id.map(participant_labels(index.participant_id))
+    unknown = set(val_participants) - set(label)
     if unknown:
         raise ValueError(f"validation participants not in the data: {sorted(unknown)}")
-    return index.participant_id.isin(val_participants).map({True: "val", False: "train"})
+    return label.isin(val_participants).map({True: "val", False: "train"})
 
 
 def mirror_decisions(index: pd.DataFrame, margin: float) -> pd.Series:
@@ -70,7 +98,7 @@ def mirror_decisions(index: pd.DataFrame, margin: float) -> pd.Series:
     detection rates differ by at least ``margin``. Otherwise (both hands visible, or
     neither) it follows its participant's majority over the clips that did decide.
 
-    Per clip rather than per participant: one participant (37055) switches hands from clip
+    Per clip rather than per participant: one participant (P15) switches hands from clip
     to clip (no sign is signed consistently with one hand), so no single per-participant
     choice is right for them. For the other participants the two rules almost coincide.
     """
