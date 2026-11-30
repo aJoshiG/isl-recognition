@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ISL Sign Recognition: live in your browser</title>
+  <meta name="description" content="Recognises isolated Indian Sign Language word signs from your webcam. Everything runs in the browser; no video leaves your device.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Indian Sign Language recognition</h1>
+      <p class="sub">262 isolated word signs from the INCLUDE dataset. MediaPipe landmarks + a small Transformer, running entirely in your browser.</p>
+    </div>
+    <div class="privacy" title="The camera image is processed on this device. Nothing is uploaded.">On-device only: no video leaves your computer</div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-col">
+      <div class="stage" id="stage">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="stage-msg" id="stageMsg">
+          <p id="loadStatus">Loading…</p>
+          <button id="startBtn" class="primary" disabled>Start camera</button>
+        </div>
+        <div class="countdown" id="countdown" hidden></div>
+      </div>
+      <div class="stats" aria-live="off">
+        <span class="chip" id="gateChip" title="The model only runs while a wrist is raised (the signing space)">hands: –</span>
+        <span class="chip" title="MediaPipe landmark frames per second">landmarks <b id="fps">–</b> fps</span>
+        <span class="chip" title="Time for MediaPipe on one frame">MediaPipe <b id="mpMs">–</b> ms</span>
+        <span class="chip" title="Preprocessing + Transformer for one 2.56 s window">model <b id="modelMs">–</b> ms</span>
+        <span class="chip muted" id="frameSize" title="Actual camera frame size, used for the aspect-ratio correction">–</span>
+        <label class="chip toggle"><input type="checkbox" id="showLandmarks" checked> landmarks</label>
+      </div>
+      <p class="hint">Stand so that your head, shoulders and both hands are in view, with your arms resting down between signs.
+        Sign one word, then lower your hands. The preview is mirrored like a selfie camera; recognition uses the unmirrored image.</p>
+    </section>
+
+    <section class="side">
+      <div class="card result" aria-live="polite">
+        <div class="label">Recognised sign</div>
+        <div class="current" id="current">–</div>
+        <div class="why" id="why">waiting for the camera</div>
+        <ol class="top3" id="top3"></ol>
+        <div class="transcript-wrap">
+          <div class="label">Recent</div>
+          <div class="transcript" id="transcript"></div>
+        </div>
+      </div>
+
+      <div class="card teach">
+        <h2>Teach a new sign</h2>
+        <p class="small">Record 3 examples of any sign. Its average embedding becomes a prototype, and the sign is recognised live from then on, with no retraining.
+          Taught signs are stored only in this browser (localStorage).</p>
+        <form id="teachForm" autocomplete="off">
+          <input id="teachName" maxlength="32" placeholder="Name of the sign" required>
+          <button type="submit" id="teachBtn" disabled>Record 3 examples</button>
+        </form>
+        <div class="teach-progress" id="teachProgress" hidden>
+          <div class="dots"><span></span><span></span><span></span></div>
+          <p id="teachMsg"></p>
+          <button type="button" id="teachCancel" class="link">Cancel</button>
+        </div>
+        <ul class="custom-list" id="customList"></ul>
+      </div>
+
+      <details class="card vocab">
+        <summary>Signs the model knows (<span id="vocabCount">262</span>)</summary>
+        <input id="vocabFilter" placeholder="Filter…">
+        <div id="vocab"></div>
+      </details>
+
+      <details class="card about">
+        <summary>How it works and limitations</summary>
+        <ol class="small">
+          <li>MediaPipe Holistic (@mediapipe/tasks-vision <span id="mpVersion"></span>) finds 543 face, body and hand landmarks per frame.</li>
+          <li>The last 2.56 s are resampled to 25 fps (64 frames). If no wrist is raised, nothing runs.</li>
+          <li>Preprocessing (102 landmarks, centred and scaled by the shoulders, velocities, hand shapes) is a JS port that is tested against the Python training code.</li>
+          <li>A 4-layer Transformer (ONNX Runtime Web, 5.5 MB) gives class scores and a 192-d embedding. A "no sign" output suppresses transitions; a sign is shown only if the embedding is close enough to that sign's centroid (cosine ≥ <span id="thr"></span>) and the same answer holds for 3 windows in a row.</li>
+        </ol>
+        <p class="small"><b>Limitations.</b> Isolated signs only (no sentences), a 262-word vocabulary, and a few dozen signers in the training data. It is sensitive to camera angle, lighting and framing. Measured offline on unseen signers: about 79% top-1 on clips, and it still answers on most signs it does not know. This is a demo, not a substitute for an interpreter.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot small">
+    Data: INCLUDE (Sridhar et al., 2020), pretraining on Google Isolated Sign Language Recognition (Kaggle).
+    Landmarks: MediaPipe. <span id="version"></span>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

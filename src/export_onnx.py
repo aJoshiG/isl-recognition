@@ -29,6 +29,7 @@ from pathlib import Path
 import numpy as np
 import onnx
 import onnxruntime as ort
+import pandas as pd
 import torch
 import torch.nn.functional as F
 from torch import nn
@@ -132,10 +133,18 @@ def main() -> None:
     if report["max_abs_diff_logits"] > 1e-3 or report["top1_agreement"] < 1.0:
         raise SystemExit("ONNX does not match PyTorch")
 
+    # Display names and categories, for the page (INCLUDE's own spelling, first letter capitalised).
+    meta = pd.read_csv(REPO_ROOT / "data" / "landmarks" / "include" / "metadata.csv").drop_duplicates("label_key")
+    meta = meta.set_index("label_key")
+    display = [n if n == ns_label else (lambda v: v[:1].upper() + v[1:])(str(meta.loc[n, "sign"])) for n in labels]
+    categories = [None if n == ns_label else str(meta.loc[n, "category"]).replace("_", " ") for n in labels]
+
     demo = json.loads((REPO_ROOT / "experiments" / args.run / "demo_config.json").read_text(encoding="utf-8"))
     config = {
         "run": args.run,
         "labels": labels,
+        "display_names": display,
+        "categories": categories,
         "no_sign_index": len(labels) - 1,
         "num_frames": pre.num_frames,
         "feature_dim": pre.feature_dim,

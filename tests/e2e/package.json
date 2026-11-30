@@ -1,0 +1,7 @@
+{
+  "name": "isl-demo-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Optional headless-browser end-to-end check of web/ (see demo_e2e.mjs)",
+  "devDependencies": { "puppeteer-core": "25.19.0" }
+}

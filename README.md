@@ -1,6 +1,6 @@
 # Real-time Indian Sign Language Recognition in the Browser
 
-> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, both models on full INCLUDE (262 usable signs) with the official split and with signer-independent cross-validation, idle-frame trimming, ASL pretraining on Google ISLR, the [transfer experiment](#transfer-experiment-does-asl-pretraining-help-isl-when-data-is-scarce), [open-set handling](#open-set-staying-silent-between-signs-and-on-signs-it-does-not-know), [few-shot enrolment](#few-shot-enrolling-new-signs-from-a-few-clips) and the [final demo model](#final-demo-model). ASL pretraining lifts unseen-signer accuracy from 32.4% to 52.0% with 1 clip per sign, and from 76.8% to 78.8% with all the data. Next: ONNX export and the browser demo (Phase 6). Every number below comes from a run saved in `experiments/`.
+> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, both models on full INCLUDE (262 usable signs) with the official split and with signer-independent cross-validation, idle-frame trimming, ASL pretraining on Google ISLR, the [transfer experiment](#transfer-experiment-does-asl-pretraining-help-isl-when-data-is-scarce), [open-set handling](#open-set-staying-silent-between-signs-and-on-signs-it-does-not-know), [few-shot enrolment](#few-shot-enrolling-new-signs-from-a-few-clips) the [final demo model](#final-demo-model) and the [browser demo](#browser-demo) (runs locally; not deployed yet). ASL pretraining lifts unseen-signer accuracy from 32.4% to 52.0% with 1 clip per sign, and from 76.8% to 78.8% with all the data. Next: deploy the demo once the data licences are cleared, then the robustness report. Every number below comes from a run saved in `experiments/`.
 
 A web app that recognises isolated **Indian Sign Language (ISL)** word signs live from a webcam, running entirely in the browser. The model reads **MediaPipe Holistic body and hand landmarks**, not raw pixels, so it stays small, fast and trainable on a single laptop GPU.
 
@@ -338,7 +338,38 @@ The demo model uses the best recipe from above: ASL-pretrained, with the no-sign
 - **Rejection thresholds for the demo:**
   - Each CV fold sets its own threshold on validation. The demo uses the median over the 5 folds: max softmax 0.187, centroid cosine 0.418 ([`experiments/final_isl_demo/demo_config.json`](experiments/final_isl_demo/demo_config.json)).
   - The per-fold values are close (centroid cosine 0.410–0.437), so the median should transfer to the final model reasonably well.
-  - The final model's centroids will be computed from its own training clips (Phase 6).
+  - The final model's centroids are computed from its own training clips by `src/export_onnx.py`.
+
+### Browser demo
+
+[`web/`](web/) is a static page: webcam → MediaPipe Holistic → sliding window → the same preprocessing as Python → the Transformer in ONNX Runtime Web. Nothing leaves the browser.
+
+- **Live logic** ([`web/js/live.js`](web/js/live.js)): landmark frames are resampled onto a 25 fps grid, so a window is always 64 frames (2.56 s), exactly the windows of the sliding-window test above, whatever the camera's frame rate. A window is evaluated every 0.16 s. No raised wrist → the model does not run. "No sign" output → silent. Otherwise the sign is shown if its embedding has cosine ≥ 0.418 to the nearest sign centroid and the same answer holds for 3 windows in a row. The page shows the top-3 classes, frames per second, and MediaPipe and model latency.
+- **Teach a new sign:** the user records 3 examples. The mean of their embeddings is the sign's prototype, stored only in the browser (`localStorage`, tied to the model file's hash). A taught sign is shown when its prototype is closer than every built-in centroid and passes the same threshold. The no-sign head and the smoothing still apply.
+- **Camera handling:** the aspect-ratio correction uses the camera's actual frame size (`videoWidth` × `videoHeight`). Only the preview is mirrored (CSS). MediaPipe receives the unmirrored frames, like the INCLUDE videos.
+
+Every step was checked against the Python pipeline:
+
+| Check | Result | Source |
+|---|---|---|
+| MediaPipe in the browser ([`@mediapipe/tasks-vision` 0.10.21](https://www.npmjs.com/package/@mediapipe/tasks-vision), `HolisticLandmarker`, model `holistic_landmarker/float16/1`) vs. the legacy `solutions.holistic` graph used for training, same 300 unseen-signer test videos | top-1 **83.7% vs 82.3%** (14 vs 10 discordant clips, exact McNemar p = 0.54); hands differ by < 0.01 shoulder widths, pose by 0.08; no left/right swap | [`mediapipe_backends.json`](experiments/mediapipe_backends.json) |
+| ONNX (opset 17, 5.5 MB fp32) vs. PyTorch, 512 clips (487 padded) | max logit difference 6.7e-6, top-1 agreement 100% | [`model_config.json`](web/model/model_config.json) |
+| JS preprocessing, gate, decision rule and smoothing vs. Python (Node) | features within 1e-4 on synthetic edge cases and real clips; identical decisions | [`tests/test_js_parity.py`](tests/test_js_parity.py) |
+| Whole page in headless Edge, 6 INCLUDE clips as a fake 960×540 webcam | real frame size used; preview mirrored, MediaPipe frames not; left hand at the pose's left wrist in 100% of frames; all 6 signs recognised | [`tests/e2e/demo_e2e.mjs`](tests/e2e/demo_e2e.mjs) |
+
+The Python Tasks API in mediapipe 0.10.21 aborts the process when a hand is not detected (it reads an empty output packet). `src/data/landmarks.py` patches the result builder; the JS API is not affected.
+
+In the headless run the model took about 7–9 ms per window. MediaPipe took about 30 ms per frame on software-emulated WebGL. That is not representative of a real browser; latency on real hardware will be measured for the README.
+
+**Run it locally:**
+
+```bash
+python -m src.export_onnx          # writes web/model/ (ONNX, centroids, config) and checks parity
+cd web && python -m http.server 8765 --bind 127.0.0.1
+# open http://127.0.0.1:8765 (camera access needs localhost or https)
+```
+
+The exported weights are not in git and the demo is not deployed yet: see [Licences](#licences).
 
 ## Setup
 
@@ -352,7 +383,7 @@ python scripts/check_env.py       # verifies PyTorch/CUDA and MediaPipe Holistic
 pytest
 ```
 
-**Version pinning:** `mediapipe==0.10.21` is pinned on purpose: INCLUDE and the self-recorded test set are extracted with it, and the browser demo must match it as closely as possible (Phase 6: pick the MediaPipe JS release whose Holistic models correspond to 0.10.21, record the exact version, and check the landmark statistics against Python on the same video). All sources share the same Holistic landmark layout (543 points: face 468, left hand 21, pose 33, right hand 21). The Kaggle ASL landmarks were made with an older release, 0.9.0.1 (see [Limitations](#limitations-so-far)). The pin requires `numpy<2`, which in turn caps `pandas` and `pyarrow` (see comments in `requirements.txt`).
+**Version pinning:** `mediapipe==0.10.21` is pinned on purpose: INCLUDE and the self-recorded test set are extracted with it, and the browser demo uses the same release (`@mediapipe/tasks-vision@0.10.21`; the landmark agreement is measured in [Browser demo](#browser-demo)). All sources share the same Holistic landmark layout (543 points: face 468, left hand 21, pose 33, right hand 21). The Kaggle ASL landmarks were made with an older release, 0.9.0.1 (see [Limitations](#limitations-so-far)). The pin requires `numpy<2`, which in turn caps `pandas` and `pyarrow` (see comments in `requirements.txt`).
 
 ## Repository layout
 
@@ -460,7 +491,14 @@ The ASL files are landmarks only, so the facts below were measured from the land
 - **Most results outside the transfer experiment are single-seed**, including open-set and few-shot. Seed-to-seed spread is about ±1 point (transfer experiment, 3 seeds).
 - **Open-set:** the model still fires on most signs outside its vocabulary (71% in the sliding-window test), and false triggers were measured on joined INCLUDE clips with short pauses, not on real webcam use.
 - **Few-shot same-signer accuracy is optimistic:** INCLUDE repetitions of a sign by one signer are recorded back to back, so they are near-duplicates.
+- **Taught signs in the demo** use a decision rule (beat every built-in centroid, then the threshold) that has not been evaluated offline. The few-shot numbers above measure classification among new signs only.
+- **The live demo has not yet been measured on real webcam recordings.** The robustness report with a self-recorded test set is still to come.
 - Isolated signs only, limited vocabulary and signers, sensitivity to camera angle and lighting. Not a substitute for interpreters.
+
+## Licences
+
+- **INCLUDE:** [Creative Commons Attribution 4.0](https://zenodo.org/records/4010759) (Zenodo record 4010759). Sridhar, Ganesan, Kumar and Khapra, *INCLUDE: A Large Scale Dataset for Indian Sign Language Recognition*, ACM Multimedia 2020, [doi:10.1145/3394171.3413528](https://doi.org/10.1145/3394171.3413528).
+- **Google Isolated Sign Language Recognition (Kaggle `asl-signs`):** the Kaggle API lists the data licence as "Subject to Competition Rules". The demo model is pretrained on this data. **Not yet checked:** whether those rules allow publishing weights derived from it. Until that is confirmed, the exported weights stay out of git and the demo is not deployed.
 
 ## Related work
 

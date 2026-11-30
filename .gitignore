@@ -44,3 +44,6 @@ Thumbs.db
 logs/
 experiments/openset_*/confusion_test.png
 experiments/democv_*/confusion_test.png
+
+# --- Node (browser e2e test) ---
+node_modules/

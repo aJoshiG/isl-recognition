@@ -157,3 +157,9 @@ def test_left_hand_block_comes_first() -> None:
     # JS layout is built from the same index list, so it inherits this order.
     pre = Preprocessor(load_config("data")["preprocessing"])
     assert pre.layout.indices[pre.layout.parts["left_hand"].start] == OFFSETS["left_hand"]
+
+
+def test_live_logic_node_unit_tests() -> None:
+    """web/js/live.js: grid resampling, decision with taught signs, storage, gate + smoothing."""
+    r = subprocess.run([NODE, "--test", "tests/js/live.test.mjs"], cwd=ROOT, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
