@@ -1,6 +1,6 @@
 # Real-time Indian Sign Language Recognition in the Browser
 
-> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, both models on full INCLUDE (262 usable signs) with the official split and with signer-independent cross-validation, idle-frame trimming, ASL pretraining on Google ISLR, the [transfer experiment](#transfer-experiment-does-asl-pretraining-help-isl-when-data-is-scarce), [open-set handling](#open-set-staying-silent-between-signs-and-on-signs-it-does-not-know), [few-shot enrolment](#few-shot-enrolling-new-signs-from-a-few-clips) the [final demo model](#final-demo-model) and the [browser demo](#browser-demo) (runs locally; not deployed yet). ASL pretraining lifts unseen-signer accuracy from 32.4% to 52.0% with 1 clip per sign, and from 76.8% to 78.8% with all the data. Next: deploy the demo once the data licences are cleared, then the robustness report. Every number below comes from a run saved in `experiments/`.
+> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, both models on full INCLUDE (262 usable signs) with the official split and with signer-independent cross-validation, idle-frame trimming, ASL pretraining on Google ISLR, the [transfer experiment](#transfer-experiment-does-asl-pretraining-help-isl-when-data-is-scarce), [open-set handling](#open-set-staying-silent-between-signs-and-on-signs-it-does-not-know), [few-shot enrolment](#few-shot-enrolling-new-signs-from-a-few-clips) the [final demo model](#final-demo-model), the [browser demo](#browser-demo) (runs locally; not deployed yet) and an [offline robustness report](#robustness-offline-include). ASL pretraining lifts unseen-signer accuracy from 32.4% to 52.0% with 1 clip per sign, and from 76.8% to 78.8% with all the data. Next: deploy the demo and add a demo GIF. Every number below comes from a run saved in `experiments/`.
 
 A web app that recognises isolated **Indian Sign Language (ISL)** word signs live from a webcam, running entirely in the browser. The model reads **MediaPipe Holistic body and hand landmarks**, not raw pixels, so it stays small, fast and trainable on a single laptop GPU.
 
@@ -373,6 +373,48 @@ cd web && python -m http.server 8765 --bind 127.0.0.1
 
 The model files in `web/model/` are committed, so the page runs straight from a clone (the demo is not deployed yet). Their attributions are in [Licences](#licences).
 
+### Robustness (offline, INCLUDE)
+
+How the demo recipe copes with a left-handed signer, missing hands and a slow camera ([`experiments/robustness.py`](experiments/robustness.py)). The models are the 5 `democv` runs, each scored on its fold's unseen test signers: 4,276 clips of 260 signs. The clean score reproduces the 79.5% above exactly. Each perturbation is applied to the raw landmarks, as MediaPipe would have produced them, and the clip then goes through the unchanged preprocessing.
+
+- **Mirror:** x is negated and left and right are swapped in hands, pose and face. A left-handed signer looks like this.
+- **Hand flicker:** each hand disappears in p% of the frames where it was detected.
+- **Hand gap:** each hand vanishes for one stretch of 25% or 50% of the clip.
+- **One hand missing:** a hand is never detected; its pose wrist and elbow remain.
+- **Frame rate:** the clip is re-sampled as a slower camera would see it (the nearest frame at each tick). It is then either interpolated back onto a 25 fps grid, as the browser does, or fed in at its true rate.
+
+Random conditions use 3 seeds; the table gives the mean and, in brackets, the range. McNemar p compares each condition with the clean result on the same clips (seed 0).
+
+| Condition | Top-1 % | Change (points) | McNemar p | One-handed signs | Two-handed signs |
+|---|---|---|---|---|---|
+| clean | 79.5 | – | – | 76.4 | 81.7 |
+| mirror (left-handed signer) | 79.7 | +0.2 | 0.48 | 76.6 | 81.9 |
+| hand flicker 10% of frames | 79.4 (79.3–79.4) | -0.2 | 0.69 | 75.7 | 82.0 |
+| hand flicker 25% of frames | 79.1 (78.8–79.2) | -0.4 | 0.50 | 75.6 | 81.5 |
+| hand flicker 50% of frames | 76.1 (76.0–76.3) | -3.4 | < 1e-10 | 72.1 | 79.1 |
+| hand gap 25% of the clip | 73.4 (72.7–74.0) | -6.2 | < 1e-10 | 67.7 | 77.3 |
+| hand gap 50% of the clip | 43.7 (42.6–44.4) | -35.8 | < 1e-10 | 35.6 | 49.5 |
+| no dominant hand (right_hand removed) | 37.9 | -41.6 | < 1e-10 | 4.0 | 61.9 |
+| no non-dominant hand (left_hand removed) | 70.0 | -9.5 | < 1e-10 | 64.9 | 73.7 |
+| 20 fps, demo (interpolated to 25) | 78.2 | -1.3 | 1e-04 | 75.1 | 80.5 |
+| 15 fps, demo (interpolated to 25) | 77.2 | -2.3 | 8e-10 | 74.0 | 79.5 |
+| 12.5 fps, demo (interpolated to 25) | 77.3 | -2.2 | 1e-08 | 73.4 | 80.1 |
+| 10 fps, demo (interpolated to 25) | 75.9 | -3.6 | < 1e-10 | 72.4 | 78.4 |
+| 7.5 fps, demo (interpolated to 25) | 73.8 | -5.7 | < 1e-10 | 70.4 | 76.3 |
+| 20 fps, direct | 78.8 | -0.7 | 0.03 | 76.0 | 80.8 |
+| 15 fps, direct | 74.3 | -5.2 | < 1e-10 | 71.2 | 76.5 |
+| 12.5 fps, direct | 62.3 | -17.3 | < 1e-10 | 59.7 | 64.1 |
+| 10 fps, direct | 31.4 | -48.1 | < 1e-10 | 30.4 | 32.2 |
+| 7.5 fps, direct | 5.5 | -74.0 | < 1e-10 | 5.1 | 5.8 |
+
+![Accuracy vs camera frame rate](assets/robustness_fps.png)
+
+- **Left-handed signers:** no measurable cost (79.7% vs 79.5%, p = 0.48). The flip augmentation (p = 0.5 in training) does its job.
+- **Detection flicker** up to 25% of frames costs nothing measurable; 50% costs 3.4 points. **Longer gaps hurt more:** losing each hand for a quarter of the clip costs 6.2 points, and for half of it 35.8. The training augmentation blanks a hand for up to 40% of a clip, but only in 20% of the clips.
+- **One hand missing:** without the dominant hand (MediaPipe's `right_hand` in INCLUDE), one-handed signs drop to 4.0% (chance is 0.4%), as expected: that hand is the sign. Two-handed signs keep 61.9%. Without the non-dominant hand, accuracy falls 9.5 points. One-handed signs also lose 11.5 points there, so the "resting" hand still carries information. The labels are derived per sign (see [Derived labels](#derived-labels)); this is an observation, not an explanation.
+- **Slow cameras:** resampling onto the 25 fps grid, as the browser does, keeps accuracy within 2.3 points down to 12.5 fps and within 5.7 points at 7.5 fps. Feeding the frames at their own rate collapses below 15 fps (31.4% at 10 fps): the model was fine-tuned on 25 fps clips (±25% from speed augmentation), so fewer, sparser frames look like a different, faster sign. This confirms the demo's design choice.
+- **Not measured here:** the gap between INCLUDE's lab recordings and real webcam use (other cameras, lighting, backgrounds, framing, people). That needs labelled recordings of new signers, which this project does not have (see [Limitations](#limitations-so-far)).
+
 ## Setup
 
 Requires Python 3.10 or 3.11. Tested on Windows 11 with an RTX 4060 Laptop GPU (8 GB) and CUDA 12.6 PyTorch.
@@ -494,7 +536,8 @@ The ASL files are landmarks only, so the facts below were measured from the land
 - **Open-set:** the model still fires on most signs outside its vocabulary (71% in the sliding-window test), and false triggers were measured on joined INCLUDE clips with short pauses, not on real webcam use.
 - **Few-shot same-signer accuracy is optimistic:** INCLUDE repetitions of a sign by one signer are recorded back to back, so they are near-duplicates.
 - **Taught signs in the demo** use a decision rule (beat every built-in centroid, then the threshold) that has not been evaluated offline. The few-shot numbers above measure classification among new signs only.
-- **The live demo has only been tried informally on a real webcam** (see [Browser demo](#browser-demo)). No live latency or FPS figures were recorded, and no built-in ISL sign was tested live by a signer. The robustness report with a self-recorded test set is still to come.
+- **The live demo has only been tried informally on a real webcam** (see [Browser demo](#browser-demo)). No live latency or FPS figures were recorded, and no built-in ISL sign was tested live by a signer. The offline [robustness report](#robustness-offline-include) covers mirroring, missing hands and frame rate on INCLUDE only.
+- **The lab-to-webcam gap is not measured.** All accuracy figures come from INCLUDE recordings (one camera setup, plain backgrounds, a few dozen signers). Measuring the gap would need labelled webcam recordings of new ISL signers, which this project does not have; the author does not sign ISL. Expect lower accuracy in real use than the INCLUDE numbers suggest.
 - Isolated signs only, limited vocabulary and signers, sensitivity to camera angle and lighting. Not a substitute for interpreters.
 
 ## Licences

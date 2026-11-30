@@ -1,0 +1,303 @@
+{
+  "protocol": "Robustness of the demo recipe to mirroring, missing hands and lower frame rates (offline, INCLUDE).",
+  "runs": [
+    "democv_f0",
+    "democv_f1",
+    "democv_f2",
+    "democv_f3",
+    "democv_f4"
+  ],
+  "clips": 4276,
+  "signs_by_handedness_clips": {
+    "one": 1774,
+    "two": 2502
+  },
+  "conditions": {
+    "clean": {
+      "group": "clean",
+      "top1": 0.7951,
+      "change_vs_clean": 0.0,
+      "by_handedness": {
+        "one": 0.7644,
+        "two": 0.8169
+      }
+    },
+    "mirror (left-handed signer)": {
+      "group": "mirror",
+      "top1": 0.7972,
+      "change_vs_clean": 0.0021,
+      "by_handedness": {
+        "one": 0.7661,
+        "two": 0.8193
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 60,
+        "gained": 69,
+        "p": 0.4813541052575654
+      }
+    },
+    "hand flicker 10% of frames": {
+      "group": "hand dropout",
+      "top1": 0.7936,
+      "change_vs_clean": -0.0016,
+      "top1_range": [
+        0.7933,
+        0.7937
+      ],
+      "seeds": 3,
+      "by_handedness": {
+        "one": 0.7569,
+        "two": 0.8196
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 80,
+        "gained": 74,
+        "p": 0.6871492187686524
+      }
+    },
+    "hand flicker 25% of frames": {
+      "group": "hand dropout",
+      "top1": 0.7907,
+      "change_vs_clean": -0.0044,
+      "top1_range": [
+        0.7881,
+        0.7923
+      ],
+      "seeds": 3,
+      "by_handedness": {
+        "one": 0.7557,
+        "two": 0.8155
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 139,
+        "gained": 127,
+        "p": 0.5000971262870106
+      }
+    },
+    "hand flicker 50% of frames": {
+      "group": "hand dropout",
+      "top1": 0.7615,
+      "change_vs_clean": -0.0336,
+      "top1_range": [
+        0.7598,
+        0.7633
+      ],
+      "seeds": 3,
+      "by_handedness": {
+        "one": 0.7206,
+        "two": 0.7906
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 313,
+        "gained": 169,
+        "p": 5.320755304269249e-11
+      }
+    },
+    "hand gap 25% of the clip": {
+      "group": "hand dropout",
+      "top1": 0.7335,
+      "change_vs_clean": -0.0617,
+      "top1_range": [
+        0.7268,
+        0.7399
+      ],
+      "seeds": 3,
+      "by_handedness": {
+        "one": 0.677,
+        "two": 0.7735
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 389,
+        "gained": 153,
+        "p": 1.0404952030815717e-24
+      }
+    },
+    "hand gap 50% of the clip": {
+      "group": "hand dropout",
+      "top1": 0.4372,
+      "change_vs_clean": -0.358,
+      "top1_range": [
+        0.4263,
+        0.4439
+      ],
+      "seeds": 3,
+      "by_handedness": {
+        "one": 0.3561,
+        "two": 0.4947
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 1648,
+        "gained": 135,
+        "p": 0.0
+      }
+    },
+    "no dominant hand (right_hand removed)": {
+      "group": "one hand missing",
+      "top1": 0.3786,
+      "change_vs_clean": -0.4165,
+      "by_handedness": {
+        "one": 0.04,
+        "two": 0.6187
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 1861,
+        "gained": 80,
+        "p": 0.0
+      }
+    },
+    "no non-dominant hand (left_hand removed)": {
+      "group": "one hand missing",
+      "top1": 0.7004,
+      "change_vs_clean": -0.0947,
+      "by_handedness": {
+        "one": 0.6488,
+        "two": 0.737
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 608,
+        "gained": 203,
+        "p": 1.0751269408453047e-47
+      }
+    },
+    "20 fps, demo (interpolated to 25)": {
+      "group": "frame rate",
+      "top1": 0.7825,
+      "change_vs_clean": -0.0126,
+      "by_handedness": {
+        "one": 0.7514,
+        "two": 0.8046
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 122,
+        "gained": 68,
+        "p": 0.0001093055776494787
+      }
+    },
+    "15 fps, demo (interpolated to 25)": {
+      "group": "frame rate",
+      "top1": 0.7722,
+      "change_vs_clean": -0.0229,
+      "by_handedness": {
+        "one": 0.7401,
+        "two": 0.795
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 177,
+        "gained": 79,
+        "p": 8.408944601611634e-10
+      }
+    },
+    "12.5 fps, demo (interpolated to 25)": {
+      "group": "frame rate",
+      "top1": 0.7732,
+      "change_vs_clean": -0.022,
+      "by_handedness": {
+        "one": 0.7339,
+        "two": 0.801
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 184,
+        "gained": 90,
+        "p": 1.4042131760775535e-08
+      }
+    },
+    "10 fps, demo (interpolated to 25)": {
+      "group": "frame rate",
+      "top1": 0.7589,
+      "change_vs_clean": -0.0362,
+      "by_handedness": {
+        "one": 0.7238,
+        "two": 0.7838
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 250,
+        "gained": 95,
+        "p": 3.238853318758451e-17
+      }
+    },
+    "7.5 fps, demo (interpolated to 25)": {
+      "group": "frame rate",
+      "top1": 0.7383,
+      "change_vs_clean": -0.0568,
+      "by_handedness": {
+        "one": 0.7041,
+        "two": 0.7626
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 351,
+        "gained": 108,
+        "p": 4.874812680322032e-31
+      }
+    },
+    "20 fps, direct": {
+      "group": "frame rate",
+      "top1": 0.7884,
+      "change_vs_clean": -0.0068,
+      "by_handedness": {
+        "one": 0.7604,
+        "two": 0.8082
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 101,
+        "gained": 72,
+        "p": 0.0329697564108826
+      }
+    },
+    "15 fps, direct": {
+      "group": "frame rate",
+      "top1": 0.7432,
+      "change_vs_clean": -0.0519,
+      "by_handedness": {
+        "one": 0.7125,
+        "two": 0.765
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 323,
+        "gained": 101,
+        "p": 3.7767458642427793e-28
+      }
+    },
+    "12.5 fps, direct": {
+      "group": "frame rate",
+      "top1": 0.6225,
+      "change_vs_clean": -0.1726,
+      "by_handedness": {
+        "one": 0.597,
+        "two": 0.6407
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 831,
+        "gained": 93,
+        "p": 7.3039540295741784e-149
+      }
+    },
+    "10 fps, direct": {
+      "group": "frame rate",
+      "top1": 0.3145,
+      "change_vs_clean": -0.4806,
+      "by_handedness": {
+        "one": 0.3044,
+        "two": 0.3217
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 2093,
+        "gained": 38,
+        "p": 0.0
+      }
+    },
+    "7.5 fps, direct": {
+      "group": "frame rate",
+      "top1": 0.055,
+      "change_vs_clean": -0.7402,
+      "by_handedness": {
+        "one": 0.0507,
+        "two": 0.058
+      },
+      "mcnemar_vs_clean_seed0": {
+        "lost": 3171,
+        "gained": 6,
+        "p": 0.0
+      }
+    }
+  }
+}
