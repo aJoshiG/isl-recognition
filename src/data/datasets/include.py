@@ -90,15 +90,18 @@ def signer_fold_split(subset: str, fold: int) -> pd.DataFrame:
 def load_include(subset: str, split: str, labels: list[str], fold: int | None = None) -> list[ClipRecord]:
     """Records for one split of ``subset`` ("include50" or "include").
 
+    ``split="all"`` returns every clip (all signers, official parts ignored).
     ``fold=None`` uses the official split; ``fold=k`` uses signer-independent fold k (see
     :func:`signer_fold_split`). Only signs in ``labels`` are returned, so passing the labels
     without the few-shot holdout gives a model that never sees those signs. A video's official
     split comes from the list of THIS subset only (the INCLUDE-50 and INCLUDE splits are not nested).
     """
-    if split not in {"train", "val", "test"}:
+    if split not in {"train", "val", "test", "all"}:
         raise ValueError(split)
     meta = pd.read_csv(LANDMARKS_DIR / "metadata.csv")
-    if fold is None:
+    if split == "all":  # every clip of every signer (the final demo model)
+        in_split = pd.Series(True, index=meta.index)
+    elif fold is None:
         in_split = meta[f"split_{subset}"] == split
     else:
         fs = signer_fold_split(subset, fold)
@@ -110,3 +113,26 @@ def load_include(subset: str, split: str, labels: list[str], fold: int | None = 
                    height=int(r.height), fps=float(r.fps), video_path=r.video_path)
         for r in rows.itertuples()
     ]
+
+
+IDLE_SEGMENTS_CSV = _ROOT / "experiments" / "idle_segments_include.csv"
+
+
+def no_sign_records(records: list[ClipRecord], label: int, min_frames: int, preprocessing: dict) -> list[ClipRecord]:
+    """Open-set "no sign" samples: the idle segments (before / after the sign) of ``records``.
+
+    Each record contributes up to two samples, one per idle segment at least ``min_frames`` long.
+    Segment boundaries come from experiments/idle_segments_include.csv
+    (scripts/find_idle_segments.py); the file must have been made with the same trimming rule.
+    """
+    idle = pd.read_csv(IDLE_SEGMENTS_CSV).set_index("video_path")
+    trim = preprocessing["trim_idle"]
+    if not (np.isclose(idle.threshold.iloc[0], trim["threshold"]) and idle.margin_frames.iloc[0] == trim["margin_frames"]):
+        raise ValueError("idle_segments_include.csv was made with another trim_idle rule; rerun scripts/find_idle_segments.py")
+    out = []
+    for r in records:
+        for seg in ("idle_before", "idle_after"):
+            if idle.at[r.video_path, seg] >= min_frames:
+                out.append(ClipRecord(path=r.path, label=label, width=r.width, height=r.height, fps=r.fps,
+                                      video_path=r.video_path, mirror=r.mirror, segment=seg))
+    return out

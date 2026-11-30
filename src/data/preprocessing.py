@@ -125,6 +125,22 @@ def trim_idle(points: np.ndarray, layout: Layout, threshold: float, margin: int)
     return points[max(0, seg[0] - margin) : seg[1] + margin + 1]
 
 
+def idle_segments(points: np.ndarray, layout: Layout, threshold: float,
+                  margin: int) -> dict[str, tuple[int, int]]:
+    """The frame ranges ``trim_idle`` throws away: ``{"idle_before": (start, end), "idle_after": ...}``.
+
+    Half-open ranges on the full clip. They are exactly the frames outside
+    ``[first_active - margin, last_active + margin]``, so no frame in them has a raised wrist.
+    These are the raw material of the open-set "no sign" class. A clip with no active frame
+    has no idle segments (``trim_idle`` keeps it whole as a sign).
+    """
+    seg = active_segment(points, layout, threshold)
+    if seg is None:
+        return {"idle_before": (0, 0), "idle_after": (len(points), len(points))}
+    start, end = max(0, seg[0] - margin), min(len(points), seg[1] + margin + 1)
+    return {"idle_before": (0, start), "idle_after": (end, len(points))}
+
+
 def resample_or_pad(points: np.ndarray, num_frames: int) -> tuple[np.ndarray, np.ndarray, float]:
     """Step 4. Returns (points ``[N, L, 3]``, frame mask ``[N]``, time stretch factor).
 
@@ -194,13 +210,22 @@ class Preprocessor:
         """Step 1: ``[T, 543, 3]`` -> ``[T, L, 3]``."""
         return raw[:, self.layout.indices]
 
-    def prepare(self, raw: np.ndarray, width: int, height: int) -> np.ndarray:
+    def prepare(self, raw: np.ndarray, width: int, height: int, segment: str = "full") -> np.ndarray:
         """Steps 1-3b: the normalised (optionally trimmed) landmarks that augmentation operates on."""
-        return self.prepare_selected(self.select(raw), width, height)
+        return self.prepare_selected(self.select(raw), width, height, segment)
 
-    def prepare_selected(self, selected: np.ndarray, width: int, height: int) -> np.ndarray:
-        """Steps 2-3b on points already selected (e.g. read from a :mod:`landmark_cache`)."""
+    def prepare_selected(self, selected: np.ndarray, width: int, height: int, segment: str = "full") -> np.ndarray:
+        """Steps 2-3b on points already selected (e.g. read from a :mod:`landmark_cache`).
+
+        ``segment="idle_before"`` / ``"idle_after"`` returns instead the rest frames that
+        trimming removes (open-set "no sign" samples). They are normalised over the whole clip,
+        exactly like the sign itself, and contain no active frame, so trimming them again is a no-op.
+        """
         pts = normalize(selected, self.layout, width, height)
+        if segment != "full":
+            start, end = idle_segments(pts, self.layout, float(self.trim["threshold"]),
+                                       int(self.trim["margin_frames"]))[segment]
+            return pts[start:end]
         if self.trim["enabled"]:
             pts = trim_idle(pts, self.layout, float(self.trim["threshold"]), int(self.trim["margin_frames"]))
         return pts

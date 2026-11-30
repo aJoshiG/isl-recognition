@@ -1,0 +1,368 @@
+{
+  "description": "Signs held out from training for the few-shot prototype evaluation (full INCLUDE).",
+  "num_signs": 40,
+  "seed": 42,
+  "method": "stratified random by derived handedness among signs with >= 2 signers and >= 4 clips from one signer (225 of 262 eligible)",
+  "signs": [
+    {
+      "label_key": "bank",
+      "sign": "Bank",
+      "category": "Places",
+      "handedness": "two",
+      "clips": 22,
+      "signers": 5,
+      "max_clips_one_signer": 5
+    },
+    {
+      "label_key": "bed",
+      "sign": "Bed",
+      "category": "Home",
+      "handedness": "one",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "bedroom",
+      "sign": "Bedroom",
+      "category": "Home",
+      "handedness": "two",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "bill",
+      "sign": "Bill",
+      "category": "Society",
+      "handedness": "two",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "black",
+      "sign": "Black",
+      "category": "Colours",
+      "handedness": "one",
+      "clips": 20,
+      "signers": 7,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "clock",
+      "sign": "Clock",
+      "category": "Electronics",
+      "handedness": "two",
+      "clips": 13,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "colour",
+      "sign": "Colour",
+      "category": "Colours",
+      "handedness": "one",
+      "clips": 20,
+      "signers": 7,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "death",
+      "sign": "Death",
+      "category": "Society",
+      "handedness": "two",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "exmonsoon",
+      "sign": "Ex. Monsoon",
+      "category": "Seasons",
+      "handedness": "two",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "goodmorning",
+      "sign": "Good Morning",
+      "category": "Greetings",
+      "handedness": "one",
+      "clips": 21,
+      "signers": 6,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "hospital",
+      "sign": "Hospital",
+      "category": "Places",
+      "handedness": "two",
+      "clips": 20,
+      "signers": 5,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "job",
+      "sign": "Job",
+      "category": "Jobs",
+      "handedness": "one",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "king",
+      "sign": "King",
+      "category": "People",
+      "handedness": "one",
+      "clips": 20,
+      "signers": 7,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "kitchen",
+      "sign": "Kitchen",
+      "category": "Home",
+      "handedness": "two",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "lock",
+      "sign": "Lock",
+      "category": "Home",
+      "handedness": "two",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "mean",
+      "sign": "Mean",
+      "category": "Adjectives",
+      "handedness": "one",
+      "clips": 8,
+      "signers": 2,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "monday",
+      "sign": "Monday",
+      "category": "Days_and_Time",
+      "handedness": "two",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "office",
+      "sign": "Office",
+      "category": "Places",
+      "handedness": "one",
+      "clips": 20,
+      "signers": 5,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "paint",
+      "sign": "Paint",
+      "category": "Home",
+      "handedness": "two",
+      "clips": 15,
+      "signers": 4,
+      "max_clips_one_signer": 5
+    },
+    {
+      "label_key": "pen",
+      "sign": "Pen",
+      "category": "Home",
+      "handedness": "one",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "player",
+      "sign": "Player",
+      "category": "People",
+      "handedness": "two",
+      "clips": 20,
+      "signers": 7,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "pocket",
+      "sign": "Pocket",
+      "category": "Clothes",
+      "handedness": "one",
+      "clips": 20,
+      "signers": 7,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "restaurant",
+      "sign": "Restaurant",
+      "category": "Places",
+      "handedness": "one",
+      "clips": 20,
+      "signers": 5,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "rich",
+      "sign": "rich",
+      "category": "Adjectives",
+      "handedness": "two",
+      "clips": 8,
+      "signers": 2,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "saturday",
+      "sign": "Saturday",
+      "category": "Days_and_Time",
+      "handedness": "one",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "school",
+      "sign": "School",
+      "category": "Places",
+      "handedness": "two",
+      "clips": 20,
+      "signers": 5,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "second",
+      "sign": "Second",
+      "category": "Days_and_Time",
+      "handedness": "one",
+      "clips": 15,
+      "signers": 4,
+      "max_clips_one_signer": 5
+    },
+    {
+      "label_key": "secretary",
+      "sign": "Secretary",
+      "category": "Jobs",
+      "handedness": "two",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "skirt",
+      "sign": "Skirt",
+      "category": "Clothes",
+      "handedness": "two",
+      "clips": 19,
+      "signers": 7,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "soap",
+      "sign": "Soap",
+      "category": "Home",
+      "handedness": "two",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "soft",
+      "sign": "soft",
+      "category": "Adjectives",
+      "handedness": "two",
+      "clips": 8,
+      "signers": 2,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "soldier",
+      "sign": "Soldier",
+      "category": "Jobs",
+      "handedness": "two",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "technology",
+      "sign": "Technology",
+      "category": "Society",
+      "handedness": "two",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "thursday",
+      "sign": "Thursday",
+      "category": "Days_and_Time",
+      "handedness": "one",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "tomorrow",
+      "sign": "Tomorrow",
+      "category": "Days_and_Time",
+      "handedness": "one",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "trainticket",
+      "sign": "train ticket",
+      "category": "Means_of_Transportation",
+      "handedness": "two",
+      "clips": 21,
+      "signers": 7,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "university",
+      "sign": "University",
+      "category": "Places",
+      "handedness": "one",
+      "clips": 21,
+      "signers": 5,
+      "max_clips_one_signer": 5
+    },
+    {
+      "label_key": "weak",
+      "sign": "weak",
+      "category": "Adjectives",
+      "handedness": "two",
+      "clips": 8,
+      "signers": 2,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "window",
+      "sign": "Window",
+      "category": "Home",
+      "handedness": "two",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    },
+    {
+      "label_key": "yesterday",
+      "sign": "Yesterday",
+      "category": "Days_and_Time",
+      "handedness": "one",
+      "clips": 14,
+      "signers": 4,
+      "max_clips_one_signer": 4
+    }
+  ]
+}

@@ -112,15 +112,37 @@ splits:
     include50:
       seed: 42
       signs: [bird, boy, cow, hat, long, monday, new, pen, storeorshop, window]
-    # Full INCLUDE (planned): ~30-50 held-out signs, chosen and frozen the same way before
-    # the full-INCLUDE few-shot model is trained.
-    include: null
+    # Full INCLUDE: FROZEN on 2026-11-30, before any open-set / few-shot model was trained.
+    # scripts/make_fewshot_split.py --subset include --num-signs 40 (stratified by handedness,
+    # seed 42; eligible = >= 2 signers and one signer with >= 4 clips). Details in
+    # experiments/fewshot_holdout_include.json. These are also the open-set "unknown signs".
+    include:
+      seed: 42
+      signs: [bank, bed, bedroom, bill, black, clock, colour, death, exmonsoon, goodmorning, hospital, job,
+              king, kitchen, lock, mean, monday, office, paint, pen, player, pocket, restaurant, rich,
+              saturday, school, second, secretary, skirt, soap, soft, soldier, technology, thursday,
+              tomorrow, trainticket, university, weak, window, yesterday]
   # Few-shot evaluation protocol: episodic. Each episode enrols k = 1/3/5 random clips per
   # held-out sign and queries the rest (all official parts of a held-out sign may be used,
   # since the few-shot model never trains on them). Reported as mean and 95% CI over episodes, in
   # two settings: same-signer (enrolment and queries from one signer, like the app) and
   # cross-signer (enrolment and queries from different signers). Anything tuned is tuned
   # on the validation videos of the TRAINED signs.
+
+# Open-set recognition (roadmap step 1): src/train.py --no-sign, experiments/open_set.py.
+open_set:
+  # A "no sign" class made of the rest frames that trim_idle removes (before and after each
+  # sign; scripts/find_idle_segments.py -> experiments/idle_segments_include.csv). Only
+  # segments from TRAINING-fold clips are used for training; test-fold segments are evaluated.
+  no_sign:
+    label: no_sign
+    min_frames: 8           # 0.32 s at 25 fps; shorter segments say little (4,976 of ~8,500 qualify)
+    train_fraction: 0.05    # no-sign training samples = 5% of the sign clips (fixed random subset per run)
+  # Rejection of inputs that are not one of the known signs. The threshold is chosen on the
+  # VALIDATION fold's known-sign clips only (no unknown signs are used to tune it).
+  rejection:
+    scores: [max_softmax, centroid_cosine]  # confidence, and similarity to the nearest class centroid
+    target_known_accept: 0.95               # keep 95% of known-sign val clips
 
 # One- vs two-handed label: decided PER SIGN by majority vote over all of that sign's
 # videos (each video votes from landmark evidence). It is derived, not official ground truth.

@@ -57,7 +57,7 @@ from torch.utils.tensorboard import SummaryWriter
 from src.data.augmentation import Augmenter
 from src.data.dataset import LandmarkDataset, few_shot_subset
 from src.data.datasets.google_asl import asl_labels, load_google_asl
-from src.data.datasets.include import include_labels, load_include
+from src.data.datasets.include import include_labels, load_include, no_sign_records
 from src.data.landmark_cache import LandmarkCache
 from src.data.preprocessing import Preprocessor
 from src.models.base import SignModel
@@ -151,6 +151,14 @@ def main() -> None:
                         help="INCLUDE only: keep at most this many training clips per sign (val/test untouched)")
     parser.add_argument("--init-from", default=None,
                         help="run name whose best.pt encoder initialises this model (new head, two-stage fine-tuning)")
+    parser.add_argument("--no-sign", action="store_true",
+                        help="INCLUDE only: add the open-set 'no sign' class (idle segments; configs/data.yaml open_set)")
+    parser.add_argument("--all-data", action="store_true",
+                        help="INCLUDE only: train on every clip of every signer, no validation (final demo model); "
+                             "needs --fixed-epochs")
+    parser.add_argument("--fixed-epochs", type=int, default=None,
+                        help="stop after exactly this many epochs (the LR schedule still spans train.yaml's epochs, "
+                             "as in the CV runs whose median best epoch it comes from); no early stopping")
     args = parser.parse_args()
 
     data_cfg, model_cfg, train_cfg = load_config("data"), load_config("model"), load_config("train")
@@ -158,8 +166,10 @@ def main() -> None:
         train_cfg = merge(train_cfg, load_config(args.train_config))
     if args.seed is not None:
         train_cfg["seed"] = args.seed
-    if args.shots is not None and args.dataset != "include":
-        raise ValueError("--shots is only supported for INCLUDE")
+    if args.dataset != "include" and (args.shots is not None or args.no_sign or args.all_data):
+        raise ValueError("--shots, --no-sign and --all-data are only supported for INCLUDE")
+    if args.all_data and (args.fold is not None or not args.fixed_epochs):
+        raise ValueError("--all-data needs --fixed-epochs and no --fold (there is no validation set)")
     epochs = args.epochs or train_cfg["epochs"]
     if args.trim_idle:
         data_cfg["preprocessing"]["trim_idle"]["enabled"] = True
@@ -191,18 +201,40 @@ def main() -> None:
         val_ds = LandmarkDataset(load_google_asl(asl_cfg, "val", labels), pre, cache=cache, store_dtype=np.float16)
     else:
         labels = include_labels(args.subset, exclude)
-        train_records = load_include(args.subset, "train", labels, args.fold)
+        if args.all_data:
+            # Drop classes without a single clip (INCLUDE's `secondnumber`): a demo model should
+            # not carry an output that was never trained.
+            present = {r.label for r in load_include(args.subset, "all", labels)}
+            empty = [n for i, n in enumerate(labels) if i not in present]
+            exclude = sorted(set(exclude or []) | set(empty)) or None
+            labels = include_labels(args.subset, exclude)
+            print(f"all data: dropped classes without clips: {empty}")
+        train_records = load_include(args.subset, "all" if args.all_data else "train", labels, args.fold)
         if args.shots is not None:
             train_records = few_shot_subset(train_records, args.shots, train_cfg["seed"])
+        if args.no_sign:
+            # Open-set "no sign" class (last index): a fixed random subset of the training clips'
+            # idle segments, sized as a fraction of the sign clips. Validation stays sign-only, so
+            # early stopping is judged exactly as in the earlier runs.
+            ns_cfg = data_cfg["open_set"]["no_sign"]
+            pool = no_sign_records(train_records, len(labels), ns_cfg["min_frames"], data_cfg["preprocessing"])
+            n = min(len(pool), round(ns_cfg["train_fraction"] * len(train_records)))
+            pick = np.random.default_rng(train_cfg["seed"]).choice(len(pool), size=n, replace=False)
+            print(f"no-sign class: {n} idle segments (of {len(pool)} >= {ns_cfg['min_frames']} frames)")
+            train_records = train_records + [pool[i] for i in sorted(pick)]
+            labels = labels + [ns_cfg["label"]]
         train_ds = LandmarkDataset(train_records, pre, augmenter, seed=train_cfg["seed"])
-        val_ds = LandmarkDataset(load_include(args.subset, "val", labels, args.fold), pre)
+        val_ds = None if args.all_data else LandmarkDataset(load_include(args.subset, "val", labels, args.fold), pre)
     print(f"data loaded in {(time.time() - t_load) / 60:.1f} min")
-    print(f"{len(labels)} classes | train {len(train_ds)} | val {len(val_ds)} | features {pre.feature_dim} | {device}")
+    print(f"{len(labels)} classes | train {len(train_ds)} | val {len(val_ds) if val_ds else 0} | "
+          f"features {pre.feature_dim} | {device}")
 
     g = torch.Generator().manual_seed(train_cfg["seed"])
     train_dl = DataLoader(train_ds, batch_size=train_cfg["batch_size"], shuffle=True, generator=g,
                           num_workers=train_cfg["num_workers"], drop_last=False)
-    if args.dataset == "include":
+    if val_ds is None:
+        val_dl = None
+    elif args.dataset == "include":
         # Val has no augmentation, so its features never change: build them once instead of every
         # epoch (identical numbers, and it matters for the many short transfer runs).
         xs, ms, ys = zip(*(val_ds[i] for i in range(len(val_ds))))
@@ -254,8 +286,14 @@ def main() -> None:
     if head_epochs:
         print(f"fine-tuning: head only for {head_epochs} epochs, then all layers (encoder LR x{encoder_scale})")
     criterion = nn.CrossEntropyLoss(label_smoothing=train_cfg["loss"]["label_smoothing"])
+    stop_epoch = args.fixed_epochs or epochs
+    if stop_epoch > epochs:
+        raise ValueError(f"--fixed-epochs {stop_epoch} exceeds the schedule length {epochs}")
+    if args.fixed_epochs:
+        patience = stop_epoch + 1  # no early stopping
     run_args = {"dataset": args.dataset, "subset": args.subset, "fold": args.fold, "shots": args.shots,
-                "init_from": args.init_from, "exclude": exclude, "epochs": epochs}
+                "init_from": args.init_from, "exclude": exclude, "epochs": epochs, "no_sign": args.no_sign,
+                "all_data": args.all_data, "fixed_epochs": args.fixed_epochs}
 
     ckpt_dir = REPO_ROOT / train_cfg["logging"]["checkpoint_dir"] / args.run_name
     exp_dir = REPO_ROOT / "experiments" / args.run_name
@@ -284,11 +322,11 @@ def main() -> None:
         print(f"resumed after epoch {state['epoch']} (best val top1 {best['top1']:.3f} at epoch {best['epoch']})")
         if state.get("finished"):
             print("that run had already finished; only rewriting its summary")
-            start_epoch = epochs + 1
+            start_epoch = stop_epoch + 1
     t0 = time.time()
     epoch = state["epoch"] if args.resume else 0
     finished = False
-    for epoch in range(start_epoch, epochs + 1):
+    for epoch in range(start_epoch, stop_epoch + 1):
         model.train()
         # Fine-tuning stage 1 freezes the encoder (no gradients, so AdamW leaves it untouched).
         encoder_trainable = epoch > head_epochs
@@ -307,14 +345,17 @@ def main() -> None:
             loss_sum += loss.item() * len(y)
             correct += (logits.argmax(1) == y).sum().item()
             seen += len(y)
-        val = evaluate_loader(model, val_dl, device, criterion)
+        if val_dl is not None:
+            val = evaluate_loader(model, val_dl, device, criterion)
+        else:  # no validation set: the final epoch is the model
+            val = {"loss": float("nan"), "top1": float(epoch == stop_epoch), "top5": float("nan")}
         if epoch == start_epoch:
             sec = time.time() - t0
             print(f"first epoch took {sec:.0f} s -> at most {sec * (epochs - start_epoch + 1) / 3600:.1f} h "
-                  f"for the remaining {epochs - start_epoch + 1} epochs "
+                  f"for the remaining {stop_epoch - start_epoch + 1} epochs "
                   f"(early stopping after {patience} epochs without improvement usually ends sooner)", flush=True)
-        writer.add_scalars("loss", {"train": loss_sum / seen, "val": val["loss"]}, epoch)
-        writer.add_scalars("top1", {"train": correct / seen, "val": val["top1"]}, epoch)
+        writer.add_scalars("loss", {"train": loss_sum / seen, **({"val": val["loss"]} if val_dl else {})}, epoch)
+        writer.add_scalars("top1", {"train": correct / seen, **({"val": val["top1"]} if val_dl else {})}, epoch)
         lr_encoder, lr_head = scheduler.get_last_lr()
         writer.add_scalars("lr", {"encoder": lr_encoder, "head": lr_head}, epoch)
 
@@ -325,13 +366,14 @@ def main() -> None:
                         "labels": labels, "dataset": args.dataset,
                         "subset": args.subset if args.dataset == "include" else None, "fold": args.fold, "excluded_signs": exclude or [],
                         "preprocessing": data_cfg["preprocessing"], "train_cfg": train_cfg, "epoch": epoch,
-                        "shots": args.shots, "init_from": args.init_from},
+                        "shots": args.shots, "init_from": args.init_from, "no_sign": args.no_sign,
+                        "all_data": args.all_data},
                        ckpt_dir / "best.pt")
         if epoch == 1 or epoch % 10 == 0 or improved:
-            print(f"epoch {epoch:3d} | train loss {loss_sum / seen:.3f} acc {correct / seen:.3f} | "
-                  f"val loss {val['loss']:.3f} top1 {val['top1']:.3f} top5 {val['top5']:.3f}"
-                  f"{'  *best' if improved else ''}")
-        finished = epoch - best["epoch"] >= patience or epoch == epochs
+            val_text = (f" | val loss {val['loss']:.3f} top1 {val['top1']:.3f} top5 {val['top5']:.3f}"
+                        f"{'  *best' if improved else ''}") if val_dl is not None else ""
+            print(f"epoch {epoch:3d} | train loss {loss_sum / seen:.3f} acc {correct / seen:.3f}{val_text}")
+        finished = epoch - best["epoch"] >= patience or epoch == stop_epoch
         # Full training state, written atomically (tmp file + rename) so a kill mid-write
         # cannot leave a corrupt last.pt.
         torch.save({"model": args.model, "state_dict": model.state_dict(), "optimizer": optimizer.state_dict(),
@@ -356,14 +398,16 @@ def main() -> None:
     summary = {
         "run": args.run_name, "model": args.model, "dataset": args.dataset,
         "subset": args.subset if args.dataset == "include" else None, "fold": args.fold, "num_classes": len(labels),
-        "excluded_signs": exclude or [], "train_clips": len(train_ds), "val_clips": len(val_ds),
+        "excluded_signs": exclude or [], "train_clips": len(train_ds), "val_clips": len(val_ds) if val_ds else 0,
         "parameters": n_params, "epochs_run": epoch, "best_epoch": best["epoch"],
-        "best_val": {k: round(v, 4) for k, v in best.items() if k != "epoch"},
+        "best_val": {k: round(v, 4) for k, v in best.items() if k != "epoch"} if val_dl is not None else None,
         "train_minutes": round(minutes_before + (time.time() - t0) / 60, 2), "seed": train_cfg["seed"],
         "resumed": args.resume,
         "train_config_override": args.train_config,
         "shots": args.shots, "init_from": args.init_from, "max_epochs": epochs, "patience": patience,
-        "head_only_epochs": head_epochs,
+        "head_only_epochs": head_epochs, "no_sign": args.no_sign, "all_data": args.all_data,
+        "fixed_epochs": args.fixed_epochs,
+        "no_sign_train_clips": sum(r.segment != "full" for r in train_ds.records) if args.dataset == "include" else 0,
         "device": str(device), "torch": torch.__version__,
     }
     (exp_dir / "train_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
