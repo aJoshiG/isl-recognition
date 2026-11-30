@@ -24,9 +24,10 @@ runs/
 *.pth
 *.ckpt
 *.onnx
-# The exported browser model (web/model/*.onnx, centroids.bin) stays out of git until the
-# INCLUDE and Google ISLR licences have been checked for publishing derived weights.
-web/model/centroids.bin
+# The exported browser model is the one exception: publishing the trained weights is allowed
+# (INCLUDE: CC BY 4.0; Google ISLR rules section 7, CC BY 4.0) with attribution. The DATA never is:
+# see tests/test_publish_guard.py.
+!web/model/isl_transformer.onnx
 # Transfer experiment: 115 runs x 261-class confusion PNGs (~20 MB) stay local; their JSON is committed
 experiments/transfer_*/confusion_test.png
 
