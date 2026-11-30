@@ -1,0 +1,33 @@
+{
+  "run": "transfer_asl_k3_s1_f0",
+  "model": "transformer",
+  "dataset": "include",
+  "subset": "include",
+  "fold": 0,
+  "num_classes": 261,
+  "excluded_signs": [
+    "nice",
+    "thin"
+  ],
+  "train_clips": 780,
+  "val_clips": 971,
+  "parameters": 1346565,
+  "epochs_run": 428,
+  "best_epoch": 335,
+  "best_val": {
+    "top1": 0.7631,
+    "top5": 0.9289,
+    "loss": 1.8529
+  },
+  "train_minutes": 4.42,
+  "seed": 1,
+  "resumed": false,
+  "train_config_override": "transfer",
+  "shots": 3,
+  "init_from": "transformer_asl_pretrain",
+  "max_epochs": 462,
+  "patience": 93,
+  "head_only_epochs": 46,
+  "device": "cuda",
+  "torch": "2.14.1+cu126"
+}

@@ -125,7 +125,8 @@ def main() -> None:
             wrong = {a: {err["video"] for e, _ in cells[(a, k, s)] for err in e["errors"]} for a in ARMS}
             only_s, only_a = len(wrong["scratch"] - wrong["asl"]), len(wrong["asl"] - wrong["scratch"])
             row["mcnemar"].append({"seed": s, "only_scratch_wrong": only_s, "only_asl_wrong": only_a,
-                                   "p_exact": round(binomtest(only_s, only_s + only_a, 0.5).pvalue, 6)
+                                   # 3 significant digits, not fixed decimals: p is often < 1e-6
+                                   "p_exact": float(f"{binomtest(only_s, only_s + only_a, 0.5).pvalue:.3g}")
                                    if only_s + only_a else 1.0})
         result["rows"].append(row)
 
@@ -156,7 +157,8 @@ def main() -> None:
     (ROOT / "experiments" / "transfer_results.md").write_text(note + "\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
-    fig, ax = plt.subplots(figsize=(7, 4.4))
+    fig, ax = plt.subplots(figsize=(7.5, 4.6))
+    ends = {}
     for a, marker in (("scratch", "s"), ("asl", "o")):
         if not curve[a]:
             continue
@@ -165,14 +167,27 @@ def main() -> None:
         ax.fill_between(xs, ys_pct - sd_pct, ys_pct + sd_pct, color=COLORS[a], alpha=0.15, linewidth=0)
         ax.plot(xs, ys_pct, color=COLORS[a], linewidth=2, marker=marker, markersize=8,
                 markeredgecolor="white", markeredgewidth=2, label=NAMES[a])
-        ax.annotate(f"{NAMES[a]}  {ys_pct[-1]:.1f}%", (xs[-1], ys_pct[-1]), xytext=(8, 0),
-                    textcoords="offset points", va="center", fontsize=9, color="#333333")
+        ends[a] = (xs, ys_pct)
+    if len(ends) == 2:
+        # End labels pushed apart vertically (the two lines finish only ~2 points apart), and the
+        # paired gain written above each pair of points.
+        for a, dy in (("asl", 9), ("scratch", -9)):
+            xs, ys_pct = ends[a]
+            ax.annotate(f"{NAMES[a]} {ys_pct[-1]:.1f}%", (xs[-1], ys_pct[-1]), xytext=(12, dy),
+                        textcoords="offset points", va="center", fontsize=9, color="#333333")
+        pts = list(zip(ends["asl"][0], ends["scratch"][1], ends["asl"][1]))
+        for i, (x, y_s, y_a) in enumerate(pts):
+            last = i == len(pts) - 1  # the last gain sits left of the point, clear of the end labels
+            ax.annotate(f"{y_a - y_s:+.1f}", (x, y_a), xytext=(-6 if last else 0, 11), textcoords="offset points",
+                        ha="right" if last else "center", fontsize=9, color="#555555")
     ticks = [x for x, *_ in curve["scratch"]]
     ax.set_xticks(ticks, [("all\n" if k == "all" else "") + f"{x:.1f}" for x, _, _, k in curve["scratch"]])
-    ax.set_xlabel("training clips per sign")
+    n_seeds = max(len(r["seeds"]) for r in result["rows"])
+    ax.set_xlabel(f"training clips per sign   (numbers above points: gain in points; bands: ±1 std over {n_seeds} seeds)",
+                  fontsize=9)
     ax.set_ylabel("top-1 on unseen signers (%)")
     ax.set_ylim(0, 100)
-    ax.set_xlim(0.5, max(ticks) + 3.2)
+    ax.set_xlim(0.5, max(ticks) + 3.6)
     ax.grid(axis="y", color="#e6e6e6", linewidth=0.8)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)

@@ -1,6 +1,6 @@
 # Real-time Indian Sign Language Recognition in the Browser
 
-> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, both models on full INCLUDE (262 usable signs) with the official split and with signer-independent cross-validation, idle-frame trimming, and ASL pretraining on Google ISLR. Next: the transfer experiment (Phase 5, step 4). Every number below comes from a run saved in `experiments/`.
+> **Status: work in progress.** Done: setup, data pipeline, preprocessing and augmentation, GRU baseline, Transformer, signer-independent evaluation of both on INCLUDE-50, both models on full INCLUDE (262 usable signs) with the official split and with signer-independent cross-validation, idle-frame trimming, ASL pretraining on Google ISLR, and the [transfer experiment](#transfer-experiment-does-asl-pretraining-help-isl-when-data-is-scarce). ASL pretraining lifts unseen-signer accuracy from 32.4% to 52.0% with 1 clip per sign, and from 76.8% to 78.8% with all the data. Next: ONNX export and the browser demo (Phase 6). Every number below comes from a run saved in `experiments/`.
 
 A web app that recognises isolated **Indian Sign Language (ISL)** word signs live from a webcam, running entirely in the browser. The model reads **MediaPipe Holistic body and hand landmarks**, not raw pixels, so it stays small, fast and trainable on a single laptop GPU.
 
@@ -24,7 +24,7 @@ Beyond the core recognise-from-webcam pipeline:
    - **Later, on full INCLUDE (263 signs):** repeat with about 30–50 held-out signs, for both a from-scratch and an ASL-pretrained encoder.
 2. **Open-set handling:** a "no sign / transition" class, plus rejection of low-confidence inputs and inputs far from every prototype. The rejection-threshold trade-off is reported.
 3. **Robustness report:** accuracy under mirroring (left-handed signers), hand-landmark dropout (occlusion) and reduced frame rate, plus a small self-recorded webcam test set to measure the gap between lab and real-world conditions.
-4. **Transfer analysis:** ASL-pretraining gains broken down by one-handed vs. two-handed signs and by INCLUDE category.
+4. **Transfer analysis:** ASL-pretraining gains broken down by one-handed vs. two-handed signs and by INCLUDE category (done, see [the transfer experiment](#transfer-experiment-does-asl-pretraining-help-isl-when-data-is-scarce)).
 
 ## Results so far
 
@@ -147,6 +147,39 @@ Source: [`experiments/transformer_asl_pretrain/train_summary.json`](experiments/
 - The two participants differ by 20 points, the same kind of per-signer spread seen on INCLUDE.
 - An earlier run was stopped by the operating system at epoch 34 (out of memory). It was not used. The rerun stores prepared clips as float16 (half the RAM) and can resume from the last epoch.
 
+### Transfer experiment: does ASL pretraining help ISL when data is scarce?
+
+![Top-1 on unseen signers vs. training clips per sign, from scratch vs. ASL-pretrained](assets/transfer_curve.png)
+
+**Protocol** (fixed before any run; [`experiments/transfer.py`](experiments/transfer.py), [`configs/transfer.yaml`](configs/transfer.yaml)):
+- **Data:** full INCLUDE, the same signer-grouped 5 folds and trimming as above. Every test signer is unseen. The 5 folds are pooled, so each of the 4,276 clips is tested exactly once per run.
+- **Training data per sign:** 1, 3 or 5 clips, or all of them (9.9 on average). The clips are drawn at random from the training folds. The draws are nested (the 1-clip set is inside the 3-clip set), and they depend only on the seed, so both arms train on exactly the same clips. "10 per sign" was left out: a fold's median sign has only 7–11 training clips, so it would be almost the same as "all".
+- **Two arms, identical except for the initial weights:**
+  - *From scratch:* random initial weights.
+  - *ASL-pretrained:* the encoder from the ASL run above, plus a new 261-class head. Training has two stages. For the first 10% of epochs only the head trains and the encoder is frozen; then all layers train, with the encoder at 0.3× the learning rate (often called LP-FT). Training everything at once would push large gradients from the random head into the pretrained encoder.
+- **Same budget for both arms:** with 1 clip per sign an epoch is only 5 batches, so small training sets get their epochs, warmup and early-stopping patience stretched to at least 6,000 updates.
+- **Seeds 42, 1 and 2** for every cell: 120 runs, 3 seeds × 4 data sizes × 5 folds × 2 arms. The seed changes the clips drawn, the initial weights, the augmentation and the batch order. The *scratch / all / seed 42* cell reuses the earlier trimming runs (`transformer_include_trim_si_f*`). Their saved settings match the new runs on every fold: preprocessing, model, labels, folds, epochs, patience and optimiser. Later code changes leave the arithmetic unchanged.
+
+| Training clips per sign | From scratch | ASL-pretrained | Gain (points) | Gain, per seed | Exact McNemar p, per seed |
+|---|---|---|---|---|---|
+| 1 | 32.4% ± 1.3 | **52.0%** ± 1.0 | **+19.6** | +18.0, +21.7, +19.0 | < 10⁻⁹⁸ |
+| 3 | 63.1% ± 0.8 | **71.2%** ± 1.0 | **+8.2** | +8.4, +8.2, +7.9 | < 10⁻²⁴ |
+| 5 | 70.3% ± 1.1 | **75.6%** ± 0.4 | **+5.3** | +5.7, +4.4, +5.8 | < 10⁻⁹ |
+| all (9.9) | 76.8% ± 1.1 | **78.8%** ± 0.8 | **+2.0** | +1.6, +2.2, +2.3 | 0.010, 0.0007, 0.0004 |
+
+Top-1 on unseen signers, mean ± std over 3 seeds. Seeds are listed in the order 42, 1, 2. Top-5 rises from 57.9% to 74.9% (1 clip), 85.0% to 89.6% (3), 89.2% to 91.7% (5) and 91.9% to 93.6% (all). Source: [`experiments/transfer_results.json`](experiments/transfer_results.json) and [`.md`](experiments/transfer_results.md) ([`experiments/transfer_report.py`](experiments/transfer_report.py)); per-run outputs in `experiments/transfer_<arm>_k<k>_s<seed>_f<fold>/`.
+
+- **Pretraining helps at every data size, and helps most when data is scarcest.** With 1 clip per sign, accuracy goes from 32% to 52%. The gain shrinks to +8.2, +5.3 and +2.0 points as data grows, which is the usual pattern for transfer learning: the more target data there is, the less a prior matters.
+- **The gains are not seed noise.** Every seed improves at every data size. The exact McNemar test compares the two arms on the same 4,276 clips and counts only the clips exactly one arm gets wrong. With all the data, the scratch model alone is wrong on 386–412 clips and the pretrained model alone on 309–319 (p ≤ 0.010 in every seed). At 1 clip the split is about 1,100–1,200 vs. 285–317.
+- **Pretraining saves data.** The pretrained model with 3 clips per sign (71.2%) beats the scratch model with 5 clips (70.3%). With 5 clips (75.6%) it comes within 1.2 points of the scratch model trained on all ~10.
+- **One- vs. two-handed signs** (derived labels; 107 one-handed signs with 1,774 test clips, 153 two-handed with 2,502): with 1 clip, two-handed signs gain **+23.7** points against **+13.8** for one-handed signs, and the gap holds in all 3 seeds (two-handed +22.8 to +24.8, one-handed +10.4 to +17.4). From 3 clips on, the gains are about equal (all data: one-handed +2.3, two-handed +1.8). The reason is not established. It is not the obvious one: in the ASL phone videos the non-dominant hand is often out of frame, which, if anything, would predict a larger gain for one-handed signs.
+- **By category:** with 1 clip, all 15 categories gain, from +5.1 (Seasons, 6 signs) to +28.5 points (Means of Transportation). With all the data, 10 categories gain and 5 lose. The largest gains are Seasons +6.7, Home +5.5, People +4.2 and Pronouns +4.2. Three categories lose in every seed: Clothes −3.5, Days and Time −3.4, Means of Transportation −2.7. That is only 3–18 test clips per seed, the 3 seeds share the same training and test clips, and 15 categories were compared without correcting for multiple comparisons. Treat these as leads to check, not findings. Full table: `breakdown` in [`transfer_results.json`](experiments/transfer_results.json).
+- **The earlier 77.8% was a lucky seed.** Over 3 seeds, the from-scratch Transformer on all data scores 76.8% ± 1.1 (75.7%, 76.9% and 77.8% for seeds 1, 2 and 42), so seed 42 was the best of three. Single-seed results earlier in this README (including the +2.8 points from trimming, which was higher in all 5 folds and had p = 5×10⁻⁷) carry about ±1 point of seed noise.
+- **Caveats:**
+  - Early stopping uses the full validation fold (about 970 clips) in both arms. That is generous in a low-data setting, where a real user with 1 clip per sign would have no large labelled validation set. It is the same for both arms, so the comparison stays fair, but absolute low-data accuracies are optimistic.
+  - The fine-tuning settings (10% head-only, 0.3× encoder LR) were not tuned, so the gains may be underestimates.
+  - The gains already include the MediaPipe version mismatch between the ASL data (0.9.0.1) and INCLUDE (0.10.21).
+
 ## Setup
 
 Requires Python 3.10 or 3.11. Tested on Windows 11 with an RTX 4060 Laptop GPU (8 GB) and CUDA 12.6 PyTorch.
@@ -199,6 +232,12 @@ python scripts/cluster_signers.py seed --subset include --from include50   # inh
 python scripts/cluster_signers.py apply --subset include            # after reviewing the uncertain outfits
 python scripts/make_signer_folds.py --subset include
 python experiments/signer_cv.py --subset include --models gru transformer  # ~1.5 h of training on an RTX 4060 Laptop
+python experiments/signer_cv.py --subset include --models transformer --trim-idle
+# ASL pretraining, then the transfer experiment (resumable; rerun the same command after a stop)
+python -m src.train --dataset google_asl --model transformer --train-config pretrain --run-name transformer_asl_pretrain
+python experiments/transfer.py --dry-run                 # lists the 115 runs (~10 h at most on an RTX 4060 Laptop)
+python experiments/transfer.py
+python experiments/transfer_report.py                   # table, plot, McNemar tests, breakdowns
 ```
 
 `fetch-videos` reads single videos out of the remote zips with HTTP range requests, checks each one's CRC, retries, and resumes. INCLUDE-50 videos are spread over 35 of the 44 category zips, so fetching whole zips would download 3.5× more data.
@@ -245,6 +284,8 @@ The ASL files are landmarks only, so the facts below were measured from the land
 
 - **MediaPipe version of the ASL data.** The ASL pretraining data was extracted with MediaPipe Holistic **0.9.0.1**, as stated on the [Kaggle competition data page](https://www.kaggle.com/competitions/asl-signs/data). Our INCLUDE extraction and the browser demo use **0.10.21**. The raw ASL videos are not available to re-extract with 0.10.21, so pretraining and fine-tuning data may differ slightly in landmark behaviour (for example detection rates or jitter), even though the landmark layout is identical (checked on real files). The transfer experiment measures pretraining's net benefit with this mismatch included.
 - **ASL frame rate is assumed** (30 fps), not measured; see [Matching the ASL data to INCLUDE](#matching-the-asl-data-to-include).
+- **Low-data results use a full-size validation set** for early stopping (about 970 clips), which a real user with a few clips per sign would not have. The scratch vs. pretrained comparison is fair, but absolute few-clip accuracies are optimistic.
+- **Most results before the transfer experiment are single-seed.** Seed-to-seed spread is about ±1 point (transfer experiment, 3 seeds).
 - Isolated signs only, limited vocabulary and signers, sensitivity to camera angle and lighting. Not a substitute for interpreters.
 
 ## Related work

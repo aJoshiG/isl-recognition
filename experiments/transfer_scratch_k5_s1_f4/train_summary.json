@@ -1,0 +1,33 @@
+{
+  "run": "transfer_scratch_k5_s1_f4",
+  "model": "transformer",
+  "dataset": "include",
+  "subset": "include",
+  "fold": 4,
+  "num_classes": 261,
+  "excluded_signs": [
+    "nice",
+    "thin"
+  ],
+  "train_clips": 1269,
+  "val_clips": 836,
+  "parameters": 1346565,
+  "epochs_run": 298,
+  "best_epoch": 238,
+  "best_val": {
+    "top1": 0.7368,
+    "top5": 0.9067,
+    "loss": 1.9575
+  },
+  "train_minutes": 4.71,
+  "seed": 1,
+  "resumed": false,
+  "train_config_override": "transfer",
+  "shots": 5,
+  "init_from": null,
+  "max_epochs": 300,
+  "patience": 60,
+  "head_only_epochs": 0,
+  "device": "cuda",
+  "torch": "2.14.1+cu126"
+}

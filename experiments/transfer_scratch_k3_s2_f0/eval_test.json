@@ -1,0 +1,2570 @@
+{
+  "run": "transfer_scratch_k3_s2_f0",
+  "split": "test",
+  "subset": "include",
+  "fold": 0,
+  "checkpoint_epoch": 397,
+  "clips": 836,
+  "classes_present": 228,
+  "classes_total": 261,
+  "top1": 0.6184,
+  "top1_95ci": [
+    0.585,
+    0.6507
+  ],
+  "top5": 0.8421,
+  "mean_per_class_top1": 0.61,
+  "by_session": {
+    "MOV": {
+      "n": 836,
+      "top1": 0.6184
+    }
+  },
+  "by_handedness": {
+    "one": {
+      "n": 331,
+      "top1": 0.5076
+    },
+    "two": {
+      "n": 505,
+      "top1": 0.6911
+    }
+  },
+  "by_signer": {
+    "S11": {
+      "n": 388,
+      "top1": 0.6443
+    },
+    "S12": {
+      "n": 77,
+      "top1": 0.6494
+    },
+    "S2": {
+      "n": 51,
+      "top1": 0.7451
+    },
+    "S25": {
+      "n": 75,
+      "top1": 0.56
+    },
+    "S4": {
+      "n": 192,
+      "top1": 0.5052
+    },
+    "S8": {
+      "n": 53,
+      "top1": 0.7547
+    }
+  },
+  "per_class": {
+    "actor": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "adult": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "afternoon": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "alright": {
+      "n": 6,
+      "top1": 0.0
+    },
+    "animal": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "artist": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "attack": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "author": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "baby": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "bad": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "bag": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "ball": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "bank": {
+      "n": 9,
+      "top1": 1.0
+    },
+    "bathroom": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "bed": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "bedroom": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "bicycle": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "biglarge": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "bill": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "bird": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "black": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "blue": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "boat": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "book": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "box": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "boy": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "brother": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "brown": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "bus": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "camera": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "car": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "card": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "cat": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "cellphone": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "chair": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "child": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "city": {
+      "n": 8,
+      "top1": 0.75
+    },
+    "clock": {
+      "n": 2,
+      "top1": 0.0
+    },
+    "clothing": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "cold": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "colour": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "computer": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "cool": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "court": {
+      "n": 9,
+      "top1": 0.5556
+    },
+    "cow": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "crowd": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "daughter": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "death": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "doctor": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "dog": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "door": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "dream": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "dress": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "dry": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "election": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "energy": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "evening": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "exercise": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "exmonsoon": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "fall": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "family": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "fan": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "fast": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "father": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "fish": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "friday": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "friend": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "gift": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "girl": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "god": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "good": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "goodafternoon": {
+      "n": 6,
+      "top1": 0.8333
+    },
+    "goodevening": {
+      "n": 6,
+      "top1": 0.5
+    },
+    "goodmorning": {
+      "n": 6,
+      "top1": 0.5
+    },
+    "goodnight": {
+      "n": 6,
+      "top1": 0.5
+    },
+    "grandfather": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "grandmother": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "green": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "grey": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "ground": {
+      "n": 8,
+      "top1": 1.0
+    },
+    "gun": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "happy": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "hat": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "he": {
+      "n": 6,
+      "top1": 0.8333
+    },
+    "healthy": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "hello": {
+      "n": 6,
+      "top1": 0.8333
+    },
+    "horse": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "hospital": {
+      "n": 8,
+      "top1": 1.0
+    },
+    "hot": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "hour": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "house": {
+      "n": 8,
+      "top1": 0.375
+    },
+    "howareyou": {
+      "n": 6,
+      "top1": 1.0
+    },
+    "husband": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "i": {
+      "n": 6,
+      "top1": 0.6667
+    },
+    "india": {
+      "n": 8,
+      "top1": 0.75
+    },
+    "it": {
+      "n": 6,
+      "top1": 0.6667
+    },
+    "job": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "key": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "king": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "kitchen": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "lamp": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "laptop": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "lawyer": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "letter": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "library": {
+      "n": 8,
+      "top1": 1.0
+    },
+    "location": {
+      "n": 9,
+      "top1": 0.1111
+    },
+    "lock": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "long": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "loud": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "man": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "manager": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "market": {
+      "n": 9,
+      "top1": 1.0
+    },
+    "marriage": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "medicine": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "minute": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "monday": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "money": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "month": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "morning": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "mother": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "mouse": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "narrow": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "neighbour": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "new": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "newspaper": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "night": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "office": {
+      "n": 8,
+      "top1": 0.5
+    },
+    "old": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "orange": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "page": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "paint": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "pant": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "paper": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "parent": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "park": {
+      "n": 8,
+      "top1": 0.5
+    },
+    "patient": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "peace": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "pen": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "pencil": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "photograph": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "pink": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "plane": {
+      "n": 4,
+      "top1": 0.0
+    },
+    "player": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "pleased": {
+      "n": 6,
+      "top1": 0.1667
+    },
+    "pocket": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "police": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "president": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "price": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "priest": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "queen": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "quiet": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "raceethnicity": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "radio": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "red": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "religion": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "reporter": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "restaurant": {
+      "n": 8,
+      "top1": 0.75
+    },
+    "ring": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "saturday": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "school": {
+      "n": 8,
+      "top1": 0.75
+    },
+    "science": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "screen": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "season": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "second": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "secretary": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "she": {
+      "n": 6,
+      "top1": 0.5
+    },
+    "shirt": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "shoes": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "short": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "sick": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "sign": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "sister": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "skirt": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "slow": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "smalllittle": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "soap": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "soldier": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "son": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "sport": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "spring": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "storeorshop": {
+      "n": 8,
+      "top1": 0.625
+    },
+    "streetorroad": {
+      "n": 8,
+      "top1": 0.625
+    },
+    "student": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "suit": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "summer": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "sunday": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "table": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "tall": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "teacher": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "team": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "technology": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "telephone": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "television": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "temple": {
+      "n": 8,
+      "top1": 0.875
+    },
+    "thankyou": {
+      "n": 6,
+      "top1": 0.1667
+    },
+    "they": {
+      "n": 6,
+      "top1": 0.1667
+    },
+    "thursday": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "time": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "today": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "tomorrow": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "tool": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "train": {
+      "n": 4,
+      "top1": 0.0
+    },
+    "trainstation": {
+      "n": 9,
+      "top1": 0.4444
+    },
+    "trainticket": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "transportation": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "truck": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "tshirt": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "tuesday": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "university": {
+      "n": 8,
+      "top1": 0.625
+    },
+    "waiter": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "war": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "warm": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "we": {
+      "n": 6,
+      "top1": 0.8333
+    },
+    "wednesday": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "week": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "wet": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "white": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "wide": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "wife": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "window": {
+      "n": 3,
+      "top1": 1.0
+    },
+    "winter": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "woman": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "year": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "yellow": {
+      "n": 3,
+      "top1": 0.0
+    },
+    "yesterday": {
+      "n": 3,
+      "top1": 0.3333
+    },
+    "you": {
+      "n": 6,
+      "top1": 1.0
+    },
+    "young": {
+      "n": 3,
+      "top1": 0.6667
+    },
+    "youplural": {
+      "n": 6,
+      "top1": 1.0
+    }
+  },
+  "errors": [
+    {
+      "video": "Adjectives/1. loud/MVI_9290.MOV",
+      "label": "loud",
+      "pred": "crowd"
+    },
+    {
+      "video": "Adjectives/3. happy/MVI_9295.MOV",
+      "label": "happy",
+      "pred": "loose"
+    },
+    {
+      "video": "Adjectives/3. happy/MVI_9296.MOV",
+      "label": "happy",
+      "pred": "light"
+    },
+    {
+      "video": "Adjectives/3. happy/MVI_9297.MOV",
+      "label": "happy",
+      "pred": "lawyer"
+    },
+    {
+      "video": "Adjectives/78. long/MVI_9217.MOV",
+      "label": "long",
+      "pred": "kitchen"
+    },
+    {
+      "video": "Adjectives/78. long/MVI_9218.MOV",
+      "label": "long",
+      "pred": "boat"
+    },
+    {
+      "video": "Adjectives/78. long/MVI_9219.MOV",
+      "label": "long",
+      "pred": "boat"
+    },
+    {
+      "video": "Adjectives/80. tall/MVI_9225.MOV",
+      "label": "tall",
+      "pred": "lamp"
+    },
+    {
+      "video": "Adjectives/81. wide/MVI_9227.MOV",
+      "label": "wide",
+      "pred": "biglarge"
+    },
+    {
+      "video": "Adjectives/81. wide/MVI_9228.MOV",
+      "label": "wide",
+      "pred": "biglarge"
+    },
+    {
+      "video": "Adjectives/81. wide/MVI_9229.MOV",
+      "label": "wide",
+      "pred": "biglarge"
+    },
+    {
+      "video": "Adjectives/82. narrow/MVI_9230.MOV",
+      "label": "narrow",
+      "pred": "streetorroad"
+    },
+    {
+      "video": "Adjectives/82. narrow/MVI_9231.MOV",
+      "label": "narrow",
+      "pred": "price"
+    },
+    {
+      "video": "Adjectives/82. narrow/MVI_9232.MOV",
+      "label": "narrow",
+      "pred": "wide"
+    },
+    {
+      "video": "Adjectives/85. slow/MVI_9240.MOV",
+      "label": "slow",
+      "pred": "gift"
+    },
+    {
+      "video": "Adjectives/85. slow/MVI_9242.MOV",
+      "label": "slow",
+      "pred": "soap"
+    },
+    {
+      "video": "Adjectives/86. fast/MVI_9244.MOV",
+      "label": "fast",
+      "pred": "you"
+    },
+    {
+      "video": "Adjectives/86. fast/MVI_9245.MOV",
+      "label": "fast",
+      "pred": "yesterday"
+    },
+    {
+      "video": "Adjectives/87. hot/MVI_9248.MOV",
+      "label": "hot",
+      "pred": "book"
+    },
+    {
+      "video": "Adjectives/88. cold/MVI_9250.MOV",
+      "label": "cold",
+      "pred": "chair"
+    },
+    {
+      "video": "Adjectives/89. warm/MVI_9253.MOV",
+      "label": "warm",
+      "pred": "afternoon"
+    },
+    {
+      "video": "Adjectives/89. warm/MVI_9254.MOV",
+      "label": "warm",
+      "pred": "afternoon"
+    },
+    {
+      "video": "Adjectives/89. warm/MVI_9255.MOV",
+      "label": "warm",
+      "pred": "afternoon"
+    },
+    {
+      "video": "Adjectives/91. new/MVI_9260.MOV",
+      "label": "new",
+      "pred": "low"
+    },
+    {
+      "video": "Adjectives/93. young/MVI_9265.MOV",
+      "label": "young",
+      "pred": "colour"
+    },
+    {
+      "video": "Adjectives/94. good/MVI_9268.MOV",
+      "label": "good",
+      "pred": "blue"
+    },
+    {
+      "video": "Adjectives/94. good/MVI_9270.MOV",
+      "label": "good",
+      "pred": "goodevening"
+    },
+    {
+      "video": "Adjectives/95. bad/MVI_9271.MOV",
+      "label": "bad",
+      "pred": "good"
+    },
+    {
+      "video": "Adjectives/95. bad/MVI_9272.MOV",
+      "label": "bad",
+      "pred": "good"
+    },
+    {
+      "video": "Adjectives/95. bad/MVI_9273.MOV",
+      "label": "bad",
+      "pred": "goodevening"
+    },
+    {
+      "video": "Adjectives/97. dry/MVI_9277.MOV",
+      "label": "dry",
+      "pred": "paper"
+    },
+    {
+      "video": "Adjectives/97. dry/MVI_9278.MOV",
+      "label": "dry",
+      "pred": "medicine"
+    },
+    {
+      "video": "Adjectives/97. dry/MVI_9279.MOV",
+      "label": "dry",
+      "pred": "paper"
+    },
+    {
+      "video": "Animals/6. Mouse/MVI_3076.MOV",
+      "label": "mouse",
+      "pred": "tall"
+    },
+    {
+      "video": "Animals/6. Mouse/MVI_3077.MOV",
+      "label": "mouse",
+      "pred": "quiet"
+    },
+    {
+      "video": "Animals/6. Mouse/MVI_3078.MOV",
+      "label": "mouse",
+      "pred": "pocket"
+    },
+    {
+      "video": "Animals/7. Horse/MVI_3081.MOV",
+      "label": "horse",
+      "pred": "soldier"
+    },
+    {
+      "video": "Clothes/37. Hat/MVI_5007.MOV",
+      "label": "hat",
+      "pred": "old"
+    },
+    {
+      "video": "Clothes/38. Dress/MVI_5009.MOV",
+      "label": "dress",
+      "pred": "shirt"
+    },
+    {
+      "video": "Clothes/38. Dress/MVI_5010.MOV",
+      "label": "dress",
+      "pred": "ring"
+    },
+    {
+      "video": "Clothes/38. Dress/MVI_5011.MOV",
+      "label": "dress",
+      "pred": "war"
+    },
+    {
+      "video": "Clothes/41. Shirt/MVI_5018.MOV",
+      "label": "shirt",
+      "pred": "secretary"
+    },
+    {
+      "video": "Clothes/46. Clothing/MVI_5034.MOV",
+      "label": "clothing",
+      "pred": "dress"
+    },
+    {
+      "video": "Colours/47. Red/MVI_5037.MOV",
+      "label": "red",
+      "pred": "pink"
+    },
+    {
+      "video": "Colours/47. Red/MVI_5038.MOV",
+      "label": "red",
+      "pred": "pink"
+    },
+    {
+      "video": "Colours/47. Red/MVI_5039.MOV",
+      "label": "red",
+      "pred": "pink"
+    },
+    {
+      "video": "Colours/48. Green/MVI_5040.MOV",
+      "label": "green",
+      "pred": "ball"
+    },
+    {
+      "video": "Colours/48. Green/MVI_5041.MOV",
+      "label": "green",
+      "pred": "truck"
+    },
+    {
+      "video": "Colours/48. Green/MVI_5042.MOV",
+      "label": "green",
+      "pred": "good"
+    },
+    {
+      "video": "Colours/49. Blue/MVI_5043.MOV",
+      "label": "blue",
+      "pred": "good"
+    },
+    {
+      "video": "Colours/49. Blue/MVI_5044.MOV",
+      "label": "blue",
+      "pred": "good"
+    },
+    {
+      "video": "Colours/49. Blue/MVI_5045.MOV",
+      "label": "blue",
+      "pred": "good"
+    },
+    {
+      "video": "Colours/50. Yellow/MVI_5046.MOV",
+      "label": "yellow",
+      "pred": "thursday"
+    },
+    {
+      "video": "Colours/50. Yellow/MVI_5047.MOV",
+      "label": "yellow",
+      "pred": "pen"
+    },
+    {
+      "video": "Colours/50. Yellow/MVI_5048.MOV",
+      "label": "yellow",
+      "pred": "pen"
+    },
+    {
+      "video": "Colours/51. Brown/MVI_5049.MOV",
+      "label": "brown",
+      "pred": "soap"
+    },
+    {
+      "video": "Colours/51. Brown/MVI_5050.MOV",
+      "label": "brown",
+      "pred": "family"
+    },
+    {
+      "video": "Colours/51. Brown/MVI_5051.MOV",
+      "label": "brown",
+      "pred": "family"
+    },
+    {
+      "video": "Colours/52. Pink/MVI_5053.MOV",
+      "label": "pink",
+      "pred": "red"
+    },
+    {
+      "video": "Colours/52. Pink/MVI_5054.MOV",
+      "label": "pink",
+      "pred": "red"
+    },
+    {
+      "video": "Colours/53. Orange/MVI_5055.MOV",
+      "label": "orange",
+      "pred": "blue"
+    },
+    {
+      "video": "Colours/53. Orange/MVI_5056.MOV",
+      "label": "orange",
+      "pred": "blue"
+    },
+    {
+      "video": "Colours/54. Black/MVI_5058.MOV",
+      "label": "black",
+      "pred": "i"
+    },
+    {
+      "video": "Colours/54. Black/MVI_5059.MOV",
+      "label": "black",
+      "pred": "saturday"
+    },
+    {
+      "video": "Colours/54. Black/MVI_5060.MOV",
+      "label": "black",
+      "pred": "saturday"
+    },
+    {
+      "video": "Colours/55. White/MVI_5063.MOV",
+      "label": "white",
+      "pred": "pencil"
+    },
+    {
+      "video": "Days_and_Time/67. Monday/MVI_5011.MOV",
+      "label": "monday",
+      "pred": "lock"
+    },
+    {
+      "video": "Days_and_Time/71. Friday/MVI_5022.MOV",
+      "label": "friday",
+      "pred": "saturday"
+    },
+    {
+      "video": "Days_and_Time/71. Friday/MVI_5023.MOV",
+      "label": "friday",
+      "pred": "saturday"
+    },
+    {
+      "video": "Days_and_Time/72. Saturday/MVI_5027.MOV",
+      "label": "saturday",
+      "pred": "black"
+    },
+    {
+      "video": "Days_and_Time/72. Saturday/MVI_5028.MOV",
+      "label": "saturday",
+      "pred": "black"
+    },
+    {
+      "video": "Days_and_Time/72. Saturday/MVI_5030.MOV",
+      "label": "saturday",
+      "pred": "black"
+    },
+    {
+      "video": "Days_and_Time/73. Today/MVI_5032.MOV",
+      "label": "today",
+      "pred": "female"
+    },
+    {
+      "video": "Days_and_Time/74. Tomorrow/MVI_5034.MOV",
+      "label": "tomorrow",
+      "pred": "young"
+    },
+    {
+      "video": "Days_and_Time/74. Tomorrow/MVI_5035.MOV",
+      "label": "tomorrow",
+      "pred": "clothing"
+    },
+    {
+      "video": "Days_and_Time/74. Tomorrow/MVI_5036.MOV",
+      "label": "tomorrow",
+      "pred": "young"
+    },
+    {
+      "video": "Days_and_Time/75. Yesterday/MVI_5037.MOV",
+      "label": "yesterday",
+      "pred": "black"
+    },
+    {
+      "video": "Days_and_Time/75. Yesterday/MVI_5040.MOV",
+      "label": "yesterday",
+      "pred": "thursday"
+    },
+    {
+      "video": "Days_and_Time/76. Week/MVI_5041.MOV",
+      "label": "week",
+      "pred": "lock"
+    },
+    {
+      "video": "Days_and_Time/76. Week/MVI_5042.MOV",
+      "label": "week",
+      "pred": "smalllittle"
+    },
+    {
+      "video": "Days_and_Time/76. Week/MVI_5043.MOV",
+      "label": "week",
+      "pred": "smalllittle"
+    },
+    {
+      "video": "Days_and_Time/77. Month/MVI_5044.MOV",
+      "label": "month",
+      "pred": "year"
+    },
+    {
+      "video": "Days_and_Time/78. Year/MVI_5047.MOV",
+      "label": "year",
+      "pred": "sport"
+    },
+    {
+      "video": "Days_and_Time/78. Year/MVI_5049.MOV",
+      "label": "year",
+      "pred": "sport"
+    },
+    {
+      "video": "Days_and_Time/80. Minute/MVI_5053.MOV",
+      "label": "minute",
+      "pred": "i"
+    },
+    {
+      "video": "Days_and_Time/80. Minute/MVI_5054.MOV",
+      "label": "minute",
+      "pred": "i"
+    },
+    {
+      "video": "Days_and_Time/80. Minute/MVI_5055.MOV",
+      "label": "minute",
+      "pred": "fast"
+    },
+    {
+      "video": "Days_and_Time/85. Night/MVI_5074.MOV",
+      "label": "night",
+      "pred": "wet"
+    },
+    {
+      "video": "Days_and_Time/85. Night/MVI_5076.MOV",
+      "label": "night",
+      "pred": "morning"
+    },
+    {
+      "video": "Days_and_Time/86. Time/MVI_5079.MOV",
+      "label": "time",
+      "pred": "hour"
+    },
+    {
+      "video": "Electronics/51. Clock/MVI_4959.MOV",
+      "label": "clock",
+      "pred": "soap"
+    },
+    {
+      "video": "Electronics/51. Clock/MVI_4960.MOV",
+      "label": "clock",
+      "pred": "soap"
+    },
+    {
+      "video": "Electronics/54. Cell phone/MVI_4969.MOV",
+      "label": "cellphone",
+      "pred": "woman"
+    },
+    {
+      "video": "Electronics/56. Laptop/MVI_4973.MOV",
+      "label": "laptop",
+      "pred": "animal"
+    },
+    {
+      "video": "Electronics/56. Laptop/MVI_4974.MOV",
+      "label": "laptop",
+      "pred": "animal"
+    },
+    {
+      "video": "Electronics/56. Laptop/MVI_4975.MOV",
+      "label": "laptop",
+      "pred": "president"
+    },
+    {
+      "video": "Greetings/48. Hello/MVI_0091.MOV",
+      "label": "hello",
+      "pred": "warm"
+    },
+    {
+      "video": "Greetings/50. Alright/MVI_0095.MOV",
+      "label": "alright",
+      "pred": "secretary"
+    },
+    {
+      "video": "Greetings/50. Alright/MVI_0096.MOV",
+      "label": "alright",
+      "pred": "soldier"
+    },
+    {
+      "video": "Greetings/50. Alright/MVI_0097.MOV",
+      "label": "alright",
+      "pred": "soldier"
+    },
+    {
+      "video": "Greetings/50. Alright/MVI_9988.MOV",
+      "label": "alright",
+      "pred": "raceethnicity"
+    },
+    {
+      "video": "Greetings/50. Alright/MVI_9989.MOV",
+      "label": "alright",
+      "pred": "raceethnicity"
+    },
+    {
+      "video": "Greetings/50. Alright/MVI_9990.MOV",
+      "label": "alright",
+      "pred": "raceethnicity"
+    },
+    {
+      "video": "Greetings/51. Good Morning/MVI_0098.MOV",
+      "label": "goodmorning",
+      "pred": "cheap"
+    },
+    {
+      "video": "Greetings/51. Good Morning/MVI_9991.MOV",
+      "label": "goodmorning",
+      "pred": "goodnight"
+    },
+    {
+      "video": "Greetings/51. Good Morning/MVI_9993.MOV",
+      "label": "goodmorning",
+      "pred": "goodnight"
+    },
+    {
+      "video": "Greetings/52. Good afternoon/MVI_0101.MOV",
+      "label": "goodafternoon",
+      "pred": "office"
+    },
+    {
+      "video": "Greetings/53. Good evening/MVI_0105.MOV",
+      "label": "goodevening",
+      "pred": "evening"
+    },
+    {
+      "video": "Greetings/53. Good evening/MVI_0106.MOV",
+      "label": "goodevening",
+      "pred": "good"
+    },
+    {
+      "video": "Greetings/53. Good evening/MVI_0107.MOV",
+      "label": "goodevening",
+      "pred": "evening"
+    },
+    {
+      "video": "Greetings/54. Good night/MVI_0108.MOV",
+      "label": "goodnight",
+      "pred": "beautiful"
+    },
+    {
+      "video": "Greetings/54. Good night/MVI_0109.MOV",
+      "label": "goodnight",
+      "pred": "beautiful"
+    },
+    {
+      "video": "Greetings/54. Good night/MVI_0110.MOV",
+      "label": "goodnight",
+      "pred": "beautiful"
+    },
+    {
+      "video": "Greetings/55. Thank you/MVI_0007.MOV",
+      "label": "thankyou",
+      "pred": "poor"
+    },
+    {
+      "video": "Greetings/55. Thank you/MVI_0008.MOV",
+      "label": "thankyou",
+      "pred": "poor"
+    },
+    {
+      "video": "Greetings/55. Thank you/MVI_0111.MOV",
+      "label": "thankyou",
+      "pred": "poor"
+    },
+    {
+      "video": "Greetings/55. Thank you/MVI_0112.MOV",
+      "label": "thankyou",
+      "pred": "technology"
+    },
+    {
+      "video": "Greetings/55. Thank you/MVI_0113.MOV",
+      "label": "thankyou",
+      "pred": "school"
+    },
+    {
+      "video": "Greetings/56. Pleased/MVI_0009.MOV",
+      "label": "pleased",
+      "pred": "morning"
+    },
+    {
+      "video": "Greetings/56. Pleased/MVI_0010.MOV",
+      "label": "pleased",
+      "pred": "morning"
+    },
+    {
+      "video": "Greetings/56. Pleased/MVI_0011.MOV",
+      "label": "pleased",
+      "pred": "morning"
+    },
+    {
+      "video": "Greetings/56. Pleased/MVI_0115.MOV",
+      "label": "pleased",
+      "pred": "alive"
+    },
+    {
+      "video": "Greetings/56. Pleased/MVI_0116.MOV",
+      "label": "pleased",
+      "pred": "alive"
+    },
+    {
+      "video": "Home/26. Bed/MVI_4875.MOV",
+      "label": "bed",
+      "pred": "goodevening"
+    },
+    {
+      "video": "Home/26. Bed/MVI_4876.MOV",
+      "label": "bed",
+      "pred": "brother"
+    },
+    {
+      "video": "Home/26. Bed/MVI_4877.MOV",
+      "label": "bed",
+      "pred": "brother"
+    },
+    {
+      "video": "Home/27. Dream/MVI_4878.MOV",
+      "label": "dream",
+      "pred": "trainstation"
+    },
+    {
+      "video": "Home/27. Dream/MVI_4879.MOV",
+      "label": "dream",
+      "pred": "trainstation"
+    },
+    {
+      "video": "Home/27. Dream/MVI_4880.MOV",
+      "label": "dream",
+      "pred": "trainstation"
+    },
+    {
+      "video": "Home/30. Bedroom/MVI_4896.MOV",
+      "label": "bedroom",
+      "pred": "bathroom"
+    },
+    {
+      "video": "Home/31. Kitchen/MVI_4898.MOV",
+      "label": "kitchen",
+      "pred": "bathroom"
+    },
+    {
+      "video": "Home/31. Kitchen/MVI_4899.MOV",
+      "label": "kitchen",
+      "pred": "bathroom"
+    },
+    {
+      "video": "Home/32. Bathroom/MVI_4902.MOV",
+      "label": "bathroom",
+      "pred": "pencil"
+    },
+    {
+      "video": "Home/33. Pencil/MVI_4903.MOV",
+      "label": "pencil",
+      "pred": "fast"
+    },
+    {
+      "video": "Home/33. Pencil/MVI_4904.MOV",
+      "label": "pencil",
+      "pred": "famous"
+    },
+    {
+      "video": "Home/33. Pencil/MVI_4905.MOV",
+      "label": "pencil",
+      "pred": "i"
+    },
+    {
+      "video": "Home/34. Pen/MVI_4906.MOV",
+      "label": "pen",
+      "pred": "i"
+    },
+    {
+      "video": "Home/34. Pen/MVI_4907.MOV",
+      "label": "pen",
+      "pred": "yellow"
+    },
+    {
+      "video": "Home/34. Pen/MVI_4908.MOV",
+      "label": "pen",
+      "pred": "ring"
+    },
+    {
+      "video": "Home/35. Photograph/MVI_4909.MOV",
+      "label": "photograph",
+      "pred": "friend"
+    },
+    {
+      "video": "Home/35. Photograph/MVI_4910.MOV",
+      "label": "photograph",
+      "pred": "friend"
+    },
+    {
+      "video": "Home/35. Photograph/MVI_4911.MOV",
+      "label": "photograph",
+      "pred": "soap"
+    },
+    {
+      "video": "Home/36. Soap/MVI_4914.MOV",
+      "label": "soap",
+      "pred": "book"
+    },
+    {
+      "video": "Home/37. Book/MVI_4915.MOV",
+      "label": "book",
+      "pred": "technology"
+    },
+    {
+      "video": "Home/37. Book/MVI_4916.MOV",
+      "label": "book",
+      "pred": "technology"
+    },
+    {
+      "video": "Home/37. Book/MVI_4919.MOV",
+      "label": "book",
+      "pred": "hot"
+    },
+    {
+      "video": "Home/38. Page/MVI_4920.MOV",
+      "label": "page",
+      "pred": "hot"
+    },
+    {
+      "video": "Home/38. Page/MVI_4922.MOV",
+      "label": "page",
+      "pred": "you"
+    },
+    {
+      "video": "Home/39. Key/MVI_4923.MOV",
+      "label": "key",
+      "pred": "young"
+    },
+    {
+      "video": "Home/39. Key/MVI_4924.MOV",
+      "label": "key",
+      "pred": "tall"
+    },
+    {
+      "video": "Home/39. Key/MVI_4925.MOV",
+      "label": "key",
+      "pred": "paint"
+    },
+    {
+      "video": "Home/40. Paint/MVI_4928.MOV",
+      "label": "paint",
+      "pred": "bank"
+    },
+    {
+      "video": "Home/41. Letter/MVI_4929.MOV",
+      "label": "letter",
+      "pred": "president"
+    },
+    {
+      "video": "Home/41. Letter/MVI_4930.MOV",
+      "label": "letter",
+      "pred": "bank"
+    },
+    {
+      "video": "Home/41. Letter/MVI_4931.MOV",
+      "label": "letter",
+      "pred": "paper"
+    },
+    {
+      "video": "Home/42. Paper/MVI_4934.MOV",
+      "label": "paper",
+      "pred": "lock"
+    },
+    {
+      "video": "Home/43. Lock/MVI_4937.MOV",
+      "label": "lock",
+      "pred": "black"
+    },
+    {
+      "video": "Home/44. Telephone/MVI_4938.MOV",
+      "label": "telephone",
+      "pred": "black"
+    },
+    {
+      "video": "Home/44. Telephone/MVI_4940.MOV",
+      "label": "telephone",
+      "pred": "alright"
+    },
+    {
+      "video": "Home/45. Bag/MVI_4941.MOV",
+      "label": "bag",
+      "pred": "lawyer"
+    },
+    {
+      "video": "Home/45. Bag/MVI_4942.MOV",
+      "label": "bag",
+      "pred": "lawyer"
+    },
+    {
+      "video": "Home/45. Bag/MVI_4943.MOV",
+      "label": "bag",
+      "pred": "card"
+    },
+    {
+      "video": "Home/46. Box/MVI_4944.MOV",
+      "label": "box",
+      "pred": "card"
+    },
+    {
+      "video": "Home/46. Box/MVI_4946.MOV",
+      "label": "box",
+      "pred": "friend"
+    },
+    {
+      "video": "Home/47. Gift/MVI_4947.MOV",
+      "label": "gift",
+      "pred": "bank"
+    },
+    {
+      "video": "Home/47. Gift/MVI_4948.MOV",
+      "label": "gift",
+      "pred": "bank"
+    },
+    {
+      "video": "Home/47. Gift/MVI_4949.MOV",
+      "label": "gift",
+      "pred": "card"
+    },
+    {
+      "video": "Home/48. Card/MVI_4952.MOV",
+      "label": "card",
+      "pred": "war"
+    },
+    {
+      "video": "Home/49. Ring/MVI_4953.MOV",
+      "label": "ring",
+      "pred": "war"
+    },
+    {
+      "video": "Home/49. Ring/MVI_4955.MOV",
+      "label": "ring",
+      "pred": "tool"
+    },
+    {
+      "video": "Home/50. Tool/MVI_4958.MOV",
+      "label": "tool",
+      "pred": "soap"
+    },
+    {
+      "video": "Jobs/93. Soldier/MVI_4776.MOV",
+      "label": "soldier",
+      "pred": "friend"
+    },
+    {
+      "video": "Jobs/94. Artist/MVI_4779.MOV",
+      "label": "artist",
+      "pred": "player"
+    },
+    {
+      "video": "Jobs/94. Artist/MVI_4780.MOV",
+      "label": "artist",
+      "pred": "player"
+    },
+    {
+      "video": "Jobs/94. Artist/MVI_4781.MOV",
+      "label": "artist",
+      "pred": "player"
+    },
+    {
+      "video": "Jobs/98. Actor/MVI_4792.MOV",
+      "label": "actor",
+      "pred": "trainticket"
+    },
+    {
+      "video": "Jobs/98. Actor/MVI_4793.MOV",
+      "label": "actor",
+      "pred": "weak"
+    },
+    {
+      "video": "Jobs/99. Job/MVI_4795.MOV",
+      "label": "job",
+      "pred": "black"
+    },
+    {
+      "video": "Jobs/99. Job/MVI_4796.MOV",
+      "label": "job",
+      "pred": "black"
+    },
+    {
+      "video": "Means_of_Transportation/10. Plane/MVI_3234.MOV",
+      "label": "plane",
+      "pred": "sister"
+    },
+    {
+      "video": "Means_of_Transportation/10. Plane/MVI_3235.MOV",
+      "label": "plane",
+      "pred": "sister"
+    },
+    {
+      "video": "Means_of_Transportation/10. Plane/MVI_3236.MOV",
+      "label": "plane",
+      "pred": "sister"
+    },
+    {
+      "video": "Means_of_Transportation/10. Plane/MVI_3237.MOV",
+      "label": "plane",
+      "pred": "pocket"
+    },
+    {
+      "video": "Means_of_Transportation/13. Bicycle/MVI_3244.MOV",
+      "label": "bicycle",
+      "pred": "brown"
+    },
+    {
+      "video": "Means_of_Transportation/9. Train/MVI_3230.MOV",
+      "label": "train",
+      "pred": "morning"
+    },
+    {
+      "video": "Means_of_Transportation/9. Train/MVI_3231.MOV",
+      "label": "train",
+      "pred": "gun"
+    },
+    {
+      "video": "Means_of_Transportation/9. Train/MVI_3232.MOV",
+      "label": "train",
+      "pred": "god"
+    },
+    {
+      "video": "Means_of_Transportation/9. Train/MVI_3233.MOV",
+      "label": "train",
+      "pred": "gun"
+    },
+    {
+      "video": "People/58. Son/MVI_5071.MOV",
+      "label": "son",
+      "pred": "daughter"
+    },
+    {
+      "video": "People/58. Son/MVI_5072.MOV",
+      "label": "son",
+      "pred": "daughter"
+    },
+    {
+      "video": "People/58. Son/MVI_5073.MOV",
+      "label": "son",
+      "pred": "daughter"
+    },
+    {
+      "video": "People/60. Mother/MVI_5077.MOV",
+      "label": "mother",
+      "pred": "grandmother"
+    },
+    {
+      "video": "People/60. Mother/MVI_5079.MOV",
+      "label": "mother",
+      "pred": "grandmother"
+    },
+    {
+      "video": "People/62. Parent/MVI_5084.MOV",
+      "label": "parent",
+      "pred": "grandfather"
+    },
+    {
+      "video": "People/63. Baby/MVI_5086.MOV",
+      "label": "baby",
+      "pred": "gift"
+    },
+    {
+      "video": "People/63. Baby/MVI_5087.MOV",
+      "label": "baby",
+      "pred": "bank"
+    },
+    {
+      "video": "People/63. Baby/MVI_5088.MOV",
+      "label": "baby",
+      "pred": "gift"
+    },
+    {
+      "video": "People/64. Man/MVI_5089.MOV",
+      "label": "man",
+      "pred": "sunday"
+    },
+    {
+      "video": "People/64. Man/MVI_5090.MOV",
+      "label": "man",
+      "pred": "husband"
+    },
+    {
+      "video": "People/64. Man/MVI_5091.MOV",
+      "label": "man",
+      "pred": "male"
+    },
+    {
+      "video": "People/65. Woman/MVI_5092.MOV",
+      "label": "woman",
+      "pred": "you"
+    },
+    {
+      "video": "People/65. Woman/MVI_5093.MOV",
+      "label": "woman",
+      "pred": "you"
+    },
+    {
+      "video": "People/65. Woman/MVI_5094.MOV",
+      "label": "woman",
+      "pred": "quiet"
+    },
+    {
+      "video": "People/67. Sister/MVI_5099.MOV",
+      "label": "sister",
+      "pred": "brother"
+    },
+    {
+      "video": "People/68. Family/MVI_5102.MOV",
+      "label": "family",
+      "pred": "bathroom"
+    },
+    {
+      "video": "People/72. Wife/MVI_5117.MOV",
+      "label": "wife",
+      "pred": "husband"
+    },
+    {
+      "video": "People/72. Wife/MVI_5118.MOV",
+      "label": "wife",
+      "pred": "actor"
+    },
+    {
+      "video": "People/72. Wife/MVI_5119.MOV",
+      "label": "wife",
+      "pred": "husband"
+    },
+    {
+      "video": "People/73. King/MVI_5120.MOV",
+      "label": "king",
+      "pred": "queen"
+    },
+    {
+      "video": "People/73. King/MVI_5122.MOV",
+      "label": "king",
+      "pred": "actor"
+    },
+    {
+      "video": "People/76. Neighbour/MVI_5129.MOV",
+      "label": "neighbour",
+      "pred": "loose"
+    },
+    {
+      "video": "People/76. Neighbour/MVI_5131.MOV",
+      "label": "neighbour",
+      "pred": "radio"
+    },
+    {
+      "video": "People/77. Boy/MVI_5132.MOV",
+      "label": "boy",
+      "pred": "goodevening"
+    },
+    {
+      "video": "People/77. Boy/MVI_5133.MOV",
+      "label": "boy",
+      "pred": "goodevening"
+    },
+    {
+      "video": "People/77. Boy/MVI_5134.MOV",
+      "label": "boy",
+      "pred": "he"
+    },
+    {
+      "video": "People/78. Girl/MVI_5135.MOV",
+      "label": "girl",
+      "pred": "ugly"
+    },
+    {
+      "video": "People/78. Girl/MVI_5136.MOV",
+      "label": "girl",
+      "pred": "ugly"
+    },
+    {
+      "video": "People/78. Girl/MVI_5137.MOV",
+      "label": "girl",
+      "pred": "youplural"
+    },
+    {
+      "video": "People/79. Child/MVI_5138.MOV",
+      "label": "child",
+      "pred": "thick"
+    },
+    {
+      "video": "People/79. Child/MVI_5139.MOV",
+      "label": "child",
+      "pred": "cheap"
+    },
+    {
+      "video": "People/79. Child/MVI_5140.MOV",
+      "label": "child",
+      "pred": "goodnight"
+    },
+    {
+      "video": "People/80. Adult/MVI_5141.MOV",
+      "label": "adult",
+      "pred": "car"
+    },
+    {
+      "video": "People/81. Friend/MVI_5146.MOV",
+      "label": "friend",
+      "pred": "tuesday"
+    },
+    {
+      "video": "People/83. Crowd/MVI_5151.MOV",
+      "label": "crowd",
+      "pred": "short"
+    },
+    {
+      "video": "People/83. Crowd/MVI_5152.MOV",
+      "label": "crowd",
+      "pred": "short"
+    },
+    {
+      "video": "People/83. Crowd/MVI_5153.MOV",
+      "label": "crowd",
+      "pred": "smalllittle"
+    },
+    {
+      "video": "Places/18. City/MVI_3345.MOV",
+      "label": "city",
+      "pred": "computer"
+    },
+    {
+      "video": "Places/18. City/MVI_3512.MOV",
+      "label": "city",
+      "pred": "fish"
+    },
+    {
+      "video": "Places/19. House/MVI_3350.MOV",
+      "label": "house",
+      "pred": "neighbour"
+    },
+    {
+      "video": "Places/19. House/MVI_3513.MOV",
+      "label": "house",
+      "pred": "biglarge"
+    },
+    {
+      "video": "Places/19. House/MVI_3514.MOV",
+      "label": "house",
+      "pred": "biglarge"
+    },
+    {
+      "video": "Places/19. House/MVI_3515.MOV",
+      "label": "house",
+      "pred": "biglarge"
+    },
+    {
+      "video": "Places/19. House/MVI_3516.MOV",
+      "label": "house",
+      "pred": "radio"
+    },
+    {
+      "video": "Places/20. Street or Road/MVI_3517.MOV",
+      "label": "streetorroad",
+      "pred": "pant"
+    },
+    {
+      "video": "Places/20. Street or Road/MVI_3518.MOV",
+      "label": "streetorroad",
+      "pred": "player"
+    },
+    {
+      "video": "Places/20. Street or Road/MVI_3519.MOV",
+      "label": "streetorroad",
+      "pred": "pant"
+    },
+    {
+      "video": "Places/21. Train Station/Extra/MVI_3526.MOV",
+      "label": "trainstation",
+      "pred": "soldier"
+    },
+    {
+      "video": "Places/21. Train Station/MVI_3359.MOV",
+      "label": "trainstation",
+      "pred": "reporter"
+    },
+    {
+      "video": "Places/21. Train Station/MVI_3360.MOV",
+      "label": "trainstation",
+      "pred": "card"
+    },
+    {
+      "video": "Places/21. Train Station/MVI_3524.MOV",
+      "label": "trainstation",
+      "pred": "soldier"
+    },
+    {
+      "video": "Places/21. Train Station/MVI_3525.MOV",
+      "label": "trainstation",
+      "pred": "soldier"
+    },
+    {
+      "video": "Places/22. Restaurant/MVI_3529.MOV",
+      "label": "restaurant",
+      "pred": "money"
+    },
+    {
+      "video": "Places/22. Restaurant/MVI_3530.MOV",
+      "label": "restaurant",
+      "pred": "money"
+    },
+    {
+      "video": "Places/23. Court/MVI_3531.MOV",
+      "label": "court",
+      "pred": "tshirt"
+    },
+    {
+      "video": "Places/23. Court/MVI_3532.MOV",
+      "label": "court",
+      "pred": "lawyer"
+    },
+    {
+      "video": "Places/23. Court/MVI_3533.MOV",
+      "label": "court",
+      "pred": "lawyer"
+    },
+    {
+      "video": "Places/23. Court/MVI_3534.MOV",
+      "label": "court",
+      "pred": "lawyer"
+    },
+    {
+      "video": "Places/24. School/MVI_3537.MOV",
+      "label": "school",
+      "pred": "book"
+    },
+    {
+      "video": "Places/24. School/MVI_3538.MOV",
+      "label": "school",
+      "pred": "book"
+    },
+    {
+      "video": "Places/25. Office/MVI_3675.MOV",
+      "label": "office",
+      "pred": "good"
+    },
+    {
+      "video": "Places/25. Office/MVI_3676.MOV",
+      "label": "office",
+      "pred": "good"
+    },
+    {
+      "video": "Places/25. Office/MVI_3677.MOV",
+      "label": "office",
+      "pred": "good"
+    },
+    {
+      "video": "Places/25. Office/MVI_3678.MOV",
+      "label": "office",
+      "pred": "good"
+    },
+    {
+      "video": "Places/26. University/MVI_3376.MOV",
+      "label": "university",
+      "pred": "i"
+    },
+    {
+      "video": "Places/26. University/MVI_3377.MOV",
+      "label": "university",
+      "pred": "i"
+    },
+    {
+      "video": "Places/26. University/MVI_3378.MOV",
+      "label": "university",
+      "pred": "i"
+    },
+    {
+      "video": "Places/27. Park/MVI_3380.MOV",
+      "label": "park",
+      "pred": "hot"
+    },
+    {
+      "video": "Places/27. Park/MVI_3382.MOV",
+      "label": "park",
+      "pred": "book"
+    },
+    {
+      "video": "Places/27. Park/MVI_3383.MOV",
+      "label": "park",
+      "pred": "book"
+    },
+    {
+      "video": "Places/27. Park/MVI_3551.MOV",
+      "label": "park",
+      "pred": "dry"
+    },
+    {
+      "video": "Places/28. Store or Shop/MVI_3552.MOV",
+      "label": "storeorshop",
+      "pred": "bill"
+    },
+    {
+      "video": "Places/28. Store or Shop/MVI_3554.MOV",
+      "label": "storeorshop",
+      "pred": "war"
+    },
+    {
+      "video": "Places/28. Store or Shop/MVI_3555.MOV",
+      "label": "storeorshop",
+      "pred": "war"
+    },
+    {
+      "video": "Places/31. Temple/MVI_3402.MOV",
+      "label": "temple",
+      "pred": "photograph"
+    },
+    {
+      "video": "Places/33. India/MVI_3413.MOV",
+      "label": "india",
+      "pred": "queen"
+    },
+    {
+      "video": "Places/33. India/MVI_3575.MOV",
+      "label": "india",
+      "pred": "man"
+    },
+    {
+      "video": "Places/36. Location/Extra/MVI_3429.MOV",
+      "label": "location",
+      "pred": "monday"
+    },
+    {
+      "video": "Places/36. Location/MVI_3425.MOV",
+      "label": "location",
+      "pred": "monday"
+    },
+    {
+      "video": "Places/36. Location/MVI_3426.MOV",
+      "label": "location",
+      "pred": "monday"
+    },
+    {
+      "video": "Places/36. Location/MVI_3427.MOV",
+      "label": "location",
+      "pred": "photograph"
+    },
+    {
+      "video": "Places/36. Location/MVI_3428.MOV",
+      "label": "location",
+      "pred": "photograph"
+    },
+    {
+      "video": "Places/36. Location/MVI_3585.MOV",
+      "label": "location",
+      "pred": "soap"
+    },
+    {
+      "video": "Places/36. Location/MVI_3586.MOV",
+      "label": "location",
+      "pred": "soap"
+    },
+    {
+      "video": "Places/36. Location/MVI_3587.MOV",
+      "label": "location",
+      "pred": "boat"
+    },
+    {
+      "video": "Pronouns/40. I/MVI_0065.MOV",
+      "label": "i",
+      "pred": "pleased"
+    },
+    {
+      "video": "Pronouns/40. I/MVI_0066.MOV",
+      "label": "i",
+      "pred": "sad"
+    },
+    {
+      "video": "Pronouns/42. he/MVI_9964.MOV",
+      "label": "he",
+      "pred": "young"
+    },
+    {
+      "video": "Pronouns/43. she/MVI_0073.MOV",
+      "label": "she",
+      "pred": "youplural"
+    },
+    {
+      "video": "Pronouns/43. she/MVI_0074.MOV",
+      "label": "she",
+      "pred": "sign"
+    },
+    {
+      "video": "Pronouns/43. she/MVI_0075.MOV",
+      "label": "she",
+      "pred": "grandmother"
+    },
+    {
+      "video": "Pronouns/44. it/MVI_0077.MOV",
+      "label": "it",
+      "pred": "pleased"
+    },
+    {
+      "video": "Pronouns/44. it/MVI_0078.MOV",
+      "label": "it",
+      "pred": "pleased"
+    },
+    {
+      "video": "Pronouns/45. we/MVI_0080.MOV",
+      "label": "we",
+      "pred": "dry"
+    },
+    {
+      "video": "Pronouns/47. they/MVI_0085.MOV",
+      "label": "they",
+      "pred": "telephone"
+    },
+    {
+      "video": "Pronouns/47. they/MVI_0087.MOV",
+      "label": "they",
+      "pred": "telephone"
+    },
+    {
+      "video": "Pronouns/47. they/MVI_0088.MOV",
+      "label": "they",
+      "pred": "telephone"
+    },
+    {
+      "video": "Pronouns/47. they/MVI_9979.MOV",
+      "label": "they",
+      "pred": "job"
+    },
+    {
+      "video": "Pronouns/47. they/MVI_9980.MOV",
+      "label": "they",
+      "pred": "tall"
+    },
+    {
+      "video": "Seasons/61. Summer/MVI_4990.MOV",
+      "label": "summer",
+      "pred": "job"
+    },
+    {
+      "video": "Seasons/62. Spring/MVI_4993.MOV",
+      "label": "spring",
+      "pred": "page"
+    },
+    {
+      "video": "Seasons/62. Spring/MVI_4994.MOV",
+      "label": "spring",
+      "pred": "page"
+    },
+    {
+      "video": "Seasons/62. Spring/MVI_4995.MOV",
+      "label": "spring",
+      "pred": "school"
+    },
+    {
+      "video": "Seasons/63. Winter/MVI_4996.MOV",
+      "label": "winter",
+      "pred": "cold"
+    },
+    {
+      "video": "Seasons/63. Winter/MVI_4997.MOV",
+      "label": "winter",
+      "pred": "cold"
+    },
+    {
+      "video": "Seasons/63. Winter/MVI_4998.MOV",
+      "label": "winter",
+      "pred": "cold"
+    },
+    {
+      "video": "Seasons/64. Fall/MVI_4999.MOV",
+      "label": "fall",
+      "pred": "she"
+    },
+    {
+      "video": "Seasons/64. Fall/MVI_5000.MOV",
+      "label": "fall",
+      "pred": "expensive"
+    },
+    {
+      "video": "Seasons/64. Fall/MVI_5001.MOV",
+      "label": "fall",
+      "pred": "new"
+    },
+    {
+      "video": "Society/12. Peace/MVI_4835.MOV",
+      "label": "peace",
+      "pred": "neighbour"
+    },
+    {
+      "video": "Society/13. Attack/MVI_4836.MOV",
+      "label": "attack",
+      "pred": "they"
+    },
+    {
+      "video": "Society/13. Attack/MVI_4837.MOV",
+      "label": "attack",
+      "pred": "fan"
+    },
+    {
+      "video": "Society/13. Attack/MVI_4838.MOV",
+      "label": "attack",
+      "pred": "election"
+    },
+    {
+      "video": "Society/14. Election/MVI_4841.MOV",
+      "label": "election",
+      "pred": "bicycle"
+    },
+    {
+      "video": "Society/16. Gun/MVI_4845.MOV",
+      "label": "gun",
+      "pred": "you"
+    },
+    {
+      "video": "Society/16. Gun/MVI_4846.MOV",
+      "label": "gun",
+      "pred": "i"
+    },
+    {
+      "video": "Society/16. Gun/MVI_4847.MOV",
+      "label": "gun",
+      "pred": "i"
+    },
+    {
+      "video": "Society/18. Exercise/MVI_4851.MOV",
+      "label": "exercise",
+      "pred": "exmonsoon"
+    },
+    {
+      "video": "Society/19. Ball/MVI_4854.MOV",
+      "label": "ball",
+      "pred": "fast"
+    },
+    {
+      "video": "Society/21. Sign/MVI_4860.MOV",
+      "label": "sign",
+      "pred": "boy"
+    },
+    {
+      "video": "Society/21. Sign/MVI_4861.MOV",
+      "label": "sign",
+      "pred": "key"
+    },
+    {
+      "video": "Society/21. Sign/MVI_4862.MOV",
+      "label": "sign",
+      "pred": "saturday"
+    },
+    {
+      "video": "Society/23. God/MVI_4867.MOV",
+      "label": "god",
+      "pred": "queen"
+    },
+    {
+      "video": "Society/23. God/MVI_4868.MOV",
+      "label": "god",
+      "pred": "queen"
+    },
+    {
+      "video": "Society/4. Money/MVI_4806.MOV",
+      "label": "money",
+      "pred": "fast"
+    },
+    {
+      "video": "Society/4. Money/MVI_4807.MOV",
+      "label": "money",
+      "pred": "fast"
+    },
+    {
+      "video": "Society/4. Money/MVI_4808.MOV",
+      "label": "money",
+      "pred": "i"
+    },
+    {
+      "video": "Society/5. Bill/MVI_4811.MOV",
+      "label": "bill",
+      "pred": "thankyou"
+    },
+    {
+      "video": "Society/6. Marriage/MVI_4815.MOV",
+      "label": "marriage",
+      "pred": "husband"
+    },
+    {
+      "video": "Society/6. Marriage/MVI_4817.MOV",
+      "label": "marriage",
+      "pred": "wife"
+    }
+  ]
+}
